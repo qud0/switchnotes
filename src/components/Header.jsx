@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import {
   Server,
   Cpu,
@@ -33,6 +33,8 @@ import {
   LogOut,
   Shield,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Zap,
   Code2,
   Radio,
@@ -86,6 +88,7 @@ export function Header({
 }) {
   const fileInputRef = useRef(null);
   const searchInputRef = useRef(null);
+  const tabsContainerRef = useRef(null);
   const isLight = theme === 'light';
 
   // Dropdown open states
@@ -95,6 +98,11 @@ export function Header({
   const [dataMenuOpen, setDataMenuOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [allViewsMenuOpen, setAllViewsMenuOpen] = useState(false);
+
+  // Tabs scrolling state
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const { user, role, isAdmin, canEdit, logout, switchRoleQuickly } = useAuth();
   const toast = useToast();
@@ -109,6 +117,7 @@ export function Header({
         setDataMenuOpen(false);
         setMobileMoreOpen(false);
         setMobileSearchOpen(false);
+        setAllViewsMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -128,7 +137,95 @@ export function Header({
     setToolsMenuOpen(false);
     setDataMenuOpen(false);
     setMobileMoreOpen(false);
+    setAllViewsMenuOpen(false);
   };
+
+  const checkTabsScroll = useCallback(() => {
+    const el = tabsContainerRef.current;
+    if (!el) return;
+    const hasOverflow = el.scrollWidth > el.clientWidth + 2;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(hasOverflow && el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  const handleScrollTabs = (direction) => {
+    if (!tabsContainerRef.current) return;
+    const offset = direction === 'left' ? -220 : 220;
+    tabsContainerRef.current.scrollBy({ left: offset, behavior: 'smooth' });
+    setTimeout(checkTabsScroll, 320);
+  };
+
+  // Drag-to-scroll refs and handlers
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragScrollLeftRef = useRef(0);
+  const hasDraggedRef = useRef(false);
+
+  const handleMouseDown = (e) => {
+    if (e.button !== 0) return;
+    isDraggingRef.current = true;
+    hasDraggedRef.current = false;
+    dragStartXRef.current = e.pageX;
+    dragScrollLeftRef.current = tabsContainerRef.current ? tabsContainerRef.current.scrollLeft : 0;
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDraggingRef.current || !tabsContainerRef.current) return;
+    const deltaX = e.pageX - dragStartXRef.current;
+    if (Math.abs(deltaX) > 4) {
+      hasDraggedRef.current = true;
+    }
+    tabsContainerRef.current.scrollLeft = dragScrollLeftRef.current - deltaX;
+    checkTabsScroll();
+  };
+
+  const handleMouseUp = () => {
+    isDraggingRef.current = false;
+  };
+
+  const handleTabClick = (viewId) => {
+    if (hasDraggedRef.current) {
+      hasDraggedRef.current = false;
+      return;
+    }
+    onViewChange(viewId);
+  };
+
+  // Native non-passive wheel listener for smooth horizontal scroll with e.preventDefault()
+  useEffect(() => {
+    const el = tabsContainerRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+        checkTabsScroll();
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [checkTabsScroll]);
+
+  useEffect(() => {
+    checkTabsScroll();
+    window.addEventListener('resize', checkTabsScroll);
+    return () => window.removeEventListener('resize', checkTabsScroll);
+  }, [checkTabsScroll]);
+
+  useEffect(() => {
+    const el = tabsContainerRef.current;
+    if (el) {
+      const activeBtn = el.querySelector(`[data-tab-id="${currentView}"]`);
+      if (activeBtn) {
+        const btnLeft = activeBtn.offsetLeft;
+        const btnWidth = activeBtn.offsetWidth;
+        const containerWidth = el.clientWidth;
+        const targetScrollLeft = btnLeft - (containerWidth / 2) + (btnWidth / 2);
+        el.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: 'smooth' });
+      }
+    }
+    setTimeout(checkTabsScroll, 250);
+  }, [currentView, checkTabsScroll]);
 
   const VIEWS = [
     { id: 'dashboard', label: 'Дашборд', icon: LayoutDashboard },
@@ -257,27 +354,128 @@ export function Header({
         </div>
 
         {/* 2. Main View Switcher Tabs (Desktop / Tablet >= md) */}
-        <div className={`hidden md:flex items-center p-0.5 rounded-xl border shrink h-9 overflow-x-auto max-w-[38vw] lg:max-w-[46vw] xl:max-w-[52vw] 2xl:max-w-none scrollbar-none ${
-          isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-900 border-slate-800'
-        }`}>
-          {VIEWS.map((item) => {
-            const ItemIcon = item.icon;
-            const isActive = currentView === item.id;
-            return (
+        <div className="hidden md:flex items-center min-w-0 flex-1 gap-1.5">
+          {/* Scrollable Tabs Wrapper with Left/Right arrows */}
+          <div className="relative min-w-0 flex-1 overflow-hidden">
+            {/* Scroll Left Button */}
+            {canScrollLeft && (
               <button
-                key={item.id}
-                onClick={() => onViewChange(item.id)}
-                className={`h-8 px-2.5 lg:px-3 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                  isActive
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                type="button"
+                onClick={() => handleScrollTabs('left')}
+                className={`absolute left-0 top-0 bottom-0 z-20 w-6 flex items-center justify-center rounded-l-xl border-y border-l shadow-md transition-all cursor-pointer backdrop-blur-md ${
+                  isLight
+                    ? 'bg-white/95 border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-blue-600'
+                    : 'bg-slate-900/95 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-blue-400'
                 }`}
+                title="Прокрутить вкладки влево"
               >
-                <ItemIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>{item.label}</span>
+                <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-            );
-          })}
+            )}
+
+            {/* Scrollable Tabs Bar */}
+            <div
+              ref={tabsContainerRef}
+              onScroll={checkTabsScroll}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              className={`relative flex items-center p-0.5 rounded-xl border h-9 overflow-x-auto scrollbar-none w-full scroll-smooth select-none cursor-grab active:cursor-grabbing ${
+                isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-900 border-slate-800'
+              }`}
+              style={{ overscrollBehaviorX: 'contain' }}
+            >
+              {VIEWS.map((item) => {
+                const ItemIcon = item.icon;
+                const isActive = currentView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    data-tab-id={item.id}
+                    onClick={() => handleTabClick(item.id)}
+                    className={`h-8 px-2.5 lg:px-3 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer shrink-0 focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isActive
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : isLight
+                          ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                    }`}
+                  >
+                    <ItemIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Scroll Right Button */}
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => handleScrollTabs('right')}
+                className={`absolute right-0 top-0 bottom-0 z-20 w-6 flex items-center justify-center rounded-r-xl border-y border-r shadow-md transition-all cursor-pointer backdrop-blur-md ${
+                  isLight
+                    ? 'bg-white/95 border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-blue-600'
+                    : 'bg-slate-900/95 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-blue-400'
+                }`}
+                title="Прокрутить вкладки вправо"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* All Views Quick Dropdown Button (when overflowing) */}
+          {(canScrollLeft || canScrollRight) && (
+            <div className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setAllViewsMenuOpen(!allViewsMenuOpen)}
+                className={`h-9 px-2 rounded-xl border text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  isLight
+                    ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+                    : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+                }`}
+                title="Все разделы меню (15)"
+              >
+                <MoreHorizontal className="w-3.5 h-3.5" />
+                <ChevronDown className="w-2.5 h-2.5 opacity-60" />
+              </button>
+
+              {allViewsMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setAllViewsMenuOpen(false)} />
+                  <div className={`absolute right-0 mt-2 w-56 rounded-2xl border shadow-2xl p-1.5 z-50 text-xs backdrop-blur-md max-h-[70vh] overflow-y-auto ${
+                    isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
+                  }`}>
+                    {VIEWS.map((item) => {
+                      const ItemIcon = item.icon;
+                      const isActive = currentView === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            onViewChange(item.id);
+                            setAllViewsMenuOpen(false);
+                          }}
+                          className={`w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 transition cursor-pointer font-medium ${
+                            isActive
+                              ? 'bg-blue-600 text-white font-bold shadow-xs'
+                              : isLight ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 hover:bg-slate-800'
+                          }`}
+                        >
+                          <ItemIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 3. Search Bar (Desktop inline >= lg) */}
