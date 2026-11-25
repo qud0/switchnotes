@@ -326,3 +326,92 @@ test('Router-on-a-Stick: simulatePing validates 802.1Q subinterface tag and admi
   assert.equal(resWrongTag.success, false);
   assert.ok(resWrongTag.summary.includes('тег') || resWrongTag.summary.includes('субинтерфейс') || resWrongTag.hops.some(h => h.errorReason?.includes('tag') || h.errorReason?.includes('subinterface')));
 });
+
+test('AI Duel Catalog: generates 4 sabotaged rounds and verifies solutions', async () => {
+  const {
+    AI_DUEL_ROUNDS,
+    generateAiDuelRound,
+    verifyAiDuelSolution,
+    calculateAiDuelScore
+  } = await import('../src/utils/networkSimulatorEngine.js');
+
+  assert.equal(Array.isArray(AI_DUEL_ROUNDS), true);
+  assert.equal(AI_DUEL_ROUNDS.length, 4);
+
+  // Round 0 (Trunk Sabotage)
+  const round0 = generateAiDuelRound(0);
+  assert.equal(round0.id, 'duel-1-trunk');
+  const initialRes0 = verifyAiDuelSolution(0, { nodes: round0.nodes, links: round0.links });
+  assert.equal(initialRes0.solved, false);
+
+  // Fix Round 0: add VLAN 20 to trunk allowedVlans on sw-access:p8
+  const fixedNodes0 = round0.nodes.map(n => {
+    if (n.id === 'sw-access') {
+      return {
+        ...n,
+        ports: n.ports.map(p => (p.id === 'p8' ? { ...p, allowedVlans: [1, 10, 20] } : p))
+      };
+    }
+    return n;
+  });
+  const fixedRes0 = verifyAiDuelSolution(0, { nodes: fixedNodes0, links: round0.links });
+  assert.equal(fixedRes0.solved, true);
+
+  // Round 1 (802.1Q Encapsulation Mismatch)
+  const round1 = generateAiDuelRound(1);
+  assert.equal(round1.id, 'duel-2-encap');
+  const initialRes1 = verifyAiDuelSolution(1, { nodes: round1.nodes, links: round1.links });
+  assert.equal(initialRes1.solved, false);
+
+  // Fix Round 1: set vlanId to 10 on sub-10
+  const fixedNodes1 = round1.nodes.map(n => {
+    if (n.id === 'r-gw') {
+      return {
+        ...n,
+        interfaces: n.interfaces.map(itf => (itf.id === 'sub-10' ? { ...itf, vlanId: 10 } : itf))
+      };
+    }
+    return n;
+  });
+  const fixedRes1 = verifyAiDuelSolution(1, { nodes: fixedNodes1, links: round1.links });
+  assert.equal(fixedRes1.solved, true);
+
+  // Round 2 (Admin Down & IP Drift)
+  const round2 = generateAiDuelRound(2);
+  assert.equal(round2.id, 'duel-3-admin-ip');
+  const initialRes2 = verifyAiDuelSolution(2, { nodes: round2.nodes, links: round2.links });
+  assert.equal(initialRes2.solved, false);
+
+  // Fix Round 2: set adminStatus: 'up' and ip: '192.168.20.1' on sub-20
+  const fixedNodes2 = round2.nodes.map(n => {
+    if (n.id === 'r-gw') {
+      return {
+        ...n,
+        interfaces: n.interfaces.map(itf => (itf.id === 'sub-20' ? { ...itf, adminStatus: 'up', ip: '192.168.20.1' } : itf))
+      };
+    }
+    return n;
+  });
+  const fixedRes2 = verifyAiDuelSolution(2, { nodes: fixedNodes2, links: round2.links });
+  assert.equal(fixedRes2.solved, true);
+
+  // Round 3 (Cable Severance)
+  const round3 = generateAiDuelRound(3);
+  assert.equal(round3.id, 'duel-4-cable');
+  const initialRes3 = verifyAiDuelSolution(3, { nodes: round3.nodes, links: round3.links });
+  assert.equal(initialRes3.solved, false);
+
+  // Fix Round 3: add missing trunk link from sw-access:p8 to r-gw:eth0
+  const { createLabLink } = await import('../src/utils/networkSimulatorEngine.js');
+  const fixedLinks3 = [
+    ...round3.links,
+    createLabLink({ id: 'lnk-trunk', sourceNodeId: 'sw-access', sourcePortId: 'p8', targetNodeId: 'r-gw', targetPortId: 'eth0' })
+  ];
+  const fixedRes3 = verifyAiDuelSolution(3, { nodes: round3.nodes, links: fixedLinks3 });
+  assert.equal(fixedRes3.solved, true);
+
+  // Scoring verification
+  const scoreResult = calculateAiDuelScore({ roundsCompleted: 4, timeSpentSeconds: 90, hintsUsed: [] });
+  assert.equal(scoreResult.score, 400);
+  assert.equal(scoreResult.rank, 'CYBER_DEFENDER_MASTER');
+});

@@ -1033,3 +1033,285 @@ export function calculateExamScore({ timeSpentSeconds = 0, hintsUsed = [], maxTi
     hintsUsedCount: hintsUsed.length
   };
 }
+
+/**
+ * AI Opponent Duel Catalog & Router-on-a-Stick Troubleshooting Scenarios
+ */
+function createRoasBaseNodes() {
+  return [
+    createLabNode({ id: 'pc-sales', type: 'pc', name: 'PC-Отдел-Продаж', ip: '192.168.10.15', mask: '255.255.255.0', gateway: '192.168.10.1', x: 100, y: 220 }),
+    createLabNode({
+      id: 'sw-access',
+      type: 'switch',
+      name: 'SW-Access-01',
+      x: 380,
+      y: 220,
+      ports: [
+        { id: 'p1', number: 1, mode: 'access', pvid: 10, allowedVlans: [10] },
+        { id: 'p2', number: 2, mode: 'access', pvid: 20, allowedVlans: [20] },
+        { id: 'p3', number: 3, mode: 'access', pvid: 1, allowedVlans: [1] },
+        { id: 'p8', number: 8, mode: 'trunk', pvid: 1, allowedVlans: [1, 10, 20] }
+      ]
+    }),
+    createLabNode({
+      id: 'r-gw',
+      type: 'router',
+      name: 'R-Gateway-01',
+      x: 380,
+      y: 60,
+      interfaces: [
+        { id: 'sub-10', name: 'eth0.10', physicalPort: 'eth0', vlanId: 10, ip: '192.168.10.1', mask: '255.255.255.0', adminStatus: 'up' },
+        { id: 'sub-20', name: 'eth0.20', physicalPort: 'eth0', vlanId: 20, ip: '192.168.20.1', mask: '255.255.255.0', adminStatus: 'up' }
+      ]
+    }),
+    createLabNode({ id: 'pc-warehouse', type: 'pc', name: 'PC-Склад-1С', ip: '192.168.20.25', mask: '255.255.255.0', gateway: '192.168.20.1', x: 660, y: 220 })
+  ];
+}
+
+function createRoasBaseLinks() {
+  return [
+    createLabLink({ id: 'lnk-sales', sourceNodeId: 'pc-sales', sourcePortId: 'eth0', targetNodeId: 'sw-access', targetPortId: 'p1' }),
+    createLabLink({ id: 'lnk-trunk', sourceNodeId: 'sw-access', sourcePortId: 'p8', targetNodeId: 'r-gw', targetPortId: 'eth0' }),
+    createLabLink({ id: 'lnk-wh', sourceNodeId: 'sw-access', sourcePortId: 'p2', targetNodeId: 'pc-warehouse', targetPortId: 'eth0' })
+  ];
+}
+
+export const AI_DUEL_ROUNDS = [
+  {
+    id: 'duel-1-trunk',
+    roundNumber: 1,
+    title: 'Раунд 1: Транковый саботаж (Trunk Prune)',
+    category: 'L2 Trunk 802.1Q',
+    difficulty: 'Разминка',
+    botTaunt: 'Ха-ха! Я вырезал склад из транка на роутер! Продажи теперь не могут выставить счёт складу. Думаешь, сможешь восстановить транк?',
+    botDefeatedTaunt: 'Чёрт! Ты вернул VLAN 20 в Allowed VLANs... Но это была лишь разминка!',
+    hints: [
+      'Пакеты от ПК продаж не могут дойти до шлюза склада через транк.',
+      'Проверьте порт 8 на свитче SW-Access-01.',
+      'В настройках порта 8 добавьте VLAN 20 в список Allowed VLANs.'
+    ],
+    generateTopology: () => {
+      const nodes = createRoasBaseNodes().map(n => {
+        if (n.id === 'sw-access') {
+          return {
+            ...n,
+            ports: n.ports.map(p => (p.id === 'p8' ? { ...p, allowedVlans: [1, 10] } : p)) // Broken: missing 20
+          };
+        }
+        return n;
+      });
+      return { nodes, links: createRoasBaseLinks() };
+    }
+  },
+  {
+    id: 'duel-2-encap',
+    roundNumber: 2,
+    title: 'Раунд 2: Перепутанный тег 802.1Q (Dot1Q Mismatch)',
+    category: 'Router Subinterfaces',
+    difficulty: 'Средний',
+    botTaunt: 'Я переклеил бирки 802.1Q на субинтерфейсе роутера! Пакеты отдела продаж теперь летят прямиком в чёрную дыру!',
+    botDefeatedTaunt: 'Невозможно... Ты настроил инкапсуляцию dot1q обратно на VLAN 10!',
+    hints: [
+      'Маршрутизатор сбрасывает кадры отдела продаж из-за несовпадения VLAN ID.',
+      'Откройте инспектор роутера R-Gateway-01 и найдите интерфейс eth0.10.',
+      'Измените тег VLAN субинтерфейса eth0.10 с 99 на 10.'
+    ],
+    generateTopology: () => {
+      const nodes = createRoasBaseNodes().map(n => {
+        if (n.id === 'r-gw') {
+          return {
+            ...n,
+            interfaces: n.interfaces.map(itf => (itf.id === 'sub-10' ? { ...itf, vlanId: 99 } : itf)) // Broken: tag 99
+          };
+        }
+        return n;
+      });
+      return { nodes, links: createRoasBaseLinks() };
+    }
+  },
+  {
+    id: 'duel-3-admin-ip',
+    roundNumber: 3,
+    title: 'Раунд 3: Погашенный субинтерфейс и сбой IP (Admin Down & IP Drift)',
+    category: 'Gateway Integrity',
+    difficulty: 'Сложный',
+    botTaunt: 'Я погасил субинтерфейс склада и сбил IP шлюза! Твой драгоценный роутер забыл, как пересылать трафик!',
+    botDefeatedTaunt: 'Ты поднял субинтерфейс в UP и вернул корректный IP шлюза 192.168.20.1... Как ты догадался?!',
+    hints: [
+      'Субинтерфейс склада eth0.20 отключен административно и имеет неверный IP.',
+      'В инспекторе роутера включите интерфейс eth0.20 (переключите тумблер в ВКЛ / UP).',
+      'Задайте IP-адрес интерфейса eth0.20 равным 192.168.20.1.'
+    ],
+    generateTopology: () => {
+      const nodes = createRoasBaseNodes().map(n => {
+        if (n.id === 'r-gw') {
+          return {
+            ...n,
+            interfaces: n.interfaces.map(itf => (itf.id === 'sub-20' ? { ...itf, adminStatus: 'down', ip: '192.168.20.254' } : itf)) // Broken: down & wrong IP
+          };
+        }
+        return n;
+      });
+      return { nodes, links: createRoasBaseLinks() };
+    }
+  },
+  {
+    id: 'duel-4-cable',
+    roundNumber: 4,
+    title: 'Раунд 4: Перекушенная палочка (Physical Link Cut)',
+    category: 'Physical L1 Infrastructure',
+    difficulty: 'Финальный босс',
+    botTaunt: 'Зачем взламывать софт, если можно просто перерезать кабель-палочку? Без физического линка твоя сеть мертва!',
+    botDefeatedTaunt: 'НЕТ! Ты восстановил транковый кабель и отразил все мои атаки! Моя система нейтрализована...',
+    hints: [
+      'Маршрутизатор R-Gateway-01 полностью отрезан от коммутатора.',
+      'Проверьте наличие кабеля между портом 8 свитча и портом eth0 роутера.',
+      'Возьмите инструмент «Кабель» и соедините порт 8 SW-Access-01 с портом eth0 R-Gateway-01.'
+    ],
+    generateTopology: () => {
+      const links = createRoasBaseLinks().filter(l => l.id !== 'lnk-trunk'); // Broken: missing trunk cable!
+      return { nodes: createRoasBaseNodes(), links };
+    }
+  }
+];
+
+/**
+ * Clones a specific AI Duel round topology
+ */
+export function generateAiDuelRound(roundIndex = 0) {
+  const round = AI_DUEL_ROUNDS[roundIndex] || AI_DUEL_ROUNDS[0];
+  const { nodes, links } = round.generateTopology();
+  return {
+    ...round,
+    nodes: JSON.parse(JSON.stringify(nodes)),
+    links: JSON.parse(JSON.stringify(links))
+  };
+}
+
+/**
+ * Validates the player's solution for a specific AI Duel round
+ */
+export function verifyAiDuelSolution(roundIndex = 0, { nodes = [], links = [] }) {
+  const round = AI_DUEL_ROUNDS[roundIndex] || AI_DUEL_ROUNDS[0];
+  const nodeMap = new Map();
+  nodes.forEach(n => nodeMap.set(n.id, n));
+
+  const pingResult = simulatePing({ sourceNodeId: 'pc-sales', targetNodeId: 'pc-warehouse', nodes, links });
+
+  if (round.id === 'duel-1-trunk') {
+    const sw = nodeMap.get('sw-access');
+    const p8 = (sw?.ports || []).find(p => p.id === 'p8' || p.number === 8);
+    const hasVlan20 = Boolean(p8?.mode === 'trunk' && p8?.allowedVlans?.includes(20));
+    const solved = hasVlan20 && pingResult.success;
+
+    return {
+      solved,
+      checks: [
+        { label: 'Порт 8 свитча SW-Access-01 находится в Trunk и разрешает VLAN 20', pass: hasVlan20 },
+        { label: 'Успешная передача пакетов между Отделом продаж и Складом', pass: pingResult.success }
+      ],
+      feedback: solved
+        ? 'Отлично! Транк к роутеру восстановлен, трафик склада снова тегируется и пропускается.'
+        : 'Диверсия не устранена. Проверьте список Allowed VLANs на транковом порту 8 коммутатора.'
+    };
+  }
+
+  if (round.id === 'duel-2-encap') {
+    const r = nodeMap.get('r-gw');
+    const sub10 = (r?.interfaces || []).find(itf => itf.id === 'sub-10' || itf.name === 'eth0.10');
+    const hasCorrectTag = Boolean(sub10 && Number(sub10.vlanId) === 10);
+    const solved = hasCorrectTag && pingResult.success;
+
+    return {
+      solved,
+      checks: [
+        { label: 'Субинтерфейс eth0.10 инкапсулирует тег VLAN 10 (802.1Q)', pass: hasCorrectTag },
+        { label: 'Успешный Inter-VLAN пинг через роутер', pass: pingResult.success }
+      ],
+      feedback: solved
+        ? 'Блестяще! Инкапсуляция 802.1Q на субинтерфейсе eth0.10 совпадает с тегом кадров продаж.'
+        : 'Связи нет. Проверьте тег VLAN на субинтерфейсе eth0.10 в инспекторе роутера.'
+    };
+  }
+
+  if (round.id === 'duel-3-admin-ip') {
+    const r = nodeMap.get('r-gw');
+    const sub20 = (r?.interfaces || []).find(itf => itf.id === 'sub-20' || itf.name === 'eth0.20');
+    const isUp = Boolean(sub20 && sub20.adminStatus !== 'down');
+    const hasCorrectIp = Boolean(sub20 && sub20.ip === '192.168.20.1');
+    const solved = isUp && hasCorrectIp && pingResult.success;
+
+    return {
+      solved,
+      checks: [
+        { label: 'Субинтерфейс eth0.20 включен (Admin Status: UP)', pass: isUp },
+        { label: 'Адрес шлюза субинтерфейса eth0.20 равен 192.168.20.1', pass: hasCorrectIp },
+        { label: 'Маршрутизация Inter-VLAN работает корректно', pass: pingResult.success }
+      ],
+      feedback: solved
+        ? 'Великолепно! Субинтерфейс поднят и адрес шлюза восстановлен, маршрутизатор пересылает трафик.'
+        : 'Диверсия не отражена. Убедитесь, что eth0.20 включен (UP) и его IP-адрес равен 192.168.20.1.'
+    };
+  }
+
+  if (round.id === 'duel-4-cable') {
+    const solved = pingResult.success;
+    return {
+      solved,
+      checks: [
+        { label: 'Кабель соединяет порт 8 коммутатора и порт eth0 маршрутизатора', pass: solved },
+        { label: 'Сквозная связность между хостами разных отделов восстановлена', pass: solved }
+      ],
+      feedback: solved
+        ? 'Победа! Физический линк восстановлен, все диверсии Кибер-Вредителя успешно нейтрализованы!'
+        : 'Сеть не работает. Протяните кабель от порта 8 свитча к порту eth0 маршрутизатора.'
+    };
+  }
+
+  return {
+    solved: pingResult.success,
+    checks: [{ label: 'Связность сети восстановлена', pass: pingResult.success }],
+    feedback: pingResult.success ? 'Раунд успешно пройден!' : 'Диверсия еще активна.'
+  };
+}
+
+/**
+ * Calculates score for AI Duel mode (out of 400)
+ */
+export function calculateAiDuelScore({ roundsCompleted = 0, timeSpentSeconds = 0, hintsUsed = [] }) {
+  let score = roundsCompleted * 100;
+
+  // Penalty: -15 per hint
+  score -= hintsUsed.length * 15;
+
+  // Time penalty: -25 if total time > 5 minutes
+  if (timeSpentSeconds > 300) {
+    score -= 25;
+  }
+
+  score = Math.max(0, Math.min(400, score));
+
+  let rank = 'CYBER_DEFENDER_CADET';
+  let title = 'Младший специалист по Router-on-a-Stick';
+
+  if (score >= 380) {
+    rank = 'CYBER_DEFENDER_MASTER';
+    title = 'Мастер Кибер-Защиты Router-on-a-Stick';
+  } else if (score >= 300) {
+    rank = 'CYBER_DEFENDER_SENIOR';
+    title = 'Старший инженер Router-on-a-Stick';
+  } else if (score >= 200) {
+    rank = 'CYBER_DEFENDER_MID';
+    title = 'Сетевой администратор ROAS';
+  }
+
+  return {
+    score,
+    maxScore: 400,
+    rank,
+    title,
+    roundsCompleted,
+    timeSpentSeconds,
+    hintsUsedCount: hintsUsed.length
+  };
+}
