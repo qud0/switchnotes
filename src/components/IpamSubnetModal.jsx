@@ -53,10 +53,10 @@ export function IpamSubnetModal({
               <Network className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-ink">
                 Параметры подсети VLAN {vlan.id} ({vlan.name})
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Настройка IP-пула, маски, шлюза и DNS
               </p>
             </div>
@@ -72,7 +72,7 @@ export function IpamSubnetModal({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Подсеть (CIDR нотация) *
             </label>
             <input
@@ -103,7 +103,7 @@ export function IpamSubnetModal({
           )}
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Основной шлюз (Default Gateway)
             </label>
             <input
@@ -118,7 +118,7 @@ export function IpamSubnetModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Динамический диапазон DHCP (Pool)
             </label>
             <input
@@ -136,7 +136,7 @@ export function IpamSubnetModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               DNS-серверы
             </label>
             <input
@@ -151,7 +151,7 @@ export function IpamSubnetModal({
           </div>
 
           {/* Actions */}
-          <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-3 flex items-center justify-end gap-3 border-t border-edge">
             <button
               type="button"
               onClick={onClose}

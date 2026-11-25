@@ -214,7 +214,7 @@ export function PortProfileModal({
                         ? 'border-blue-500 bg-blue-500/10 ring-2 ring-blue-500/30 shadow-md'
                         : isLight
                           ? 'border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300'
-                          : 'border-slate-800 bg-slate-950/40 hover:bg-slate-850 hover:border-slate-700'
+                          : 'border-slate-800 bg-slate-950/40 hover:bg-surface-hover hover:border-slate-700'
                     }`}
                   >
                     <div>

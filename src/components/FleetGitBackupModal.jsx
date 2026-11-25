@@ -201,21 +201,21 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-edge shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
               <GitBranch className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold font-mono text-ink">
                   Центр Git-версионирования и бэкапов флота
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                   Fleet Auto-Versioning
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Автоматический сбор `running-config`, аудит коммитов, построчный Diff и экспорт архива
               </p>
             </div>
@@ -244,30 +244,30 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
         <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b text-xs ${
           isLight ? 'bg-slate-50/80 border-slate-200' : 'bg-slate-950/40 border-slate-800'
         }`}>
-          <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60">
+          <div className="p-2.5 rounded-xl border border-edge/80 bg-white dark:bg-slate-900/60">
             <div className="text-[10px] font-mono uppercase text-slate-400">Флот оборудования</div>
-            <div className="text-lg font-bold font-mono mt-0.5 text-slate-900 dark:text-white">
+            <div className="text-lg font-bold font-mono mt-0.5 text-ink">
               {fleetStatus?.totalSwitches || 0} <span className="text-xs font-normal text-slate-500">свитчей</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60">
+          <div className="p-2.5 rounded-xl border border-edge/80 bg-white dark:bg-slate-900/60">
             <div className="text-[10px] font-mono uppercase text-slate-400">Собрано бэкапов</div>
             <div className="text-lg font-bold font-mono mt-0.5 text-emerald-600 dark:text-emerald-400">
               {fleetStatus?.backedUpCount || 0} <span className="text-xs font-normal text-slate-500">устройств</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60">
+          <div className="p-2.5 rounded-xl border border-edge/80 bg-white dark:bg-slate-900/60">
             <div className="text-[10px] font-mono uppercase text-slate-400">Git-коммитов в репо</div>
             <div className="text-lg font-bold font-mono mt-0.5 text-blue-600 dark:text-blue-400">
               {fleetStatus?.commitsCount || commits.length || 0} <span className="text-xs font-normal text-slate-500">ревизий</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 truncate">
+          <div className="p-2.5 rounded-xl border border-edge/80 bg-white dark:bg-slate-900/60 truncate">
             <div className="text-[10px] font-mono uppercase text-slate-400">Удаленный репозиторий</div>
-            <div className="text-xs font-mono font-semibold mt-1.5 truncate text-slate-700 dark:text-slate-300">
+            <div className="text-xs font-mono font-semibold mt-1.5 truncate text-ink-secondary">
               {fleetStatus?.remoteUrl ? (
                 <span className="text-purple-400 truncate block" title={fleetStatus.remoteUrl}>
                   {fleetStatus.remoteUrl.replace(/^https?:\/\//, '')}
@@ -280,7 +280,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 shrink-0 overflow-x-auto">
+        <div className="flex items-center gap-1 px-5 border-b border-edge bg-slate-50/50 dark:bg-slate-950/20 shrink-0 overflow-x-auto">
           <button
             onClick={() => setActiveTab('fleet')}
             className={`px-4 py-3 text-xs font-semibold border-b-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
@@ -399,7 +399,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
               </div>
 
               {/* Devices Table */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div className="rounded-xl border border-edge overflow-hidden">
                 <table className="w-full text-xs text-left">
                   <thead className={`border-b font-mono font-semibold uppercase text-[10px] ${
                     isLight ? 'bg-slate-100/80 border-slate-200 text-slate-600' : 'bg-slate-950/60 border-slate-800 text-slate-400'
@@ -418,7 +418,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
                       filteredFleet.map(sw => (
                         <tr key={sw.id} className="hover:bg-slate-500/5 transition-colors">
                           <td className="py-2.5 px-3">
-                            <div className="font-bold text-slate-900 dark:text-white">{sw.name}</div>
+                            <div className="font-bold text-ink">{sw.name}</div>
                             <div className="text-[10px] text-slate-400">{sw.ip}</div>
                           </td>
                           <td className="py-2.5 px-3 text-slate-300">
@@ -510,12 +510,12 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
                             <span className="font-mono font-bold text-xs text-blue-400">
                               #{c.shortHash}
                             </span>
-                            <span className="font-semibold text-xs text-slate-900 dark:text-white">
+                            <span className="font-semibold text-xs text-ink">
                               {c.message}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono">
+                          <div className="flex items-center gap-3 text-[11px] text-ink-muted mt-1 font-mono">
                             <span>Автор: <strong className="text-slate-800 dark:text-slate-300">{c.author}</strong></span>
                             <span>•</span>
                             <span>{c.date?.slice(0, 19).replace('T', ' ') || '—'}</span>
@@ -527,7 +527,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
                               {c.files.map((f, fIdx) => (
                                 <span
                                   key={fIdx}
-                                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/80 text-slate-800 dark:text-slate-300"
+                                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800/80 border border-edge-strong/80 text-slate-800 dark:text-slate-300"
                                 >
                                   {f}
                                 </span>
@@ -539,7 +539,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
 
                       <button
                         onClick={() => handleInspectDiff(c.hash)}
-                        className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 text-blue-500 dark:text-blue-400 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg border border-edge-strong hover:border-blue-500 hover:bg-blue-500/10 text-blue-500 dark:text-blue-400 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Смотреть Diff</span>
@@ -561,13 +561,13 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
               {commitDiff ? (
                 <div>
                   {/* Diff Meta Header */}
-                  <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-950/40 mb-3 text-xs font-mono flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl border border-edge bg-slate-100/80 dark:bg-slate-950/40 mb-3 text-xs font-mono flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-blue-500 dark:text-blue-400">Коммит #{commitDiff.shortHash}</span>
                         <span className="text-slate-900 dark:text-slate-200 font-bold">{commitDiff.message}</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                      <div className="text-[11px] text-ink-muted mt-1">
                         Автор: <span className="text-slate-800 dark:text-slate-300 font-semibold">{commitDiff.author}</span> • Дата: {commitDiff.date}
                       </div>
                     </div>
@@ -580,7 +580,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
                   </div>
 
                   {/* Diff Lines View */}
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto bg-[#0a0f1d] p-4 text-[11px] font-mono leading-relaxed text-slate-200">
+                  <div className="rounded-xl border border-edge overflow-x-auto bg-[#0a0f1d] p-4 text-[11px] font-mono leading-relaxed text-slate-200">
                     <pre className="whitespace-pre">
                       {commitDiff.diff.split('\n').map((line, idx) => {
                         let lineClass = 'text-slate-400';
@@ -613,7 +613,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
           {activeTab === 'sync' && (
             <div className="space-y-6 max-w-3xl">
               {/* Remote Repository Configuration */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 space-y-3">
+              <div className="p-4 rounded-xl border border-edge bg-slate-50/50 dark:bg-slate-900/40 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold font-mono">
                   <ExternalLink className="w-4 h-4 text-purple-400" />
                   <span>Удаленный репозиторий Git Remote (GitLab / GitHub / Gitea)</span>
@@ -657,7 +657,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
               </div>
 
               {/* Full ZIP Archive Download Card */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 space-y-3">
+              <div className="p-4 rounded-xl border border-edge bg-slate-50/50 dark:bg-slate-900/40 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold font-mono">
                   <Download className="w-4 h-4 text-emerald-400" />
                   <span>Экспорт полного архива конфигураций флота (.ZIP)</span>
@@ -681,7 +681,7 @@ export function FleetGitBackupModal({ isOpen, onClose, theme = 'dark' }) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
+        <div className="p-4 border-t border-edge bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
           <div className="text-[11px] text-slate-400 font-mono">
             Репозиторий: <code className="text-slate-300">data/git-backups</code>
           </div>

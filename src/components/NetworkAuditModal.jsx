@@ -287,7 +287,7 @@ export function NetworkAuditModal({
                     ? 'bg-blue-600 text-white'
                     : isLight
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                    : 'btn-secondary'
                 }`}
               >
                 {categoryLabels[cat]}
@@ -357,7 +357,7 @@ export function NetworkAuditModal({
                     {icon}
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                        <span className="text-xs font-bold text-ink">
                           {issue.title}
                         </span>
                         <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full ${
@@ -370,7 +370,7 @@ export function NetworkAuditModal({
                           {categoryLabels[issue.category] || issue.category}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <p className="text-xs text-ink-muted leading-relaxed">
                         {issue.message}
                       </p>
                     </div>
@@ -438,7 +438,7 @@ export function NetworkAuditModal({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-medium transition-colors cursor-pointer"
+            className="px-4 py-1.5 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

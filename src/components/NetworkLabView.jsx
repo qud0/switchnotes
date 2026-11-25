@@ -502,7 +502,7 @@ export function NetworkLabView({ theme = 'dark' }) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold font-mono text-ink">
                 Лаборатория сети (L2/L3)
               </h2>
               <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
@@ -513,7 +513,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                 Interactive Sandbox
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-ink-muted">
               Обучающий симулятор для стажеров: Access, Trunk, VLAN и маршрутизация
             </p>
           </div>
@@ -1099,7 +1099,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                         className={`px-2 py-0.5 rounded text-[9px] font-mono border flex items-center gap-1 transition-colors ${
                           connectSource?.nodeId === node.id && connectSource?.portId === 'eth0'
                             ? 'bg-emerald-600 text-white border-emerald-400 animate-pulse'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600'
+                            : 'btn-secondary border-slate-600'
                         }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -1161,7 +1161,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                         className={`px-2 py-0.5 rounded text-[9px] font-mono border flex items-center gap-1 transition-colors ${
                           connectSource?.nodeId === node.id && connectSource?.portId === 'eth0'
                             ? 'bg-purple-600 text-white border-purple-400 animate-pulse'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600'
+                            : 'btn-secondary border-slate-600'
                         }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>

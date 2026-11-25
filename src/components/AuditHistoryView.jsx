@@ -215,7 +215,7 @@ export default function AuditHistoryView({
       case 'rollback':
         return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Откат</span>;
       default:
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">{action}</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-500/10 text-ink-muted border border-slate-500/20">{action}</span>;
     }
   };
 
@@ -248,14 +248,14 @@ export default function AuditHistoryView({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                <h1 className="text-lg font-bold tracking-tight text-ink">
                   Журнал изменений и версионирование
                 </h1>
                 <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                   Config History & Audit
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Контрольные точки сетевой инфраструктуры, визуальный Diff коммутаторов и детальный аудит действий администраторов
               </p>
             </div>
@@ -330,7 +330,7 @@ export default function AuditHistoryView({
       {activeTab === 'snapshots' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Сохраненные контрольные точки ({snapshots.length})
             </span>
             <button
@@ -349,7 +349,7 @@ export default function AuditHistoryView({
               isLight ? 'border-slate-300 bg-slate-50/50' : 'border-slate-800 bg-slate-900/40'
             }`}>
               <Camera className="w-10 h-10 text-slate-400 mx-auto mb-3 opacity-60" />
-              <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              <h3 className="text-sm font-semibold text-ink-secondary">
                 Контрольных точек пока нет
               </h3>
               <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto mb-4">
@@ -379,7 +379,7 @@ export default function AuditHistoryView({
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0" />
-                          <h3 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">
+                          <h3 className="font-bold text-sm text-ink line-clamp-1">
                             {snap.name}
                           </h3>
                         </div>
@@ -394,7 +394,7 @@ export default function AuditHistoryView({
                     </div>
 
                     {snap.description && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/60">
+                      <p className="text-xs text-ink-muted line-clamp-2 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/60">
                         {snap.description}
                       </p>
                     )}
@@ -499,7 +499,7 @@ export default function AuditHistoryView({
                 value={auditSearch}
                 onChange={(e) => setAuditSearch(e.target.value)}
                 placeholder="Поиск по журналу..."
-                className={`w-full h-9 border rounded-xl pl-9 pr-3 text-xs outline-none transition-all placeholder-slate-400 focus:border-purple-500 ${
+                className={`w-full h-9 border rounded-xl pl-9 pr-3 text-xs outline-none transition-all placeholder:text-ink-placeholder focus:border-purple-500 ${
                   isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-800/80 border-slate-700 text-slate-100'
                 }`}
               />
@@ -524,7 +524,7 @@ export default function AuditHistoryView({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         {getActionBadge(item.action)}
-                        <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 truncate">
+                        <span className="font-semibold text-xs text-ink truncate">
                           {item.details}
                         </span>
                       </div>
@@ -557,10 +557,10 @@ export default function AuditHistoryView({
           <div className={`w-full max-w-md rounded-2xl border p-6 space-y-4 shadow-xl ${
             isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2 border-b border-edge">
               <div className="flex items-center gap-2">
                 <Camera className="w-5 h-5 text-purple-500" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-ink">
                   Создать снимок конфигурации
                 </h3>
               </div>
@@ -574,7 +574,7 @@ export default function AuditHistoryView({
 
             <form onSubmit={handleCreateSnapshot} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-ink-secondary mb-1">
                   Название снимка *
                 </label>
                 <input
@@ -590,7 +590,7 @@ export default function AuditHistoryView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-ink-secondary mb-1">
                   Автор / Администратор
                 </label>
                 <input
@@ -604,7 +604,7 @@ export default function AuditHistoryView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-ink-secondary mb-1">
                   Описание или комментарий
                 </label>
                 <textarea
@@ -648,13 +648,13 @@ export default function AuditHistoryView({
             isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}>
             {/* Diff Header */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="p-4 border-b border-edge flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
                   <GitCompare className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-ink flex items-center gap-2">
                     Сравнение со снимком: «{selectedDiff.snapshot?.name}»
                   </h3>
                   <div className="text-[11px] text-slate-400 font-mono">
@@ -705,7 +705,7 @@ export default function AuditHistoryView({
                       }`}
                     >
                       <div className="px-4 py-2.5 font-bold text-xs bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-slate-900 dark:text-white">
+                        <span className="flex items-center gap-2 text-ink">
                           <Server className="w-3.5 h-3.5 text-blue-500" />
                           {swDiff.switchName}
                         </span>
@@ -772,7 +772,7 @@ export default function AuditHistoryView({
             </div>
 
             {/* Diff Footer */}
-            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
+            <div className="p-4 border-t border-edge flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
               <button
                 onClick={() => setDiffModalOpen(false)}
                 className={`h-9 px-4 rounded-xl border text-xs font-semibold cursor-pointer ${

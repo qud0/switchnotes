@@ -265,7 +265,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-ink">
                   {isEditing ? 'Параметры и кастомизация коммутатора' : 'Добавить кастомный коммутатор'}
                 </h2>
                 {formData.badge && (
@@ -277,7 +277,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Настройка шильдика, цветового акцента, сетки портов и параметров шасси
               </p>
             </div>
@@ -295,7 +295,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           {/* Vendor Quick Buttons */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 Производитель / Бренд
               </label>
               <button
@@ -347,7 +347,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1.5 mb-1">
-                      <span className="font-bold text-slate-900 dark:text-white font-mono text-[11px] truncate">
+                      <span className="font-bold text-ink font-mono text-[11px] truncate">
                         {m.model}
                       </span>
                       {m.badge && (
@@ -369,14 +369,14 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           <div className={`p-4 rounded-xl border space-y-3 ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-muted">
               <Tag className="w-3.5 h-3.5 text-blue-500" />
               <span>Пользовательский шильдик и цветовое кодирование</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Текст шильдика (Бейдж на панели)
                 </label>
                 <input
@@ -392,7 +392,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Цвет шильдика и акцента
                 </label>
                 <div className="flex items-center gap-1.5 h-9">
@@ -424,7 +424,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           <div className={`p-4 rounded-xl border space-y-3 ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-muted">
               <LayoutGrid className="w-3.5 h-3.5 text-blue-500" />
               <span>Расположение и группировка портов на панели</span>
             </div>
@@ -441,7 +441,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                       : isLight ? 'border-slate-200 bg-white hover:border-slate-300' : 'border-slate-800 bg-slate-900 hover:border-slate-700'
                   }`}
                 >
-                  <div className="font-semibold text-xs text-slate-900 dark:text-white flex items-center justify-between">
+                  <div className="font-semibold text-xs text-ink flex items-center justify-between">
                     <span>{opt.label}</span>
                     {formData.portLayout === opt.id && <Check className="w-3.5 h-3.5 text-blue-500" />}
                   </div>
@@ -454,7 +454,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Портов в одной секции / группе
                 </label>
                 <select
@@ -472,7 +472,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Размещение SFP / Uplink портов
                 </label>
                 <select
@@ -492,7 +492,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           {/* Standard Fields: Hostname & Model */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Имя коммутатора (Hostname) *
               </label>
               <input
@@ -508,7 +508,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Модель
               </label>
               <input
@@ -526,7 +526,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           {/* IP & MAC */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Управляющий IP-адрес
               </label>
               <input
@@ -541,7 +541,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 MAC-адрес
               </label>
               <input
@@ -566,10 +566,10 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
               <div className="flex items-center gap-2">
                 <Activity className={`w-4 h-4 ${formData.snmpEnabled ? 'text-emerald-500' : 'text-slate-400'}`} />
                 <div>
-                  <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                  <span className="text-xs font-bold text-ink block">
                     SNMP-мониторинг портов
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                  <span className="text-[11px] text-ink-muted block">
                     Опрос IF-MIB (статус линков, трафик Rx/Tx, ошибки и индикация)
                   </span>
                 </div>
@@ -586,10 +586,10 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             </div>
 
             {formData.snmpEnabled && (
-              <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800/80">
+              <div className="space-y-3 pt-2 border-t border-edge/80">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-medium text-ink-muted mb-1">
                       Версия SNMP
                     </label>
                     <select
@@ -606,7 +606,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-medium text-ink-muted mb-1">
                       UDP Порт
                     </label>
                     <input
@@ -624,7 +624,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
                   {formData.snmpVersion !== '3' ? (
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-medium text-ink-muted mb-1">
                         Community (строка)
                       </label>
                       <input
@@ -639,7 +639,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                     </div>
                   ) : (
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-medium text-ink-muted mb-1">
                         Пользователь (Security Name)
                       </label>
                       <input
@@ -660,7 +660,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                   <div className={`p-3 rounded-xl border space-y-2.5 ${isLight ? 'bg-slate-100/70 border-slate-300' : 'bg-slate-900/90 border-slate-700'}`}>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div className="sm:col-span-3">
-                        <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                        <label className="block text-[11px] font-medium text-ink-muted mb-1">
                           Уровень безопасности (Security Level)
                         </label>
                         <select
@@ -679,7 +679,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                       {(formData.snmpV3SecurityLevel === 'authPriv' || formData.snmpV3SecurityLevel === 'authNoPriv') && (
                         <>
                           <div>
-                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                            <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Аутентификация (Протокол)
                             </label>
                             <select
@@ -696,7 +696,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                           </div>
 
                           <div className={formData.snmpV3SecurityLevel === 'authNoPriv' ? 'sm:col-span-2' : ''}>
-                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                            <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Пароль аутентификации (Auth Key)
                             </label>
                             <input
@@ -715,7 +715,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                       {formData.snmpV3SecurityLevel === 'authPriv' && (
                         <>
                           <div>
-                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                            <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Шифрование (Privacy Protocol)
                             </label>
                             <select
@@ -731,7 +731,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                            <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Ключ шифрования (Priv Key)
                             </label>
                             <input
@@ -751,7 +751,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                 )}
 
                 <div className="sm:col-span-3">
-                  <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-[11px] font-medium text-ink-muted mb-1">
                     Режим сбора данных
                   </label>
                   <select
@@ -779,7 +779,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
           {/* Location */}
           <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Расположение (Стойка / Этаж / Шкаф / Юнит)
             </label>
             <input
@@ -798,7 +798,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             <div className={`p-3.5 rounded-xl border space-y-3 ${
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/70 border-slate-800'
             }`}>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-muted">
                 Количество портов коммутатора
               </label>
 
@@ -839,7 +839,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Заметки инженера (логин, прошивка, назначение)
             </label>
             <textarea

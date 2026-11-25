@@ -82,10 +82,10 @@ export function PatchPanelModal({
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-ink">
                 {panelData ? 'Редактировать патч-панель' : 'Новая патч-панель'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 19" пассивный кросс для структурированной кабельной системы
               </p>
             </div>
@@ -101,7 +101,7 @@ export function PatchPanelModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Название / Маркировка *
             </label>
             <input
@@ -118,7 +118,7 @@ export function PatchPanelModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Модель / Категория
               </label>
               <input
@@ -133,7 +133,7 @@ export function PatchPanelModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Количество портов
               </label>
               <select
@@ -152,7 +152,7 @@ export function PatchPanelModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Локация и юнит в шкафу
             </label>
             <input
@@ -170,7 +170,7 @@ export function PatchPanelModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Примечания / Журнал
             </label>
             <textarea
@@ -185,7 +185,7 @@ export function PatchPanelModal({
           </div>
 
           {/* Footer buttons */}
-          <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-3 flex items-center justify-end gap-3 border-t border-edge">
             <button
               type="button"
               onClick={handleSafeClose}

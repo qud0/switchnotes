@@ -301,7 +301,7 @@ export function NetworkDiscoveryModal({
                   key={v.id}
                   type="button"
                   onClick={() => setSubnetInput(v.subnet)}
-                  className="h-6 px-2.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
+                  className="h-6 px-2.5 rounded-md btn-secondary font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
                   <span>{v.name} ({v.subnet})</span>

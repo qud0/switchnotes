@@ -134,7 +134,7 @@ export function PatchPanelPortDrawer({
               {patchPanel?.name || 'Патч-панель'}
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Пассивный порт RJ45 Keystone (Трассировка СКС)
           </p>
         </div>
@@ -217,7 +217,7 @@ export function PatchPanelPortDrawer({
 
         {/* Room and Wall Socket */}
         <div className="space-y-4">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-blue-500" />
             Рабочее место / Розетка в помещении
           </h4>
@@ -257,7 +257,7 @@ export function PatchPanelPortDrawer({
 
         {/* Cable specs */}
         <div className="space-y-4">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
             <Cable className="w-3.5 h-3.5 text-blue-500" />
             Параметры кабеля (витая пара)
           </h4>
@@ -315,7 +315,7 @@ export function PatchPanelPortDrawer({
         {/* Patch to Switch */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
               <LinkIcon className="w-3.5 h-3.5 text-blue-500" />
               Коммутация в коммутатор (Патч-корд)
             </h4>
@@ -390,7 +390,7 @@ export function PatchPanelPortDrawer({
               </div>
 
               {/* Patch cord color & length */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-edge">
                 <div>
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                     Цвет патч-корда
@@ -481,7 +481,7 @@ export function PatchPanelPortDrawer({
         />
 
         {/* Actions */}
-        <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+        <div className="pt-4 flex items-center justify-end gap-3 border-t border-edge">
           <button
             type="button"
             onClick={onClose}

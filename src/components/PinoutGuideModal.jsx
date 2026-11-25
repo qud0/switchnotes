@@ -45,7 +45,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
               <Cable className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-ink">
                 Шпаргалка монтажника: Распиновка RJ-45 & Цветовые схемы СКС
               </h2>
               <p className="text-xs text-slate-500">
@@ -172,7 +172,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
             }`}>
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1 text-xs">
+              <div className="font-bold text-ink flex items-center gap-1.5 mb-1 text-xs">
                 <Zap className="w-3.5 h-3.5 text-amber-500" />
                 <span>Питание PoE (Alt A vs Alt B)</span>
               </div>
@@ -184,7 +184,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
             }`}>
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1 text-xs">
+              <div className="font-bold text-ink flex items-center gap-1.5 mb-1 text-xs">
                 <Shield className="w-3.5 h-3.5 text-blue-500" />
                 <span>Длина расплета пар</span>
               </div>
@@ -196,7 +196,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
             }`}>
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1 text-xs">
+              <div className="font-bold text-ink flex items-center gap-1.5 mb-1 text-xs">
                 <FileText className="w-3.5 h-3.5 text-purple-500" />
                 <span>ГОСТ Р 53246-2008</span>
               </div>

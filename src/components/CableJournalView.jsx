@@ -511,7 +511,7 @@ export function CableJournalView({
         }`}>
           <div>
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Всего кабельных линий</div>
-            <div className="text-2xl font-bold font-mono mt-1 text-slate-900 dark:text-white">
+            <div className="text-2xl font-bold font-mono mt-1 text-ink">
               {stats.total} <span className="text-sm font-normal text-slate-500">линий</span>
             </div>
             <div className="text-[11px] text-blue-500 mt-1 font-medium">
@@ -546,7 +546,7 @@ export function CableJournalView({
         }`}>
           <div>
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Свободные линии (Резерв)</div>
-            <div className="text-2xl font-bold font-mono mt-1 text-slate-700 dark:text-slate-300">
+            <div className="text-2xl font-bold font-mono mt-1 text-ink-secondary">
               {stats.free} <span className="text-xs font-normal text-slate-500">портов</span>
             </div>
             <div className="text-[11px] text-slate-400 mt-1 font-medium">
@@ -618,7 +618,7 @@ export function CableJournalView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Розетка, кабинет, кабель, VLAN..."
-              className={`w-full h-8.5 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder-slate-400 focus:border-blue-500 ${
+              className={`w-full h-8.5 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder:text-ink-placeholder focus:border-blue-500 ${
                 isLight
                   ? 'bg-slate-100 border-slate-200 text-slate-900 focus:bg-white'
                   : 'bg-slate-950 border-slate-800 text-white focus:bg-slate-900'
@@ -814,7 +814,7 @@ export function CableJournalView({
                       >
                         {/* Cable Mark */}
                         {cjVisibleColumns.includes('mark') && (
-                          <td className="py-3 px-3.5 font-mono font-bold text-slate-900 dark:text-white">
+                          <td className="py-3 px-3.5 font-mono font-bold text-ink">
                             <div className="flex items-center gap-1.5">
                               <Tag className="w-3.5 h-3.5 text-purple-400 shrink-0" />
                               <span>{line.cableMark}</span>
@@ -858,7 +858,7 @@ export function CableJournalView({
                         {/* Cable Specs & Length */}
                         {cjVisibleColumns.includes('cable') && (
                           <td className="py-3 px-3.5">
-                            <div className="font-mono font-bold text-slate-700 dark:text-slate-300 text-[11px]">
+                            <div className="font-mono font-bold text-ink-secondary text-[11px]">
                               {line.cableLength}
                             </div>
                             <div className="text-[10px] text-slate-400 truncate max-w-[140px]" title={line.cableCategory}>
@@ -875,7 +875,7 @@ export function CableJournalView({
                                 className="w-3 h-3 rounded-full shrink-0 shadow-xs"
                                 style={{ backgroundColor: line.patchCordColor }}
                               />
-                              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                              <span className="font-semibold text-ink-secondary">
                                 {line.patchCordLength}
                               </span>
                             </div>
@@ -1040,9 +1040,9 @@ export function CableJournalView({
           <div className={`p-6 sm:p-8 rounded-2xl border transition-all ${
             isLight ? 'bg-white border-slate-200 shadow-lg' : 'bg-slate-950 border-slate-800'
           }`}>
-            <div className="mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="mb-6 pb-4 border-b border-edge flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-ink flex items-center gap-2">
                   <Tag className="w-5 h-5 text-purple-500" />
                   <span>Макет маркировочных этикеток (Стандарт TIA-606-C)</span>
                 </h3>
@@ -1137,7 +1137,7 @@ export function CableJournalView({
                             title="Цвет патч-корда"
                           />
                         </div>
-                        <div className="font-mono font-bold text-sm text-slate-900 dark:text-white truncate">
+                        <div className="font-mono font-bold text-sm text-ink truncate">
                           {line.cableMark}
                         </div>
                         <div className="text-[10px] text-slate-500 font-medium truncate">
@@ -1240,7 +1240,7 @@ export function CableJournalView({
                     <div className="text-[9px] uppercase font-bold text-slate-400 truncate max-w-full">
                       {line.room}
                     </div>
-                    <div className="font-mono font-bold text-base text-slate-900 dark:text-white">
+                    <div className="font-mono font-bold text-base text-ink">
                       {line.socket}
                     </div>
                     <div className="text-[10px] font-mono text-purple-500 font-semibold truncate max-w-full">
@@ -1257,7 +1257,7 @@ export function CableJournalView({
                     )}
 
                     {includeVlanOnLabel && line.vlanId && (
-                      <div className="text-[9px] px-1.5 py-0.2 rounded-xs font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <div className="text-[9px] px-1.5 py-0.2 rounded-xs font-mono font-bold bg-slate-200 dark:bg-slate-800 text-ink-secondary">
                         VLAN {line.vlanId}
                       </div>
                     )}
@@ -1269,7 +1269,7 @@ export function CableJournalView({
               <div className="space-y-4">
                 {patchPanels.map(pp => (
                   <div key={pp.id} className="p-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-                    <div className="text-xs font-bold font-mono mb-2 text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                    <div className="text-xs font-bold font-mono mb-2 text-ink-secondary flex items-center justify-between">
                       <span>МАРКИРОВОЧНАЯ ПОЛОСА: {pp.name}</span>
                       <span className="text-[10px] text-slate-500">19" Rack Width Strip</span>
                     </div>
@@ -1278,10 +1278,10 @@ export function CableJournalView({
                       {(pp.ports || []).map(p => (
                         <div
                           key={p.number}
-                          className="p-1 border rounded-sm text-center bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-[9px] font-mono"
+                          className="p-1 border rounded-sm text-center bg-white dark:bg-slate-950 border-edge-strong text-[9px] font-mono"
                         >
                           <div className="font-bold text-blue-500">#{p.number}</div>
-                          <div className="font-bold text-slate-900 dark:text-white truncate" title={p.socket}>
+                          <div className="font-bold text-ink truncate" title={p.socket}>
                             {p.socket || `P${p.number}`}
                           </div>
                           <div className="text-[8px] text-slate-400 truncate" title={p.room}>
@@ -1368,7 +1368,7 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
               <Cable className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-ink">
                 Кабельная линия: {line.cableMark}
               </h2>
               <p className="text-xs text-slate-400">

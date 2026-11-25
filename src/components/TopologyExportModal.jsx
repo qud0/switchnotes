@@ -165,21 +165,21 @@ export function TopologyExportModal({
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between p-5 border-b border-edge shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
               <Download className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold font-mono text-ink">
                   Экспорт и паспортизация топологии
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                   L2/L3 Architecture
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Генерация векторных схем SVG, моделей Visio/Draw.io и исполнительной документации (PDF)
               </p>
             </div>
@@ -196,7 +196,7 @@ export function TopologyExportModal({
         <div className="p-5 overflow-y-auto space-y-6">
           {/* Format Selector Cards */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
+            <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2.5">
               1. Выберите формат экспорта
             </label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -220,14 +220,14 @@ export function TopologyExportModal({
                       .SVG
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-bold text-ink">
                     Векторный чертеж (SVG)
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Масштабируемый вектор со стилями, индикаторами портов и легендой скоростей.
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="mt-3 pt-2 border-t border-edge/60 flex items-center justify-between text-[11px] text-slate-500">
                   <span>Для Confluence &amp; CAD</span>
                   {selectedFormat === 'svg' && <Check className="w-4 h-4 text-blue-500" />}
                 </div>
@@ -253,14 +253,14 @@ export function TopologyExportModal({
                       .DRAWIO / .XML
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-bold text-ink">
                     Visio / Draw.io Model
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Редактируемые узлы и магнитные коннекторы для diagrams.net, Visio и Lucidchart.
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="mt-3 pt-2 border-t border-edge/60 flex items-center justify-between text-[11px] text-slate-500">
                   <span>Полный CAD импорт</span>
                   {selectedFormat === 'drawio' && <Check className="w-4 h-4 text-emerald-500" />}
                 </div>
@@ -286,14 +286,14 @@ export function TopologyExportModal({
                       A4 LANDSCAPE PDF
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-bold text-ink">
                     Паспорт сети (PDF / Печать)
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Схема, спецификация по стойкам, кабельный журнал (Trunk Matrix) и реестр VLAN.
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="mt-3 pt-2 border-t border-edge/60 flex items-center justify-between text-[11px] text-slate-500">
                   <span>Исполнительная документация</span>
                   {selectedFormat === 'passport' && <Check className="w-4 h-4 text-purple-500" />}
                 </div>
@@ -304,7 +304,7 @@ export function TopologyExportModal({
           {/* Document Metadata Form */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold text-ink-muted mb-1.5">
                 Заголовок документа / схемы
               </label>
               <input
@@ -320,7 +320,7 @@ export function TopologyExportModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold text-ink-muted mb-1.5">
                 Организация / Подразделение
               </label>
               <input
@@ -339,11 +339,11 @@ export function TopologyExportModal({
 
           {/* Layer and Options Checkboxes */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
+            <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2.5">
               2. Настройки слоев и детализации
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-edge cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
                 <input
                   type="checkbox"
                   checked={includePatchPanels}
@@ -356,7 +356,7 @@ export function TopologyExportModal({
                 </div>
               </label>
 
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-edge cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
                 <input
                   type="checkbox"
                   checked={includeServers}
@@ -369,7 +369,7 @@ export function TopologyExportModal({
                 </div>
               </label>
 
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-edge cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
                 <input
                   type="checkbox"
                   checked={includeCableLabels}
@@ -382,7 +382,7 @@ export function TopologyExportModal({
                 </div>
               </label>
 
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-edge cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
                 <input
                   type="checkbox"
                   checked={includeLegend}
@@ -400,7 +400,7 @@ export function TopologyExportModal({
           {/* Color Scheme for SVG */}
           {selectedFormat === 'svg' && (
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">
                 3. Цветовое оформление чертежа
               </label>
               <div className="flex items-center gap-3">
@@ -422,7 +422,7 @@ export function TopologyExportModal({
                   className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all ${
                     exportTheme === 'light'
                       ? 'bg-white text-slate-900 border-blue-500 shadow-sm'
-                      : 'bg-transparent text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                      : 'bg-transparent text-slate-400 border-edge-strong hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span>
@@ -454,7 +454,7 @@ export function TopologyExportModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
+        <div className="p-4 border-t border-edge bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"

@@ -194,14 +194,14 @@ export default function CheatSheetView({ theme = 'dark' }) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold text-ink">
                 Инженерная шпаргалка сетевика
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-amber-500/10 text-amber-500 border border-amber-500/20">
                 Cheat Sheet
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Справочник сетевых портов, масок подсетей IPv4, частных диапазонов RFC 1918, стандартов СКС и калькулятор CIDR
             </p>
           </div>
@@ -287,7 +287,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                 placeholder="Поиск по номеру порта или протоколу (ssh, 443, snmp)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-2.5 py-2 text-xs bg-transparent outline-hidden font-mono text-slate-900 dark:text-white"
+                className="w-full px-2.5 py-2 text-xs bg-transparent outline-hidden font-mono text-ink"
               />
               {searchQuery && (
                 <button
@@ -310,7 +310,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                       ? 'bg-amber-500 text-white shadow-xs'
                       : isLight
                       ? 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                      : 'btn-secondary'
                   }`}
                 >
                   {cat === 'all' ? 'Все категории' : cat}
@@ -348,11 +348,11 @@ export default function CheatSheetView({ theme = 'dark' }) {
                   </button>
                 </div>
 
-                <div className="font-mono font-bold text-xs text-slate-900 dark:text-white truncate">
+                <div className="font-mono font-bold text-xs text-ink truncate">
                   {p.name}
                 </div>
 
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2" title={p.desc}>
+                <div className="text-[11px] text-ink-muted mt-1 leading-relaxed line-clamp-2" title={p.desc}>
                   {p.desc}
                 </div>
 
@@ -404,7 +404,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                     <td className="py-2.5 px-4 text-slate-400">
                       {s.wildcard}
                     </td>
-                    <td className="py-2.5 px-4 text-right text-slate-600 dark:text-slate-400">
+                    <td className="py-2.5 px-4 text-right text-ink-muted">
                       {s.total.toLocaleString()}
                     </td>
                     <td className="py-2.5 px-4 text-right">
@@ -412,7 +412,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                         {s.usable.toLocaleString()}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-500 dark:text-slate-400 text-[11px]">
+                    <td className="py-2.5 px-4 font-sans text-ink-muted text-[11px]">
                       {s.desc}
                     </td>
                   </tr>
@@ -430,9 +430,9 @@ export default function CheatSheetView({ theme = 'dark' }) {
           <div className={`p-5 rounded-2xl border space-y-4 ${
             isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}>
-            <div className="flex items-center gap-2 border-b pb-3 border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2 border-b pb-3 border-edge">
               <Sliders className="w-4 h-4 text-amber-500" />
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white">Параметры подсети</h3>
+              <h3 className="font-bold text-sm text-ink">Параметры подсети</h3>
             </div>
 
             <div>
@@ -470,7 +470,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
             </div>
 
             {/* Quick buttons */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="pt-2 border-t border-edge">
               <span className="text-[11px] text-slate-400 mb-2 block">Быстрые префиксы:</span>
               <div className="grid grid-cols-4 gap-1.5 font-mono text-xs">
                 {[24, 25, 26, 27, 28, 29, 30, 31].map(p => (
@@ -482,7 +482,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                         ? 'bg-amber-500 text-white border-amber-500 font-bold'
                         : isLight
                         ? 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
-                        : 'bg-slate-950 border-slate-800 hover:bg-slate-850 text-slate-300'
+                        : 'bg-slate-950 border-slate-800 hover:bg-surface-hover text-slate-300'
                     }`}
                   >
                     /{p}
@@ -496,8 +496,8 @@ export default function CheatSheetView({ theme = 'dark' }) {
           <div className={`lg:col-span-2 p-5 rounded-2xl border ${
             isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}>
-            <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-800 mb-4">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <div className="flex items-center justify-between border-b pb-3 border-edge mb-4">
+              <h3 className="font-bold text-sm text-ink flex items-center gap-2">
                 <span>Сетевой расчет</span>
                 <span className="font-mono text-xs font-normal text-slate-400">({calcIp}/{calcPrefix})</span>
               </h3>
@@ -521,7 +521,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
 
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'}`}>
                   <div className="text-[10px] text-slate-400 font-sans uppercase font-bold">Маска подсети (Netmask):</div>
-                  <div className="text-sm font-bold text-slate-800 dark:text-white mt-0.5">{subnetCalcResult.netmask}</div>
+                  <div className="text-sm font-bold text-ink mt-0.5">{subnetCalcResult.netmask}</div>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'}`}>
@@ -548,12 +548,12 @@ export default function CheatSheetView({ theme = 'dark' }) {
                   isLight ? 'bg-amber-50/60 border-amber-200' : 'bg-amber-950/20 border-amber-900/40'
                 }`}>
                   <div>
-                    <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 font-medium">Полезных адресов для устройств:</span>
+                    <span className="text-[11px] font-sans text-ink-muted font-medium">Полезных адресов для устройств:</span>
                     <div className="text-lg font-bold text-amber-500">{subnetCalcResult.usableHosts.toLocaleString()} хостов</div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 font-medium">Всего IP в блоке:</span>
-                    <div className="text-base font-semibold text-slate-700 dark:text-slate-300">{subnetCalcResult.totalHosts.toLocaleString()}</div>
+                    <span className="text-[11px] font-sans text-ink-muted font-medium">Всего IP в блоке:</span>
+                    <div className="text-base font-semibold text-ink-secondary">{subnetCalcResult.totalHosts.toLocaleString()}</div>
                   </div>
                 </div>
               </div>
@@ -596,7 +596,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 {item.desc}
               </p>
             </div>
@@ -611,11 +611,11 @@ export default function CheatSheetView({ theme = 'dark' }) {
             isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}>
             <div className="space-y-2">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+              <h4 className="font-bold text-sm text-ink flex items-center gap-1.5">
                 <Cable className="w-4 h-4 text-blue-500" />
                 <span>Схема раскладки витой пары T568B (Прямой кабель)</span>
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Стандарт, принятый в РФ и СНГ для подключения рабочих мест и патч-панелей:
               </p>
               <div className="grid grid-cols-2 gap-1.5 font-mono text-xs">
@@ -631,11 +631,11 @@ export default function CheatSheetView({ theme = 'dark' }) {
             </div>
 
             <div className="space-y-2">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+              <h4 className="font-bold text-sm text-ink flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 <span>Правило 90 + 10 метров (Permanent Link)</span>
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Максимальная протяженность канала Ethernet по витой паре — <strong>100 метров</strong>:
               </p>
               <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
@@ -675,10 +675,10 @@ export default function CheatSheetView({ theme = 'dark' }) {
                       <td className="py-2.5 px-4 text-slate-400">
                         {c.freq}
                       </td>
-                      <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-semibold">
+                      <td className="py-2.5 px-4 text-ink-secondary font-semibold">
                         {c.maxLen}
                       </td>
-                      <td className="py-2.5 px-4 font-sans text-slate-500 dark:text-slate-400 text-[11px]">
+                      <td className="py-2.5 px-4 font-sans text-ink-muted text-[11px]">
                         {c.use}
                       </td>
                     </tr>

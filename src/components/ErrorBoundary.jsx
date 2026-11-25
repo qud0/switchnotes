@@ -56,7 +56,7 @@ export class ErrorBoundary extends React.Component {
                 <h1 className="text-lg md:text-xl font-bold tracking-tight">
                   Произошла ошибка интерфейса
                 </h1>
-                <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-xs md:text-sm text-ink-muted">
                   SwitchBook перехватил сбой отображения компонентов
                 </p>
               </div>

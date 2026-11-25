@@ -653,7 +653,7 @@ export function PoeBudgetModal({
                           <button
                             type="button"
                             onClick={() => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, prev[item.key] - 1) }))}
-                            className="w-7 h-7 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs"
+                            className="w-7 h-7 rounded btn-secondary font-bold text-xs"
                           >
                             -
                           </button>
@@ -668,7 +668,7 @@ export function PoeBudgetModal({
                           <button
                             type="button"
                             onClick={() => setPlannerLoads(prev => ({ ...prev, [item.key]: prev[item.key] + 1 }))}
-                            className="w-7 h-7 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs"
+                            className="w-7 h-7 rounded btn-secondary font-bold text-xs"
                           >
                             +
                           </button>

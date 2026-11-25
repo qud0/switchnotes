@@ -538,7 +538,7 @@ export default function UsersModal({ isOpen, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="py-1.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition text-xs font-medium"
+            className="py-1.5 px-4 rounded-xl btn-secondary transition text-xs font-medium"
           >
             Закрыть
           </button>

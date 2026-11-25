@@ -113,8 +113,8 @@ export function VlanModal({ isOpen, onClose, vlans, onVlansUpdated, theme = 'dar
               <Tag className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Справочник VLAN</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Цвета и названия VLAN используются на всех коммутаторах</p>
+              <h2 className="text-lg font-semibold text-ink">Справочник VLAN</h2>
+              <p className="text-xs text-ink-muted">Цвета и названия VLAN используются на всех коммутаторах</p>
             </div>
           </div>
           <button
@@ -350,7 +350,7 @@ export function VlanModal({ isOpen, onClose, vlans, onVlansUpdated, theme = 'dar
           <button
             onClick={onClose}
             className={`px-4 py-2 rounded-lg text-sm transition-colors cursor-pointer ${
-              isLight ? 'bg-slate-200 hover:bg-slate-300 text-slate-800' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+              isLight ? 'bg-slate-200 hover:bg-slate-300 text-slate-800' : 'btn-secondary'
             }`}
           >
             Закрыть

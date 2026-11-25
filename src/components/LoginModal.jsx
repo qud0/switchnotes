@@ -43,67 +43,68 @@ export default function LoginModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 text-white overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style={{ backgroundColor: 'var(--bg-backdrop)' }}>
+      <div className="relative w-full max-w-md rounded-2xl ui-modal shadow-2xl p-6 overflow-hidden animate-pop-in">
         {/* Декоративное свечение */}
-        <div className="absolute -top-16 -right-16 w-36 h-36 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-36 h-36 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-36 h-36 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-36 h-36 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-edge">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30">
+            <div className="p-2 rounded-xl bg-accent-tint text-accent-text border border-accent-border">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold">Авторизация в системе</h2>
-              <p className="text-xs text-slate-400">Управление доступом SwitchBook RBAC</p>
+              <h2 className="text-lg font-bold text-ink">Авторизация в системе</h2>
+              <p className="text-xs text-ink-muted">Управление доступом SwitchBook RBAC</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-lg btn-ghost"
+            title="Закрыть"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {error && (
-          <div className="mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-sm text-red-300">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+          <div className="mt-4 p-3 rounded-xl flex items-center gap-2.5 text-sm" style={{ backgroundColor: 'var(--danger-tint)', borderColor: 'var(--danger-border)', borderWidth: '1px', color: 'var(--danger-text)' }}>
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-ink-secondary mb-1.5">
               Имя пользователя (логин)
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin / engineer / viewer"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm text-white placeholder-slate-500 outline-none transition"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl ui-input text-sm"
                 autoFocus
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-ink-secondary mb-1.5">
               Пароль
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm text-white placeholder-slate-500 outline-none transition"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl ui-input text-sm"
               />
             </div>
           </div>
@@ -111,7 +112,7 @@ export default function LoginModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-medium text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-blue-600/30 disabled:opacity-50"
+            className="w-full mt-2 py-2.5 px-4 rounded-xl btn-primary text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20"
           >
             <LogIn className="w-4 h-4" />
             {loading ? 'Вход в систему...' : 'Войти'}
@@ -119,34 +120,35 @@ export default function LoginModal({ isOpen, onClose }) {
         </form>
 
         {/* Быстрый вход под предустановленными ролями */}
-        <div className="mt-6 pt-5 border-t border-slate-800/80">
-          <p className="text-xs text-slate-400 mb-3 text-center">
+        <div className="mt-6 pt-5 border-t border-edge">
+          <p className="text-xs text-ink-muted mb-3 text-center">
             Быстрый вход под стандартными учетными записями:
           </p>
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() => handleQuickLogin('admin')}
-              className="p-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-800/50 text-left transition group"
+              className="p-2.5 rounded-xl text-left transition group border"
+              style={{ backgroundColor: 'var(--danger-tint)', borderColor: 'var(--danger-border)' }}
             >
-              <div className="text-xs font-bold text-red-300 group-hover:text-red-200">Администратор</div>
-              <div className="text-[10px] text-slate-400">admin / admin123</div>
+              <div className="text-xs font-bold" style={{ color: 'var(--danger-text)' }}>Администратор</div>
+              <div className="text-[10px] text-ink-muted mt-0.5">admin / admin123</div>
             </button>
             <button
               type="button"
               onClick={() => handleQuickLogin('engineer')}
-              className="p-2.5 rounded-xl bg-blue-950/40 hover:bg-blue-900/50 border border-blue-800/50 text-left transition group"
+              className="p-2.5 rounded-xl bg-accent-tint border border-accent-border text-left transition group hover:brightness-95"
             >
-              <div className="text-xs font-bold text-blue-300 group-hover:text-blue-200">Инженер</div>
-              <div className="text-[10px] text-slate-400">engineer / engineer123</div>
+              <div className="text-xs font-bold text-accent-text">Инженер</div>
+              <div className="text-[10px] text-ink-muted mt-0.5">engineer / engineer123</div>
             </button>
             <button
               type="button"
               onClick={() => handleQuickLogin('viewer')}
-              className="p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-750 border border-slate-700/80 text-left transition group"
+              className="p-2.5 rounded-xl btn-secondary text-left"
             >
-              <div className="text-xs font-bold text-slate-300 group-hover:text-slate-200">Наблюдатель</div>
-              <div className="text-[10px] text-slate-400">viewer / viewer123</div>
+              <div className="text-xs font-bold text-ink">Наблюдатель</div>
+              <div className="text-[10px] text-ink-muted mt-0.5">viewer / viewer123</div>
             </button>
           </div>
         </div>

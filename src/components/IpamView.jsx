@@ -38,7 +38,7 @@ const TYPE_COLORS = {
   ap: { bg: 'bg-amber-600', text: 'text-amber-600 dark:text-amber-400', badge: 'bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400' },
   phone: { bg: 'bg-teal-600', text: 'text-teal-600 dark:text-teal-400', badge: 'bg-teal-500/10 border-teal-500/20 text-teal-600 dark:text-teal-400' },
   dhcp: { bg: 'bg-slate-400', text: 'text-slate-500', badge: 'bg-slate-500/10 border-slate-500/20 text-slate-500' },
-  other: { bg: 'bg-slate-600', text: 'text-slate-600 dark:text-slate-400', badge: 'bg-slate-500/10 border-slate-500/20 text-slate-600 dark:text-slate-400' }
+  other: { bg: 'bg-slate-600', text: 'text-ink-muted', badge: 'bg-slate-500/10 border-slate-500/20 text-ink-muted' }
 };
 
 export function IpamView({
@@ -263,7 +263,7 @@ export function IpamView({
           isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
         }`}>
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Всего подсетей</div>
-          <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">
+          <div className="text-2xl font-bold font-mono text-ink mt-1">
             {vlans.filter(v => v.subnet).length}
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">Привязаны к VLAN</div>
@@ -313,7 +313,7 @@ export function IpamView({
         {/* Left Subnets List */}
         <aside className="w-full lg:w-80 shrink-0 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Подсети / VLAN ({vlans.length})
             </span>
             <div className="flex items-center gap-1.5">
@@ -327,7 +327,7 @@ export function IpamView({
               </button>
               <button
                 onClick={handleExportAllIpamCSV}
-                className="text-xs text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-xs text-ink-muted hover:text-emerald-600 dark:hover:text-emerald-400 font-medium flex items-center gap-1 cursor-pointer transition-colors"
                 title="Экспорт всей базы IPAM всех VLAN в Excel (CSV)"
               >
                 <Download className="w-3.5 h-3.5 text-emerald-500" />
@@ -365,7 +365,7 @@ export function IpamView({
                         className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: v.color || '#3b82f6' }}
                       />
-                      <span className="font-bold text-xs truncate text-slate-900 dark:text-white">
+                      <span className="font-bold text-xs truncate text-ink">
                         VLAN {v.id}: {v.name}
                       </span>
                     </div>
@@ -399,7 +399,7 @@ export function IpamView({
               isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900/90 border-slate-800 text-slate-100'
             }`}>
               {/* Subnet Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-edge">
                 <div className="flex items-start gap-3">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md"
@@ -409,7 +409,7 @@ export function IpamView({
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <h2 className="text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
+                      <h2 className="text-xl font-bold font-mono tracking-tight text-ink">
                         {selectedVlan.subnet || 'Подсеть не настроена'}
                       </h2>
                       <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
@@ -417,11 +417,11 @@ export function IpamView({
                       </span>
                     </div>
                     <div className="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
-                      <span>Шлюз: <strong className="font-mono text-slate-700 dark:text-slate-300">{selectedVlan.gateway || '—'}</strong></span>
+                      <span>Шлюз: <strong className="font-mono text-ink-secondary">{selectedVlan.gateway || '—'}</strong></span>
                       <span>•</span>
-                      <span>DHCP-пул: <strong className="font-mono text-slate-700 dark:text-slate-300">{selectedVlan.dhcpRange || 'Отключен'}</strong></span>
+                      <span>DHCP-пул: <strong className="font-mono text-ink-secondary">{selectedVlan.dhcpRange || 'Отключен'}</strong></span>
                       <span>•</span>
-                      <span>DNS: <strong className="font-mono text-slate-700 dark:text-slate-300">{selectedVlan.dns || '—'}</strong></span>
+                      <span>DNS: <strong className="font-mono text-ink-secondary">{selectedVlan.dns || '—'}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -500,7 +500,7 @@ export function IpamView({
 
               {/* View Switcher: Matrix Grid vs Table */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-1 p-1 rounded-xl border max-w-fit border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-1 p-1 rounded-xl border max-w-fit border-edge">
                   <button
                     onClick={() => setActiveTab('grid')}
                     className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
@@ -589,7 +589,7 @@ export function IpamView({
                       </div>
                     </div>
                   ) : (
-                    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 overflow-x-auto">
+                    <div className="p-4 rounded-xl border border-edge bg-slate-50/50 dark:bg-slate-950/40 overflow-x-auto">
                       {/* Grid of 254 IP addresses */}
                       <div className="min-w-[700px] grid grid-cols-16 gap-1.5">
                         {gridCells.map((cell) => {
@@ -687,7 +687,7 @@ export function IpamView({
                   </div>
 
                   {/* Table */}
-                  <div className="overflow-x-auto max-h-[75vh] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <div className="overflow-x-auto max-h-[75vh] overflow-y-auto rounded-xl border border-edge">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="sticky top-0 z-10 shadow-xs">
                         <tr className={`border-b font-mono text-[11px] uppercase ${
@@ -728,7 +728,7 @@ export function IpamView({
                                 <td className="py-2.5 px-3 font-mono font-bold text-blue-600 dark:text-blue-400">
                                   {item.ip}
                                 </td>
-                                <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white">
+                                <td className="py-2.5 px-3 font-medium text-ink">
                                   <div className="flex items-center gap-1.5">
                                     <span>{item.hostname || '—'}</span>
                                     {item.adSync && (

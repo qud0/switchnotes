@@ -201,19 +201,19 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
         {/* Modal Header */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 border-b border-edge flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-ink flex items-center gap-2">
                 Firmware Multi-Stage Canary Rollout
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono">
                   Safe Dual-Boot
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Поэтапное обновление прошивок SNR NAG и MikroTik RouterOS с Canary-пилотом и авто-откатом
               </p>
             </div>
@@ -221,7 +221,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
 
           <div className="flex items-center gap-2">
             {/* Simulation toggle */}
-            <label className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+            <label className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-edge text-xs text-ink-muted cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={isSimulation}
@@ -241,7 +241,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
         </div>
 
         {/* Wizard Stepper Progress Bar */}
-        <div className="px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 flex items-center justify-between text-xs">
+        <div className="px-6 py-3 border-b border-edge bg-slate-50 dark:bg-slate-950/40 flex items-center justify-between text-xs">
           {[
             { num: 1, label: '1. Образ и устройства' },
             { num: 2, label: '2. Pre-Flight Аудит' },
@@ -278,7 +278,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-xs font-semibold text-ink-secondary mb-1.5 block">
                   Выберите образ прошивки из проверенного репозитория:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -296,14 +296,14 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                       >
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="font-bold text-xs">{fw.model}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-ink-secondary font-mono">
                             {fw.vendor}
                           </span>
                         </div>
-                        <div className="text-xs font-mono font-semibold text-slate-900 dark:text-white">
+                        <div className="text-xs font-mono font-semibold text-ink">
                           v{fw.version}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                        <div className="text-[11px] text-ink-muted mt-1 truncate">
                           {fw.description}
                         </div>
                         <div className="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[10px] text-slate-400 font-mono">
@@ -319,7 +319,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
               {/* Switches Selection */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-semibold text-ink-secondary">
                     Целевые коммутаторы ({selectedSwitchIds.size} выбрано):
                   </label>
                   <button
@@ -366,8 +366,8 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                           />
                           <Server className="w-4 h-4 text-slate-400" />
                           <div>
-                            <div className="font-bold text-slate-900 dark:text-white font-mono">{sw.name}</div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                            <div className="font-bold text-ink font-mono">{sw.name}</div>
+                            <div className="text-[11px] text-ink-muted font-mono">
                               {sw.ip || 'Без IP'} • {sw.model || sw.vendor}
                             </div>
                           </div>
@@ -381,7 +381,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                           }`}>
                             {isCompatible ? 'Совместим' : 'Несовместим'}
                           </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 uppercase font-mono">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-ink-muted uppercase font-mono">
                             {sw.role || 'access'}
                           </span>
                         </div>
@@ -446,7 +446,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold font-mono text-slate-900 dark:text-white">{t.name}</span>
+                          <span className="font-bold font-mono text-ink">{t.name}</span>
                           <span className="text-[10px] text-slate-500 font-mono">({t.ip})</span>
                           {t.isCanary && (
                             <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold uppercase">
@@ -464,12 +464,12 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-ink-muted">
                         <div>
-                          Flash память: <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">{freeMb} MB</span> (требуется {reqMb} MB)
+                          Flash память: <span className="font-mono font-semibold text-ink-secondary">{freeMb} MB</span> (требуется {reqMb} MB)
                         </div>
                         <div>
-                          Текущая версия: <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">{t.currentVersion}</span>
+                          Текущая версия: <span className="font-mono font-semibold text-ink-secondary">{t.currentVersion}</span>
                         </div>
                         <div>
                           Целевая версия: <span className="font-mono font-semibold text-purple-600 dark:text-purple-400">v{t.targetVersion}</span>
@@ -500,18 +500,18 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
           {step === 3 && (
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl border bg-purple-500/5 border-purple-500/20 text-xs">
-                <div className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-1.5">
+                <div className="font-bold text-ink mb-1 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-purple-500" />
                   Принцип работы Canary-пилота:
                 </div>
-                <div className="text-slate-600 dark:text-slate-400 text-[11px]">
+                <div className="text-ink-muted text-[11px]">
                   Canary-коммутатор обновляется и перезагружается первым. Если он успешно выходит на связь и проходит пинг шлюза — обновление продолжается на остальную сеть. При сбое конвейер мгновенно останавливается с авто-откатом!
                 </div>
               </div>
 
               {/* Select Canary Switch */}
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-xs font-semibold text-ink-secondary mb-1.5 block">
                   Выберите коммутатор уровня доступа для Canary-пилота:
                 </label>
                 <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -545,7 +545,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                             className="w-4 h-4 text-purple-600 focus:ring-purple-500 cursor-pointer"
                           />
                           <div>
-                            <span className="font-bold font-mono text-slate-900 dark:text-white">{sw.name}</span>
+                            <span className="font-bold font-mono text-ink">{sw.name}</span>
                             <span className="text-[11px] text-slate-500 ml-2 font-mono">({sw.ip})</span>
                           </div>
                         </div>
@@ -569,12 +569,12 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
 
               {/* Batch Concurrency & Safeguards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 text-xs">
+                <div className="p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/30 border-edge text-xs">
                   <label className="font-semibold block mb-1">Размер пакета массовой раскатки:</label>
                   <select
                     value={batchSize}
                     onChange={(e) => setBatchSize(Number(e.target.value))}
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-edge-strong bg-white dark:bg-slate-900 text-xs font-mono"
                   >
                     <option value={1}>По 1 коммутатору (Максимальная безопасность)</option>
                     <option value={2}>По 2 коммутатора (Рекомендуется)</option>
@@ -582,7 +582,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                   </select>
                 </div>
 
-                <div className="p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 text-xs flex flex-col justify-center">
+                <div className="p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/30 border-edge text-xs flex flex-col justify-center">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -656,13 +656,13 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
                           : sState?.status === 'FAILED'
                           ? 'bg-rose-500/10 border-rose-500/40'
                           : sState?.status === 'SKIPPED'
-                          ? 'opacity-50 border-slate-200 dark:border-slate-800'
+                          ? 'opacity-50 border-edge'
                           : (isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-800')
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold font-mono text-slate-900 dark:text-white">{sw?.name || id}</span>
+                          <span className="font-bold font-mono text-ink">{sw?.name || id}</span>
                           {isCanary && (
                             <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold uppercase">
                               Canary
@@ -729,12 +729,12 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="p-4 border-t border-edge flex items-center justify-between gap-3">
           <div>
             {step === 2 && (
               <button
                 onClick={() => setStep(1)}
-                className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
               >
                 ← Назад к выбору
               </button>
@@ -742,7 +742,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
             {step === 3 && (
               <button
                 onClick={() => setStep(2)}
-                className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
               >
                 ← Назад к аудиту
               </button>
@@ -752,7 +752,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
             >
               {step === 4 ? 'Свернуть' : 'Отмена'}
             </button>

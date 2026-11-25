@@ -330,7 +330,7 @@ export default function WebSshModal({
               type="button"
               onClick={() => setShowSettings(!showSettings)}
               className={`h-8 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                showSettings ? 'bg-blue-600 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                showSettings ? 'bg-blue-600 text-white' : 'btn-secondary'
               }`}
               title="Параметры подключения SSH"
             >
@@ -341,7 +341,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleClearTerminal}
-              className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium cursor-pointer transition-colors"
               title="Очистить терминал (Ctrl+L)"
             >
               Очистить
@@ -350,7 +350,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleCopyLog}
-              className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Копировать текст сессии в буфер"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -360,7 +360,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleDownloadLog}
-              className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Скачать лог терминала в файл"
             >
               <Download className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={connectTerminal}
-              className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Переподключить сессию SSH"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="h-8 w-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer transition-colors"
+              className="h-8 w-8 rounded-lg btn-secondary flex items-center justify-center cursor-pointer transition-colors"
               title={isFullscreen ? 'Свернуть' : 'На весь экран'}
             >
               {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}

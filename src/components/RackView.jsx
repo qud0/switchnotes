@@ -484,15 +484,15 @@ export function RackView({
       isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900/90 border-slate-800 text-slate-100'
     }`}>
       {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-edge">
         <div>
           <div className="flex items-center gap-2">
             <Layers className="w-5 h-5 text-blue-500" />
-            <h2 className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold font-mono text-ink">
               Серверная 19" стойка (Rack Elevation & DCIM)
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Физическое размещение 1U–42U, трассировка патч-кордов и мониторинг мощности стойки
           </p>
         </div>
@@ -568,7 +568,7 @@ export function RackView({
                   ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                   : isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                  : 'btn-secondary'
               }`}
               title="Экспорт спецификации и чертежа стойки"
             >
@@ -682,9 +682,9 @@ export function RackView({
             <Gauge className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">Заполненность стойки</div>
+            <div className="text-[11px] text-ink-muted">Заполненность стойки</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+              <span className="text-lg font-bold font-mono text-ink">
                 {occupiedCount} / {totalUnits} U
               </span>
               <span className={`text-[10px] font-mono font-bold ${
@@ -712,9 +712,9 @@ export function RackView({
             <Zap className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">Потребляемая мощность</div>
+            <div className="text-[11px] text-ink-muted">Потребляемая мощность</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+              <span className="text-lg font-bold font-mono text-ink">
                 ~{dcimMetrics.totalWatts} Вт
               </span>
             </div>
@@ -732,9 +732,9 @@ export function RackView({
             <Thermometer className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">Тепловыделение</div>
+            <div className="text-[11px] text-ink-muted">Тепловыделение</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+              <span className="text-lg font-bold font-mono text-ink">
                 {dcimMetrics.heatBtu} BTU/ч
               </span>
             </div>
@@ -752,9 +752,9 @@ export function RackView({
             <Weight className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">Вес и плотность портов</div>
+            <div className="text-[11px] text-ink-muted">Вес и плотность портов</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+              <span className="text-lg font-bold font-mono text-ink">
                 ~{dcimMetrics.totalWeightKg} кг
               </span>
             </div>
@@ -791,7 +791,7 @@ export function RackView({
           {cablingSource ? (
             <button
               onClick={() => setCablingSource(null)}
-              className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1 btn-secondary rounded-lg text-xs font-medium cursor-pointer transition-colors"
             >
               Отменить выбор
             </button>
@@ -838,7 +838,7 @@ export function RackView({
       )}
 
       {/* 42U Mini-Ruler Navigator (Sticky Desktop Widget) */}
-      <div className="hidden xl:flex fixed right-6 top-32 z-30 flex-col items-center p-2 rounded-2xl border shadow-xl backdrop-blur-md transition-colors bg-white/95 dark:bg-slate-900/95 border-slate-200 dark:border-slate-800 animate-pop-in">
+      <div className="hidden xl:flex fixed right-6 top-32 z-30 flex-col items-center p-2 rounded-2xl border shadow-xl backdrop-blur-md transition-colors bg-white/95 dark:bg-slate-900/95 border-edge animate-pop-in">
         <span className="text-[9px] font-mono font-bold text-slate-400 mb-1">42U</span>
         <div className="flex flex-col gap-0.5 w-3.5">
           {Array.from({ length: totalUnits }).map((_, i) => {
@@ -1013,13 +1013,13 @@ export function RackView({
                       isCableActive
                         ? (isLight ? 'bg-blue-100/80 ring-2 ring-blue-500' : 'bg-blue-900/40 ring-2 ring-blue-500')
                         : mountedDevice
-                        ? (isLight ? 'bg-slate-100 hover:bg-blue-50' : 'bg-slate-900/90 hover:bg-slate-850')
+                        ? (isLight ? 'bg-slate-100 hover:bg-blue-50' : 'bg-slate-900/90 hover:bg-surface-hover')
                         : 'hover:bg-black/5 dark:hover:bg-white/5'
                     }`}
                   >
                     {/* Left 19" Steel Rail: Realistic Square Cage Nut Holes (EIA-310 standard 3-hole per U) */}
                     <div className="w-14 px-2 font-mono text-[10px] text-slate-400 font-bold flex items-center justify-between border-r-2 border-slate-300 dark:border-slate-800 select-none shrink-0 bg-slate-300/40 dark:bg-slate-950/60 h-full">
-                      <span className="text-slate-600 dark:text-slate-400">{uNumber}U</span>
+                      <span className="text-ink-muted">{uNumber}U</span>
                       {/* Realistic EIA-310 3 square holes per 1U */}
                       <div className="flex flex-col justify-around h-full py-1">
                         <div className="w-1.5 h-1.5 rounded-xs border border-slate-400 dark:border-slate-700 bg-slate-400/30 dark:bg-slate-800/50" />
@@ -1163,7 +1163,7 @@ export function RackView({
                                 </span>
                               )}
                               {mountedDevice.ip && (
-                                <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 hidden sm:inline">
+                                <span className="font-mono text-[10px] text-ink-muted hidden sm:inline">
                                   {mountedDevice.ip}
                                 </span>
                               )}

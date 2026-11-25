@@ -156,7 +156,7 @@ export function VirtualTdrTester({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink flex items-center gap-1.5">
                 <span>Аппаратный TDR-тест кабеля (Virtual Cable Tester)</span>
               </h4>
               {hasHardwareSwitch ? (
@@ -170,7 +170,7 @@ export function VirtualTdrTester({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-ink-muted mt-0.5">
               Импульсная рефлектометрия витой пары через чипсет {vendorName}: локализация обрывов, замыканий и замер длины до розетки ({connectedSocket || 'СКС'}).
             </p>
           </div>

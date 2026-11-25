@@ -441,7 +441,7 @@ export default function TroubleshooterModal({
                         }`}>
                           {finding.layer} • {finding.severity.toUpperCase()}
                         </span>
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h4 className="text-sm font-bold text-ink">
                           {finding.title}
                         </h4>
                       </div>
@@ -534,7 +534,7 @@ export default function TroubleshooterModal({
           </span>
           <button
             onClick={onClose}
-            className="h-8 px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-medium transition-colors cursor-pointer"
+            className="h-8 px-4 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

@@ -1208,21 +1208,21 @@ export function TopologyView({
       }`}
     >
       {/* Top Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-edge shrink-0">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
             <Network className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold font-mono text-ink">
                 Интерактивная топология сети
               </h2>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                 {nodeViewMode === 'ports' ? 'Порт-в-Порт (1U)' : 'Обзор'}
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {nodeViewMode === 'ports'
                 ? 'Прямая трассировка кабелей между физическими портами коммутаторов и патч-панелей'
                 : `${switches.length} коммутаторов • ${physicalLinks.length} линков`}
@@ -1543,7 +1543,7 @@ export function TopologyView({
             <select
               value={traceVlanId === null ? '' : traceVlanId}
               onChange={(e) => setTraceVlanId(e.target.value === '' ? null : Number(e.target.value))}
-              className="bg-transparent text-slate-900 dark:text-white font-mono text-xs focus:outline-hidden cursor-pointer"
+              className="bg-transparent text-ink font-mono text-xs focus:outline-hidden cursor-pointer"
             >
               <option value="" className={isLight ? 'bg-white text-slate-900' : 'bg-slate-900 text-slate-300'}>
                 -- Все VLAN --
@@ -2516,13 +2516,13 @@ export function TopologyView({
                 )}
 
                 {/* Node Header */}
-                <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div className="p-3 border-b border-edge flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-500 shrink-0">
                       <Server className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-mono font-bold text-xs truncate text-slate-900 dark:text-white">
+                      <h4 className="font-mono font-bold text-xs truncate text-ink">
                         {sw.name}
                       </h4>
                       <div className="flex items-center gap-1.5">
@@ -2844,7 +2844,7 @@ export function TopologyView({
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-xs text-slate-900 dark:text-white truncate">
+                        <span className="font-mono font-bold text-xs text-ink truncate">
                           {srv.name}
                         </span>
                         {isSrvIsolated ? (
@@ -2892,7 +2892,7 @@ export function TopologyView({
                               isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
                             }`}
                           >
-                            <span className="font-bold text-slate-700 dark:text-slate-300">{nic.name}</span>
+                            <span className="font-bold text-ink-secondary">{nic.name}</span>
                             <span className={`px-1 py-0.2 rounded-xs text-[9px] ${
                               is10G ? 'bg-amber-500/10 text-amber-400' : 'bg-blue-500/10 text-blue-400'
                             }`}>
@@ -2919,7 +2919,7 @@ export function TopologyView({
                               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800/60'
                             }`}
                           >
-                            <span className="text-slate-700 dark:text-slate-300 truncate max-w-[160px]" title={vm.role || vm.name}>
+                            <span className="text-ink-secondary truncate max-w-[160px]" title={vm.role || vm.name}>
                               {vm.name}
                             </span>
                             <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
@@ -2989,12 +2989,12 @@ export function TopologyView({
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-xs truncate text-slate-900 dark:text-white" title={ws.name}>
+                        <span className="font-mono font-bold text-xs truncate text-ink" title={ws.name}>
                           {ws.name}
                         </span>
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                       </div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                      <div className="text-[10px] text-ink-muted font-mono truncate">
                         {ws.ip || 'DHCP'}
                       </div>
                     </div>
@@ -3020,7 +3020,7 @@ export function TopologyView({
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-800/60">
+                  <div className="flex items-center justify-between text-[10px] text-ink-muted pt-1 border-t border-slate-200/60 dark:border-slate-800/60">
                     <span className="truncate max-w-[140px]" title={ws.location || 'Локация'}>
                       📍 {ws.location || 'Офис'}
                     </span>
@@ -3082,7 +3082,7 @@ export function TopologyView({
                     <Zap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-mono font-bold text-sm text-ink">
                       Шлюз ядра (L3 Router)
                     </h3>
                     <span className="text-xs text-blue-500 font-mono font-bold">{coreSwitch.name}</span>
@@ -3116,7 +3116,7 @@ export function TopologyView({
                           className="w-3.5 h-3.5 rounded-full shrink-0"
                           style={{ backgroundColor: sub.vlan.color || '#3b82f6' }}
                         />
-                        <h4 className="font-mono font-bold text-xs text-slate-900 dark:text-white truncate">
+                        <h4 className="font-mono font-bold text-xs text-ink truncate">
                           VLAN {sub.vlan.id} ({sub.vlan.name})
                         </h4>
                       </div>
@@ -3128,7 +3128,7 @@ export function TopologyView({
                     <div className="mt-2.5 p-2 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-[11px] space-y-1">
                       <div className="flex items-center justify-between text-slate-500">
                         <span>Подсеть:</span>
-                        <span className="font-bold text-slate-700 dark:text-slate-300">{sub.vlan.subnet}</span>
+                        <span className="font-bold text-ink-secondary">{sub.vlan.subnet}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-500">
                         <span>Шлюз:</span>
@@ -3273,7 +3273,7 @@ export function TopologyView({
 
             {/* Expanded Detailed Breakdown */}
             {isChaosHudExpanded && (
-              <div className="space-y-2.5 pt-1 border-t border-slate-200 dark:border-slate-800 font-mono text-[11px]">
+              <div className="space-y-2.5 pt-1 border-t border-edge font-mono text-[11px]">
                 {/* Rerouted Links (RSTP Failover) */}
                 {chaosCalculation.reroutedLinks.length > 0 && (
                   <div>
@@ -3364,7 +3364,7 @@ export function TopologyView({
             )}
 
             {/* HUD Footer Actions */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+            <div className="pt-2 border-t border-edge flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleTriggerRandomDisaster}
@@ -3392,7 +3392,7 @@ export function TopologyView({
           <div className={`absolute top-4 right-4 z-30 w-80 rounded-2xl border p-4 shadow-2xl backdrop-blur-md text-xs space-y-3 ${
             isLight ? 'bg-white/95 border-slate-300 text-slate-800' : 'bg-slate-900/95 border-slate-700 text-slate-100'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2 border-b border-edge">
               <span className="font-bold flex items-center gap-1.5 font-mono">
                 <LinkIcon className="w-3.5 h-3.5 text-blue-500" />
                 <span>Трассировка порта</span>
@@ -3406,13 +3406,13 @@ export function TopologyView({
             </div>
 
             <div className="space-y-2">
-              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px]">
+              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-edge font-mono text-[11px]">
                 <div className="text-slate-400 text-[10px]">Сторона A:</div>
                 <div className="font-bold text-blue-500">{selectedLink.sourceSwitch.name}</div>
                 <div className="text-slate-300">Порт: {selectedLink.sourcePort.name || selectedLink.sourcePort.number} (PVID {selectedLink.sourcePort.pvid})</div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px]">
+              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-edge font-mono text-[11px]">
                 <div className="text-slate-400 text-[10px]">Сторона B:</div>
                 <div className="font-bold text-blue-500">{selectedLink.targetSwitch.name}</div>
                 <div className="text-slate-300">Порт: {selectedLink.targetPort.name || selectedLink.targetPort.number} (PVID {selectedLink.targetPort.pvid})</div>
@@ -3442,9 +3442,9 @@ export function TopologyView({
                   <div className="font-bold text-blue-500">{selectedLink.txMbps || 0} Мбит/с</div>
                 </div>
               </div>
-              <div className="pt-1 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[10px]">
+              <div className="pt-1 border-t border-edge/80 flex items-center justify-between text-[10px]">
                 <span className="text-slate-400">Утилизация полосы:</span>
-                <span className={`font-bold ${selectedLink.utilizationPct > 80 ? 'text-rose-500' : 'text-slate-700 dark:text-slate-200'}`}>
+                <span className={`font-bold ${selectedLink.utilizationPct > 80 ? 'text-rose-500' : 'text-ink-secondary'}`}>
                   {selectedLink.utilizationPct || 0}%
                 </span>
               </div>
@@ -3564,7 +3564,7 @@ export function TopologyView({
                       {bottleneckAnalysis.spofNodes.map(node => (
                         <div key={node.switchId} className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 font-mono text-[11px]">
                           <div className="font-bold text-amber-600 dark:text-amber-400">{node.name}</div>
-                          <div className="text-slate-500 dark:text-slate-400 text-[10px] mt-0.5">{node.reason}</div>
+                          <div className="text-ink-muted text-[10px] mt-0.5">{node.reason}</div>
                         </div>
                       ))}
                     </div>
@@ -3584,7 +3584,7 @@ export function TopologyView({
                           <div className="font-bold text-rose-600 dark:text-rose-400">
                             {b.sourceName} ⟷ {b.targetName}
                           </div>
-                          <div className="text-slate-500 dark:text-slate-400 text-[10px] mt-0.5">{b.reason}</div>
+                          <div className="text-ink-muted text-[10px] mt-0.5">{b.reason}</div>
                         </div>
                       ))}
                     </div>
@@ -3692,7 +3692,7 @@ export function TopologyView({
                     <Monitor className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-ink">
                       Подключить компьютер / ПК на схему
                     </h3>
                     <p className="text-[11px] text-slate-500">
@@ -3900,7 +3900,7 @@ export function TopologyView({
                   <button
                     type="button"
                     onClick={() => setIsAddWorkstationOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-xs"
+                    className="px-4 py-2 rounded-xl border border-edge-strong text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-xs"
                   >
                     Отмена
                   </button>
@@ -3925,19 +3925,19 @@ export function TopologyView({
               isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
             }`}>
               {/* Modal Header */}
-              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="p-4 border-b border-edge flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
                     <Radio className="w-5 h-5 animate-pulse" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 className="text-sm font-bold text-ink flex items-center gap-2">
                       LLDP / CDP Live Topology Auto-Stitcher
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-mono">
                         SNR & MikroTik
                       </span>
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-ink-muted">
                       Автоматическое обнаружение L2/L3 топологии, LACP агрегаций и STP Root/Standby портов
                     </p>
                   </div>
@@ -3951,7 +3951,7 @@ export function TopologyView({
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
                         stitchMode === 'auto'
                           ? 'bg-purple-600 text-white shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       Авто
@@ -3961,7 +3961,7 @@ export function TopologyView({
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
                         stitchMode === 'hardware'
                           ? 'bg-purple-600 text-white shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       Live SSH
@@ -3971,7 +3971,7 @@ export function TopologyView({
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
                         stitchMode === 'simulation'
                           ? 'bg-purple-600 text-white shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       Демо
@@ -3992,7 +3992,7 @@ export function TopologyView({
                 {lldpLoading ? (
                   <div className="py-16 flex flex-col items-center justify-center text-center space-y-3 text-slate-400">
                     <Radio className="w-10 h-10 text-purple-500 animate-pulse" />
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <div className="text-sm font-semibold text-ink">
                       Сканирование L2/L3 соседей по LLDP / CDP...
                     </div>
                     <div className="text-xs max-w-sm text-slate-500">
@@ -4012,7 +4012,7 @@ export function TopologyView({
                 ) : lldpData ? (
                   <>
                     {/* Live Hardware vs Simulation Banner */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/40 border-edge text-xs">
                       <div className="flex items-center gap-2.5">
                         {!lldpData.simulation ? (
                           <div className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
@@ -4024,13 +4024,13 @@ export function TopologyView({
                           </div>
                         )}
                         <div>
-                          <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                          <div className="font-semibold text-ink flex items-center gap-2">
                             {!lldpData.simulation ? 'Аппаратный опрос оборудования (Live SSH)' : 'Лабораторная симуляция топологии'}
                             <span className="text-[10px] text-slate-500 font-mono">
                               (Опрошено: {lldpData.successfulPolls || 0}/{lldpData.totalPolled || 0} свитчей)
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="text-[11px] text-ink-muted">
                             Собраны данные соседей LLDP, LACP bonding и STP-роли портов
                           </div>
                         </div>
@@ -4053,7 +4053,7 @@ export function TopologyView({
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
                       <div className={`p-2.5 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/40 border-slate-800'}`}>
                         <div className="text-[10px] text-slate-500">Всего связей</div>
-                        <div className="text-base font-bold font-mono text-slate-900 dark:text-white">{lldpData.totalLinks || 0}</div>
+                        <div className="text-base font-bold font-mono text-ink">{lldpData.totalLinks || 0}</div>
                       </div>
                       <div className={`p-2.5 rounded-xl border ${isLight ? 'bg-purple-50 border-purple-200' : 'bg-purple-500/10 border-purple-500/20'}`}>
                         <div className="text-[10px] text-purple-600 dark:text-purple-400">К сшиванию</div>
@@ -4074,13 +4074,13 @@ export function TopologyView({
                     </div>
 
                     {/* Filter Tabs */}
-                    <div className="flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto text-xs">
+                    <div className="flex items-center gap-1.5 border-b border-edge pb-2 overflow-x-auto text-xs">
                       <button
                         onClick={() => setStitchTab('all')}
                         className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
                           stitchTab === 'all'
                             ? 'bg-purple-600 text-white'
-                            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                            : 'text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         Все ({lldpData.links?.length || 0})
@@ -4208,13 +4208,13 @@ export function TopologyView({
                                       <Server className="w-4 h-4" />
                                     </div>
                                     <div className="min-w-0">
-                                      <div className="font-bold text-xs font-mono truncate text-slate-900 dark:text-white">
+                                      <div className="font-bold text-xs font-mono truncate text-ink">
                                         {link.sourceSwitch?.name}
                                       </div>
-                                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5">
+                                      <div className="text-[11px] text-ink-muted font-mono flex items-center gap-1.5">
                                         <span>{link.sourcePort?.name || `Порт ${link.sourcePort?.number}`}</span>
                                         {link.stp?.sourceRole && (
-                                          <span className="text-[9px] px-1 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono uppercase">
+                                          <span className="text-[9px] px-1 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-ink-muted font-mono uppercase">
                                             {link.stp.sourceRole}
                                           </span>
                                         )}
@@ -4253,10 +4253,10 @@ export function TopologyView({
                                       <Server className="w-4 h-4" />
                                     </div>
                                     <div className="min-w-0 sm:text-right">
-                                      <div className="font-bold text-xs font-mono truncate text-slate-900 dark:text-white">
+                                      <div className="font-bold text-xs font-mono truncate text-ink">
                                         {link.remoteSwitch?.name || 'Внешнее устройство'}
                                       </div>
-                                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                                      <div className="text-[11px] text-ink-muted font-mono">
                                         {link.remotePort?.name || `Порт ${link.remotePort?.number}`}
                                       </div>
                                     </div>
@@ -4297,19 +4297,19 @@ export function TopologyView({
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="p-4 border-t border-edge flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <button
                     onClick={() => handleOpenLldpModal()}
                     disabled={lldpLoading}
-                    className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3 py-2 rounded-xl border border-edge-strong text-ink-secondary hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 text-purple-400 ${lldpLoading ? 'animate-spin' : ''}`} />
                     <span>Повторить опрос</span>
                   </button>
 
                   {/* Prune Missing Checkbox */}
-                  <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+                  <label className="flex items-center gap-2 text-xs text-ink-muted cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={pruneMissing}
@@ -4323,7 +4323,7 @@ export function TopologyView({
                 <div className="flex items-center gap-2 self-end sm:self-auto">
                   <button
                     onClick={() => setIsLldpModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
                   >
                     Закрыть
                   </button>

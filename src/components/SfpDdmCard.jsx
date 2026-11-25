@@ -118,7 +118,7 @@ export function SfpDdmCard({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink flex items-center gap-1.5">
                 <span>Оптический мониторинг SFP / SFP+ (DDM)</span>
               </h4>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
@@ -135,7 +135,7 @@ export function SfpDdmCard({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-ink-muted mt-0.5">
               Телеметрия SFF-8472: оптическая мощность лазера Tx/Rx, затухание в волокне, температура и ток смещения.
             </p>
           </div>

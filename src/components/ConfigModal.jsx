@@ -101,14 +101,14 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold font-mono text-ink">
                   CLI Auto-Provisioning & Config Generator
                 </h2>
                 <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                   Ready-to-Deploy
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Генерация чистого исполняемого конфига для <strong className="font-mono text-slate-800 dark:text-slate-200">{switchData.name}</strong> ({switchData.model})
               </p>
             </div>
@@ -141,7 +141,7 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
                   className={`h-7 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     selectedVendor === v.id
                       ? 'bg-blue-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {v.label}

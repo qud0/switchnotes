@@ -202,7 +202,7 @@ export default function LiveWebPcap({ switchId, port, theme = 'dark' }) {
             className={`px-2.5 py-1.5 rounded-lg text-xs font-sans flex items-center gap-1 border transition-colors ${
               isPaused 
                 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' 
-                : (isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700')
+                : (isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200' : 'btn-secondary border-slate-700')
             }`}
             title="Пауза прокрутки без остановки сессии"
           >

@@ -304,7 +304,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
               } ${
                 isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                  : 'btn-secondary border-slate-700'
               }`}
               title="Выполнить моментальный опрос DDM оптических трансиверов по парку"
             >
@@ -692,7 +692,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
             className={`px-4 py-1.5 rounded-xl border font-semibold transition-colors cursor-pointer ${
               isLight
                 ? 'bg-slate-200 hover:bg-slate-300 text-slate-700 border-slate-300'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                : 'btn-secondary border-slate-700'
             }`}
           >
             Закрыть

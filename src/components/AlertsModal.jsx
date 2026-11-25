@@ -179,7 +179,7 @@ export function AlertsModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold font-mono tracking-tight text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold font-mono tracking-tight text-ink">
                   Журнал алертов и мониторинга (SNMP / Syslog)
                 </h2>
                 {unackCount > 0 && (
@@ -397,7 +397,7 @@ export function AlertsModal({
                   isLight ? 'border-slate-200 bg-slate-50' : 'border-slate-800 bg-slate-950/40'
                 }`}>
                   <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-                  <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  <h3 className="text-sm font-semibold text-ink-secondary">
                     Нет активных алертов
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
@@ -436,7 +436,7 @@ export function AlertsModal({
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-bold text-xs text-slate-900 dark:text-white font-mono">
+                            <span className="font-bold text-xs text-ink font-mono">
                               {evt.title}
                             </span>
                             <span className={`text-[10px] font-mono font-semibold px-2 py-0.2 rounded-full border ${
@@ -484,7 +484,7 @@ export function AlertsModal({
                             className={`h-8 px-2.5 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer ${
                               isLight
                                 ? 'bg-white border-slate-300 hover:bg-slate-100 text-slate-700'
-                                : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-200'
+                                : 'btn-secondary'
                             }`}
                             title="Перейти к коммутатору"
                           >
@@ -519,7 +519,7 @@ export function AlertsModal({
               </div>
               <button
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl btn-secondary text-xs font-semibold cursor-pointer"
               >
                 Закрыть
               </button>
@@ -549,7 +549,7 @@ export function AlertsModal({
                     <Bot className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-ink">
                       Telegram Бот (Push-уведомления)
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -565,7 +565,7 @@ export function AlertsModal({
                     onChange={(e) => setNotifSettings({ ...notifSettings, telegramEnabled: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-edge-strong after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>
               </div>
 
@@ -618,7 +618,7 @@ export function AlertsModal({
                     <Webhook className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-ink">
                       HTTP Webhook (Discord / Slack / Mattermost / Zabbix)
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -634,7 +634,7 @@ export function AlertsModal({
                     onChange={(e) => setNotifSettings({ ...notifSettings, webhookEnabled: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                  <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-edge-strong after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
                 </label>
               </div>
 
@@ -668,7 +668,7 @@ export function AlertsModal({
                     <Radio className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-ink flex items-center gap-2">
                       Enterprise Syslog (UDP 514)
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -729,7 +729,7 @@ export function AlertsModal({
                   <Sliders className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold text-ink">
                     Правила срабатывания фонового демона SNMP
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -816,7 +816,7 @@ export function AlertsModal({
                     ? 'opacity-50 cursor-not-allowed bg-slate-800 border-slate-700 text-slate-400'
                     : isLight
                     ? 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-700'
-                    : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-white'
+                    : 'btn-secondary'
                 }`}
               >
                 {testingNotification ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

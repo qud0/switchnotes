@@ -242,21 +242,21 @@ export function IpamScannerModal({
         }`}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-900/50">
+        <div className="p-4 sm:p-5 border-b border-edge flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20">
               <Radar className={`w-5 h-5 ${scanning ? 'animate-spin' : ''}`} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-bold text-base text-ink">
                   Сетевой сканер подсетей IPAM
                 </h3>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20">
                   ICMP & ARP Live Probe
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Параллельное сканирование подсети, определение MAC/OUI вендоров, Reverse DNS и аудит расхождений с IPAM
               </p>
             </div>
@@ -271,11 +271,11 @@ export function IpamScannerModal({
         </div>
 
         {/* Toolbar & Controls */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-950/40 shrink-0">
+        <div className="p-4 border-b border-edge bg-slate-100/50 dark:bg-slate-950/40 shrink-0">
           <div className="flex flex-wrap items-center gap-3">
             {/* Subnet Input */}
             <div className="flex-1 min-w-[180px] max-w-xs">
-              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                 Подсеть (CIDR)
               </label>
               <input
@@ -292,7 +292,7 @@ export function IpamScannerModal({
 
             {/* VLAN Selector */}
             <div className="w-36">
-              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                 Привязка к VLAN
               </label>
               <select
@@ -322,7 +322,7 @@ export function IpamScannerModal({
                   className="sr-only peer"
                 />
                 <div className="w-8 h-4 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-blue-600"></div>
-                <span className="text-slate-700 dark:text-slate-300">Режим симуляции (Демо)</span>
+                <span className="text-ink-secondary">Режим симуляции (Демо)</span>
               </label>
             </div>
 
@@ -359,10 +359,10 @@ export function IpamScannerModal({
 
         {/* KPI Summary Cards */}
         {scanResult && (
-          <div className="p-4 border-b border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-5 gap-3 shrink-0 bg-slate-50/50 dark:bg-slate-900/40">
-            <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50">
+          <div className="p-4 border-b border-edge grid grid-cols-2 sm:grid-cols-5 gap-3 shrink-0 bg-slate-50/50 dark:bg-slate-900/40">
+            <div className="p-3 rounded-xl border border-edge bg-white dark:bg-slate-800/50">
               <div className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Всего адресов</div>
-              <div className="text-lg font-bold font-mono mt-1 text-slate-900 dark:text-white">
+              <div className="text-lg font-bold font-mono mt-1 text-ink">
                 {scanResult.totalScanned}
               </div>
               <div className="text-[10px] text-slate-400 mt-0.5">В подсети {scanResult.subnet}</div>
@@ -416,7 +416,7 @@ export function IpamScannerModal({
 
         {/* Filter Tabs & Search */}
         {scanResult && (
-          <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="p-3 border-b border-edge flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-1 overflow-x-auto">
               {[
                 { id: 'ALL', label: 'Все хосты', count: scanResult.hosts?.length || 0 },
@@ -436,7 +436,7 @@ export function IpamScannerModal({
                 >
                   <span>{tab.label}</span>
                   <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${
-                    activeFilter === tab.id ? 'bg-blue-700 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                    activeFilter === tab.id ? 'bg-blue-700 text-white' : 'bg-slate-200 dark:bg-slate-800 text-ink-muted'
                   }`}>
                     {tab.count}
                   </span>
@@ -460,7 +460,7 @@ export function IpamScannerModal({
 
               <button
                 onClick={handleExportCsv}
-                className="px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1 rounded-xl border border-edge-strong hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>CSV</span>
@@ -474,7 +474,7 @@ export function IpamScannerModal({
           {scanning ? (
             <div className="py-20 flex flex-col items-center justify-center text-center">
               <RefreshCw className="w-8 h-8 text-blue-500 animate-spin mb-3" />
-              <div className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="text-sm font-bold text-ink">
                 Выполняется параллельное сканирование подсети {subnet}...
               </div>
               <div className="text-xs text-slate-400 font-mono mt-1">
@@ -484,7 +484,7 @@ export function IpamScannerModal({
           ) : scanResult ? (
             filteredHosts.length > 0 ? (
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 uppercase tracking-wider select-none z-10">
+                <thead className="sticky top-0 bg-slate-100 dark:bg-slate-950 border-b border-edge text-[11px] font-mono text-slate-500 uppercase tracking-wider select-none z-10">
                   <tr>
                     <th className="py-2.5 px-3 w-8">
                       <button
@@ -570,7 +570,7 @@ export function IpamScannerModal({
                           )}
                         </td>
 
-                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-bold text-ink">
                           {h.ip}
                         </td>
 
@@ -584,7 +584,7 @@ export function IpamScannerModal({
                           )}
                         </td>
 
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-[11px] text-ink-secondary">
                           {h.mac || <span className="text-slate-400">—</span>}
                         </td>
 
@@ -605,7 +605,7 @@ export function IpamScannerModal({
                           )}
                         </td>
 
-                        <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-ink-secondary">
                           {h.hostname || <span className="text-slate-400">—</span>}
                         </td>
 
@@ -638,7 +638,7 @@ export function IpamScannerModal({
               <div className="p-4 rounded-2xl bg-blue-500/10 text-blue-500 dark:text-blue-400 mb-3 border border-blue-500/20">
                 <Radar className="w-10 h-10" />
               </div>
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+              <h4 className="font-bold text-sm text-ink">
                 Подсеть готова к сканированию
               </h4>
               <p className="text-xs text-slate-400 max-w-md mt-1">
@@ -650,7 +650,7 @@ export function IpamScannerModal({
 
         {/* Batch Action Bar Footer */}
         {scanResult && selectedIps.size > 0 && (
-          <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-blue-500/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="p-3 border-t border-edge bg-blue-500/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2 text-xs font-mono">
               <span className="font-bold text-blue-500 dark:text-blue-400">
                 Выбрано хостов: {selectedIps.size}
@@ -660,7 +660,7 @@ export function IpamScannerModal({
             <div className="flex items-center gap-2">
               {/* Type dropdown for import */}
               <div className="flex items-center gap-1.5 text-xs">
-                <span className="text-slate-500 dark:text-slate-400 text-[11px]">Тип устройства:</span>
+                <span className="text-ink-muted text-[11px]">Тип устройства:</span>
                 <select
                   value={batchType}
                   onChange={e => setBatchType(e.target.value)}

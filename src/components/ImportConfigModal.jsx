@@ -219,10 +219,10 @@ export function ImportConfigModal({ isOpen, onClose, onImport, theme = 'dark' })
               <FileCode className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold font-mono text-ink">
                 Быстрый импорт из CLI-конфига
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Вставьте вывод show running-config (SNR/Ubiquiti) или export (MikroTik)
               </p>
             </div>
@@ -294,10 +294,10 @@ interface TenGigabitEthernet 1/0/1
                 <span>Успешно распознано:</span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-                <div>Имя: <strong className="font-mono text-slate-900 dark:text-white">{parsedPreview.name}</strong></div>
-                <div>Вендор: <strong className="font-mono text-slate-900 dark:text-white">{parsedPreview.vendor}</strong></div>
-                <div>Распознано портов: <strong className="font-mono text-slate-900 dark:text-white">{parsedPreview.ports.length}</strong></div>
-                <div>Trunk-портов: <strong className="font-mono text-slate-900 dark:text-white">{parsedPreview.ports.filter(p => p.mode === 'trunk').length}</strong></div>
+                <div>Имя: <strong className="font-mono text-ink">{parsedPreview.name}</strong></div>
+                <div>Вендор: <strong className="font-mono text-ink">{parsedPreview.vendor}</strong></div>
+                <div>Распознано портов: <strong className="font-mono text-ink">{parsedPreview.ports.length}</strong></div>
+                <div>Trunk-портов: <strong className="font-mono text-ink">{parsedPreview.ports.filter(p => p.mode === 'trunk').length}</strong></div>
               </div>
             </div>
           )}

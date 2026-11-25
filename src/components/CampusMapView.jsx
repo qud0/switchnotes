@@ -472,14 +472,14 @@ export default function CampusMapView({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-ink">
                 Генплан завода & Межкорпусная сеть
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-amber-500/10 text-amber-500 border border-amber-500/20">
                 Кампус ({localBuildings.length} зданий)
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-ink-muted">
               Карта территории предприятия, корпуса цехов, ВОЛС магистрали и распределение коммутаторов
             </p>
           </div>
@@ -832,13 +832,13 @@ export default function CampusMapView({
                     <span className="text-lg leading-none shrink-0">{typeInfo.icon}</span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="font-bold text-xs truncate text-slate-900 dark:text-white" title={bld.name}>
+                        <h4 className="font-bold text-xs truncate text-ink" title={bld.name}>
                           {bld.name}
                         </h4>
                       </div>
                       <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
                         {bld.code && (
-                          <span className="font-bold px-1 rounded-xs bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                          <span className="font-bold px-1 rounded-xs bg-slate-200 dark:bg-slate-800 text-ink-secondary">
                             {bld.code}
                           </span>
                         )}
@@ -876,7 +876,7 @@ export default function CampusMapView({
                 {/* Building Content */}
                 <div className="p-3 space-y-2 text-xs">
                   {bld.description && (
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] text-ink-muted line-clamp-2 leading-relaxed">
                       {bld.description}
                     </p>
                   )}
@@ -1035,7 +1035,7 @@ export default function CampusMapView({
           <div className={`absolute top-4 right-4 z-20 w-88 rounded-2xl border p-4 shadow-2xl backdrop-blur-md text-xs space-y-3.5 ${
             isLight ? 'bg-white/95 border-slate-300 text-slate-800' : 'bg-slate-900/95 border-slate-700 text-slate-100'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2 border-b border-edge">
               <div className="flex items-center gap-2">
                 <Factory className="w-4 h-4 text-amber-500" />
                 <span className="font-bold text-sm truncate max-w-[210px]">{selectedBuilding.name}</span>
@@ -1051,15 +1051,15 @@ export default function CampusMapView({
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Код / Номер:</span>
-                <span className="font-mono font-bold text-slate-700 dark:text-slate-200">{selectedBuilding.code || '—'}</span>
+                <span className="font-mono font-bold text-ink-secondary">{selectedBuilding.code || '—'}</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Этажность:</span>
-                <span className="font-mono text-slate-700 dark:text-slate-200">{selectedBuilding.floorsCount} этажа(ей)</span>
+                <span className="font-mono text-ink-secondary">{selectedBuilding.floorsCount} этажа(ей)</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Адрес на площадке:</span>
-                <span className="text-slate-700 dark:text-slate-200 truncate max-w-[150px]">{selectedBuilding.address || 'Территория завода'}</span>
+                <span className="text-ink-secondary truncate max-w-[150px]">{selectedBuilding.address || 'Территория завода'}</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Тип связи:</span>
@@ -1068,7 +1068,7 @@ export default function CampusMapView({
             </div>
 
             {/* Equipment in Building Sidebar */}
-            <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="space-y-1.5 pt-2 border-t border-edge">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
                 <Server className="w-3.5 h-3.5 text-blue-500" />
                 <span>Оборудование в корпусе ({selectedBldSwitches.length})</span>
@@ -1111,10 +1111,10 @@ export default function CampusMapView({
             </div>
 
             {/* Quick Actions */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+            <div className="pt-2 border-t border-edge flex items-center gap-2">
               <button
                 onClick={() => handleOpenEditModal(selectedBuilding)}
-                className="flex-1 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-center font-medium cursor-pointer"
+                className="flex-1 py-1.5 rounded-xl border border-edge-strong text-ink-secondary hover:bg-slate-100 dark:hover:bg-slate-800 text-center font-medium cursor-pointer"
               >
                 Редактировать
               </button>
@@ -1143,7 +1143,7 @@ export default function CampusMapView({
                   <Factory className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold text-ink">
                     {editingBuilding ? 'Редактировать корпус завода' : 'Добавить корпус / цех завода'}
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1333,7 +1333,7 @@ export default function CampusMapView({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-xs"
+                  className="px-4 py-2 rounded-xl border border-edge-strong text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-xs"
                 >
                   Отмена
                 </button>
@@ -1355,7 +1355,7 @@ export default function CampusMapView({
           <div className={`absolute top-4 right-4 z-20 w-88 rounded-2xl border p-4 shadow-2xl backdrop-blur-md text-xs space-y-3.5 ${
             isLight ? 'bg-white/95 border-slate-300 text-slate-800' : 'bg-slate-900/95 border-slate-700 text-slate-100'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2 border-b border-edge">
               <div className="flex items-center gap-2">
                 <Disc className="w-4 h-4 text-amber-500" />
                 <span className="font-bold text-sm truncate max-w-[210px]">{selectedInfraPoint.name}</span>
@@ -1376,7 +1376,7 @@ export default function CampusMapView({
               {selectedInfraPoint.depthM !== undefined && (
                 <div className="flex items-center justify-between text-[11px] text-slate-500">
                   <span>Глубина заложения:</span>
-                  <span className="font-mono text-slate-700 dark:text-slate-200">{selectedInfraPoint.depthM} м</span>
+                  <span className="font-mono text-ink-secondary">{selectedInfraPoint.depthM} м</span>
                 </div>
               )}
               {selectedInfraPoint.splicesCount !== undefined && (
@@ -1399,7 +1399,7 @@ export default function CampusMapView({
           <div className={`absolute top-4 right-4 z-20 w-88 rounded-2xl border p-4 shadow-2xl backdrop-blur-md text-xs space-y-3.5 ${
             isLight ? 'bg-white/95 border-blue-300 text-slate-800' : 'bg-slate-900/95 border-blue-700 text-slate-100'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-2 border-b border-edge">
               <div className="flex items-center gap-2">
                 <Wifi className="w-4 h-4 text-blue-500 animate-pulse" />
                 <span className="font-bold text-sm truncate max-w-[210px]">{selectedWifiAp.name}</span>
@@ -1419,7 +1419,7 @@ export default function CampusMapView({
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>IP-адрес:</span>
-                <span className="font-mono text-slate-700 dark:text-slate-200">{selectedWifiAp.ip}</span>
+                <span className="font-mono text-ink-secondary">{selectedWifiAp.ip}</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>SSID сети:</span>
@@ -1427,7 +1427,7 @@ export default function CampusMapView({
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Радиус уверенного приёма:</span>
-                <span className="font-mono text-slate-700 dark:text-slate-200">{selectedWifiAp.radiusM} метров</span>
+                <span className="font-mono text-ink-secondary">{selectedWifiAp.radiusM} метров</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>Активных клиентов:</span>
@@ -1445,7 +1445,7 @@ export default function CampusMapView({
           <div className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl space-y-4 ${
             isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-edge">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <Gauge className="w-5 h-5" />
@@ -1469,7 +1469,7 @@ export default function CampusMapView({
 
             {/* Metrics Grid */}
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-edge space-y-1">
                 <span className="text-[10px] text-slate-400 uppercase font-semibold">Длина трассы</span>
                 <p className="text-base font-bold font-mono text-blue-500">
                   {inspectedLinkBudget.totalCableLengthM} м
@@ -1479,7 +1479,7 @@ export default function CampusMapView({
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-edge space-y-1">
                 <span className="text-[10px] text-slate-400 uppercase font-semibold">Итоговое затухание</span>
                 <p className="text-base font-bold font-mono text-emerald-400">
                   -{inspectedLinkBudget.budget?.totalLossDb} дБ
@@ -1491,7 +1491,7 @@ export default function CampusMapView({
             </div>
 
             {/* Losses breakdown table */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs font-mono">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-edge space-y-2 text-xs font-mono">
               <div className="flex items-center justify-between text-slate-400 text-[11px]">
                 <span>Потери в волокне (SMF 1310):</span>
                 <span className="text-slate-200">-{inspectedLinkBudget.budget?.fiberLoss} дБ</span>
@@ -1508,7 +1508,7 @@ export default function CampusMapView({
                 <span>Эксплуатационный запас старения:</span>
                 <span className="text-slate-200">-{inspectedLinkBudget.budget?.safetyMargin} дБ</span>
               </div>
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between font-bold text-xs">
+              <div className="pt-2 border-t border-edge flex items-center justify-between font-bold text-xs">
                 <span>Остаточный оптический запас:</span>
                 <span className={inspectedLinkBudget.budget?.marginDb > 0 ? 'text-emerald-400' : 'text-rose-500'}>
                   +{inspectedLinkBudget.budget?.marginDb} дБ ({inspectedLinkBudget.budget?.isHealthy ? 'Норма ГОСТ' : 'Критично'})

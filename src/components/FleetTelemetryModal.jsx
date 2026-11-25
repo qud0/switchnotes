@@ -179,7 +179,7 @@ scrape_configs:
               <span>Активные порты (UP)</span>
               <Layers className="w-3.5 h-3.5 text-blue-400" />
             </div>
-            <div className="text-xl font-bold font-mono mt-1 text-slate-900 dark:text-white">
+            <div className="text-xl font-bold font-mono mt-1 text-ink">
               {summary.totalActivePorts} <span className="text-xs text-slate-400 font-normal">из {summary.totalPortsCount}</span>
             </div>
             <div className="text-[10px] text-slate-400 mt-1 font-mono">
@@ -213,7 +213,7 @@ scrape_configs:
               <span>Prometheus /metrics</span>
               <BarChart3 className="w-3.5 h-3.5 text-amber-400" />
             </div>
-            <div className="text-sm font-bold font-mono mt-1 text-slate-900 dark:text-white flex items-center gap-1">
+            <div className="text-sm font-bold font-mono mt-1 text-ink flex items-center gap-1">
               <span>0.0.4 Text Format</span>
             </div>
             <a
@@ -300,7 +300,7 @@ scrape_configs:
                         <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">
                           {idx + 1}
                         </span>
-                        <span className="font-bold text-sm text-slate-900 dark:text-white">
+                        <span className="font-bold text-sm text-ink">
                           {item.switchName}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-700/40 text-slate-300">
@@ -385,7 +385,7 @@ scrape_configs:
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-rose-500 animate-pulse" />
-                        <span className="font-bold text-sm text-slate-900 dark:text-white">
+                        <span className="font-bold text-sm text-ink">
                           {item.switchName} • {item.portName} (№{item.portNumber})
                         </span>
                         <span className="text-slate-400 text-[11px]">

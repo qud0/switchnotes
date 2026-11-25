@@ -129,7 +129,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Введите IP (192.168.10.x), MAC, розетку (Р-1.1), кабинет (201) или имя устройства..."
-                className="w-full pl-11 pr-4 h-11 bg-slate-950/80 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="w-full pl-11 pr-4 h-11 bg-slate-950/80 border border-slate-700/80 rounded-xl text-white placeholder:text-ink-placeholder text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                 autoFocus
               />
             </div>
@@ -155,7 +155,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                 key={idx}
                 type="button"
                 onClick={() => { setQuery(item.q); handleSearch(item.q); }}
-                className="px-2.5 py-1 text-xs font-mono rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:border-slate-600 transition-colors"
+                className="px-2.5 py-1 text-xs font-mono rounded-lg btn-secondary hover:border-slate-600 transition-colors"
               >
                 {item.label}
               </button>
@@ -218,7 +218,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   <button
                     onClick={() => triggerPing(result.target.ip)}
                     disabled={pingLoading}
-                    className="h-9 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-2 transition-colors border border-slate-700"
+                    className="h-9 px-4 rounded-xl btn-secondary text-xs font-medium flex items-center gap-2 transition-colors border border-slate-700"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${pingLoading ? 'animate-spin' : ''}`} />
                     <span>Повторить пинг</span>
@@ -457,7 +457,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
           </span>
           <button
             onClick={onClose}
-            className="h-9 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors"
+            className="h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors"
           >
             Закрыть
           </button>

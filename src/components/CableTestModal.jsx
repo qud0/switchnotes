@@ -32,14 +32,14 @@ export function CableTestModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-ink">
                   Аппаратный тест кабеля (TDR)
                 </h3>
                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
                   {port.name || `Порт ${port.number}`}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <div className="flex items-center gap-2 text-xs text-ink-muted mt-0.5">
                 <span>{switchData.name}</span>
                 <span>•</span>
                 <span>{switchData.model || switchData.vendor}</span>
@@ -82,7 +82,7 @@ export function CableTestModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
           >
             Закрыть
           </button>

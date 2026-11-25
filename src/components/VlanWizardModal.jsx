@@ -262,21 +262,21 @@ export default function VlanWizardModal({
         }`}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-edge flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/20">
               <Zap className="w-5 h-5 text-blue-400" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-ink">
                   Мастер сквозного проброса VLAN (End-to-End Wizard)
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
                   v2.0
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Авто-маршрутизация тегов по цепочке транков между ядром, распределением и доступом
               </p>
             </div>
@@ -291,7 +291,7 @@ export default function VlanWizardModal({
         </div>
 
         {/* Step Indicator Tabs */}
-        <div className="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4 text-xs font-semibold">
+        <div className="px-5 pt-3 border-b border-edge flex items-center gap-4 text-xs font-semibold">
           <button
             onClick={() => setCurrentStep(1)}
             className={`pb-2.5 flex items-center gap-1.5 transition-all cursor-pointer border-b-2 ${
@@ -568,14 +568,14 @@ export default function VlanWizardModal({
               }`}>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                    <span className="text-sm font-bold text-ink">
                       Маршрут проброса VLAN {analysisResult.vlanId} ({analysisResult.vlanName})
                     </span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400">
                       {analysisResult.hopsCount} {analysisResult.hopsCount === 1 ? 'коммутатор' : 'коммутатора в цепи'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     {analysisResult.totalChangesNeeded > 0
                       ? `Требуется внести изменения на ${analysisResult.totalChangesNeeded} интерфейсах`
                       : 'Все порты вдоль маршрута уже содержат необходимые теги!'}
@@ -585,7 +585,7 @@ export default function VlanWizardModal({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleDownloadScripts}
-                    className="h-8 px-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 px-3 rounded-lg border border-edge-strong hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Скачать CLI</span>
@@ -619,7 +619,7 @@ export default function VlanWizardModal({
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="font-bold text-xs text-slate-900 dark:text-white font-mono">
+                                <span className="font-bold text-xs text-ink font-mono">
                                   {hop.switchName}
                                 </span>
                                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-mono">
@@ -690,7 +690,7 @@ export default function VlanWizardModal({
 
                   <button
                     onClick={() => handleCopyScript(activeScriptTab, analysisResult.vendorScripts[activeScriptTab])}
-                    className="h-8 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-xs"
+                    className="h-8 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     {copiedSwitchId === activeScriptTab ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedSwitchId === activeScriptTab ? 'Скопировано!' : 'Копировать скрипт'}</span>
@@ -760,12 +760,12 @@ export default function VlanWizardModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="p-4 sm:p-5 border-t border-edge flex items-center justify-between gap-3 shrink-0">
           <div>
             {currentStep === 2 && (
               <button
                 onClick={() => setCurrentStep(1)}
-                className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
               >
                 ← Изменить параметры
               </button>
@@ -775,7 +775,7 @@ export default function VlanWizardModal({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-edge-strong text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
             >
               Закрыть
             </button>

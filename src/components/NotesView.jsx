@@ -145,7 +145,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                   Notes & Cheatsheets
                 </span>
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Памятки по CLI, регламенты маркировки СКС, схемы обжима и настройки VLAN
               </p>
             </div>
@@ -165,7 +165,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
           isLight ? 'border-slate-200' : 'border-slate-800/80'
         }`}>
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-slate-500 dark:text-slate-400 mr-1 font-semibold">Категория:</span>
+            <span className="text-xs text-ink-muted mr-1 font-semibold">Категория:</span>
             <button
               onClick={() => setSelectedCategory('all')}
               className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
@@ -199,7 +199,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по тексту заметок..."
               className={`w-full h-8 pl-8 pr-3 border rounded-lg text-xs outline-none focus:border-blue-500 ${
-                isLight ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-400' : 'bg-slate-950/80 border-slate-700 text-white placeholder-slate-500'
+                isLight ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-ink-placeholder' : 'bg-slate-950/80 border-slate-700 text-white placeholder:text-ink-placeholder'
               }`}
             />
           </div>
@@ -257,7 +257,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-[11px] text-ink-muted font-medium">
                       {note.category} • {note.updatedAt ? new Date(note.updatedAt).toLocaleDateString() : ''}
                     </span>
                   </div>
@@ -436,7 +436,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   className={`h-9 px-4 rounded-xl font-medium cursor-pointer ${
-                    isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                    isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
                   }`}
                 >
                   Отмена

@@ -286,7 +286,7 @@ export function Header({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-sm sm:text-base font-mono tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+              <span className="font-bold text-sm sm:text-base font-mono tracking-tight text-ink whitespace-nowrap">
                 SwitchBook
               </span>
               <span className="hidden xl:inline-flex text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 whitespace-nowrap">
@@ -481,28 +481,24 @@ export function Header({
         {/* 3. Search Bar (Desktop inline >= lg) */}
         <div className="hidden lg:block relative shrink-0">
           <div className="relative w-36 xl:w-48 h-9">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Поиск... (Ctrl+K)"
-              className={`w-full h-9 border rounded-xl pl-8 pr-14 text-xs outline-none transition-all placeholder-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                isLight
-                  ? 'bg-slate-100/90 border-slate-200 text-slate-900 focus:bg-white'
-                  : 'bg-slate-900/90 border-slate-800 text-white focus:bg-slate-900'
-              }`}
+              className="w-full h-9 rounded-xl pl-8 pr-14 text-xs ui-input"
             />
             {searchQuery ? (
               <button
                 onClick={() => onSearchChange('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink text-xs cursor-pointer"
                 title="Очистить поиск"
               >
                 ✕
               </button>
             ) : (
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 hidden xl:inline-block text-[9px] font-mono text-slate-400 bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded border border-slate-300 dark:border-slate-700 pointer-events-none select-none">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 hidden xl:inline-block text-[9px] font-mono text-ink-muted bg-surface-subtle px-1 py-0.5 rounded border border-edge-strong pointer-events-none select-none">
                 Ctrl K
               </span>
             )}
@@ -546,7 +542,7 @@ export function Header({
                 {unreadAlertsCount}
               </span>
             ) : (
-              <span className="hidden xl:inline text-slate-500 dark:text-slate-400">Алерты</span>
+              <span className="hidden xl:inline text-ink-muted">Алерты</span>
             )}
           </button>
 
@@ -875,7 +871,7 @@ export function Header({
                     </button>
                   )}
 
-                  <div className="my-1.5 border-t border-slate-200 dark:border-slate-800" />
+                  <div className="my-1.5 border-t border-edge" />
                   <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Резервное копирование
                   </div>
@@ -978,10 +974,8 @@ export function Header({
               onOpenNewSwitch();
             }}
             disabled={!canEdit}
-            className={`h-9 px-2.5 sm:px-3 rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-blue-500 ${
-              canEdit
-                ? 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer active:scale-95'
-                : 'bg-slate-800 text-slate-500 cursor-not-allowed opacity-60'
+            className={`h-9 px-2.5 sm:px-3 rounded-xl text-xs shadow-xs flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+              canEdit ? 'btn-primary' : 'btn-secondary opacity-60'
             }`}
             title={canEdit ? 'Добавить новый коммутатор' : 'Только для инженера/администратора'}
           >
@@ -1030,7 +1024,7 @@ export function Header({
                 <div className={`absolute right-0 mt-2 w-72 rounded-2xl border shadow-2xl p-3 z-50 text-xs backdrop-blur-md ${
                   isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                 }`}>
-                  <div className="pb-2.5 mb-2.5 border-b border-slate-200 dark:border-slate-800">
+                  <div className="pb-2.5 mb-2.5 border-b border-edge">
                     <div className="flex items-center justify-between">
                       <div className="font-semibold text-sm truncate">{user?.name || user?.username || 'Гость'}</div>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
@@ -1091,7 +1085,7 @@ export function Header({
                     </button>
                   )}
 
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <div className="pt-2 border-t border-edge flex items-center justify-between">
                     <button
                       onClick={() => { onOpenLoginModal?.(); setUserMenuOpen(false); }}
                       className="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-medium cursor-pointer"
@@ -1236,7 +1230,7 @@ export function Header({
                     <span>Паспорт узла связи</span>
                   </button>
 
-                  <div className="my-1.5 border-t border-slate-200 dark:border-slate-800" />
+                  <div className="my-1.5 border-t border-edge" />
                   <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Справочники & База
                   </div>
@@ -1309,7 +1303,7 @@ export function Header({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Поиск по имени, IP, MAC, VLAN или комментарию..."
-              className={`w-full h-10 border rounded-xl pl-9 pr-16 text-xs outline-none transition-all placeholder-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`w-full h-10 border rounded-xl pl-9 pr-16 text-xs outline-none transition-all placeholder:text-ink-placeholder focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 isLight
                   ? 'bg-white border-slate-300 text-slate-900'
                   : 'bg-slate-950 border-slate-700 text-white'

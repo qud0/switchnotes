@@ -199,7 +199,7 @@ export function ActiveDirectoryModal({
                   LDAP + DNS
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Импорт учетных записей компьютеров, сопоставление IP-адресов через DNS и наполнение IPAM
               </p>
             </div>
@@ -317,7 +317,7 @@ export function ActiveDirectoryModal({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Domain Controller Host */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <Server className="w-3.5 h-3.5 text-blue-500" />
                     <span>Контроллер домена (DC / LDAP Host) *</span>
                   </label>
@@ -335,7 +335,7 @@ export function ActiveDirectoryModal({
 
                 {/* Port & TLS */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center justify-between">
                     <span>Порт подключения</span>
                     <label className="flex items-center gap-1.5 text-slate-500 cursor-pointer font-normal">
                       <input
@@ -368,7 +368,7 @@ export function ActiveDirectoryModal({
 
                 {/* Base DN */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <Globe className="w-3.5 h-3.5 text-blue-500" />
                     <span>Корневой Base DN домена *</span>
                   </label>
@@ -386,7 +386,7 @@ export function ActiveDirectoryModal({
 
                 {/* Specific OU / Search Base */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5 text-blue-500" />
                     <span>Подразделение поиска (OU / Search Base)</span>
                   </label>
@@ -404,7 +404,7 @@ export function ActiveDirectoryModal({
 
                 {/* Bind DN / Service Username */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5 text-blue-500" />
                     <span>Служебная учётная запись (Bind DN)</span>
                   </label>
@@ -422,7 +422,7 @@ export function ActiveDirectoryModal({
 
                 {/* Password */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <span>Пароль учетной записи</span>
                   </label>
                   <input
@@ -442,14 +442,14 @@ export function ActiveDirectoryModal({
               <div className={`p-4 rounded-xl border space-y-4 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="font-semibold text-xs text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                <div className="font-semibold text-xs text-ink-secondary uppercase tracking-wider">
                   Сопоставление IP-адресов и DNS
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Custom DNS server */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <label className="text-xs font-medium text-ink-muted">
                       DNS-сервер домена
                     </label>
                     <input
@@ -466,7 +466,7 @@ export function ActiveDirectoryModal({
 
                   {/* Filter Inactive Days */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <label className="text-xs font-medium text-ink-muted">
                       Исключать неактивные хосты
                     </label>
                     <div className="flex items-center gap-2">
@@ -487,7 +487,7 @@ export function ActiveDirectoryModal({
 
                   {/* Target VLAN fallback */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <label className="text-xs font-medium text-ink-muted">
                       Резервный VLAN (Fallback)
                     </label>
                     <select
@@ -664,7 +664,7 @@ export function ActiveDirectoryModal({
                   <div className="max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs">
                       <thead className={`sticky top-0 text-[10px] font-bold uppercase tracking-wider border-b z-10 ${
-                        isLight ? 'bg-slate-100 border-slate-200 text-slate-600' : 'bg-slate-850 border-slate-800 text-slate-400'
+                        isLight ? 'bg-slate-100 border-slate-200 text-slate-600' : 'bg-surface-subtle border-slate-800 text-slate-400'
                       }`}>
                         <tr>
                           <th className="py-2.5 px-3">Имя компьютера / DNS</th>
@@ -690,7 +690,7 @@ export function ActiveDirectoryModal({
                               <tr
                                 key={idx}
                                 className={`transition-colors ${
-                                  isLight ? 'hover:bg-slate-50' : 'hover:bg-slate-850/50'
+                                  isLight ? 'hover:bg-slate-50' : 'hover:bg-surface-hover'
                                 }`}
                               >
                                 <td className="py-2 px-3">
@@ -715,10 +715,10 @@ export function ActiveDirectoryModal({
                                     VLAN {item.vlanId}: {item.vlanName}
                                   </span>
                                 </td>
-                                <td className="py-2 px-3 font-sans text-slate-600 dark:text-slate-400 truncate max-w-[160px]" title={item.os}>
+                                <td className="py-2 px-3 font-sans text-ink-muted truncate max-w-[160px]" title={item.os}>
                                   {item.os || '—'}
                                 </td>
-                                <td className="py-2 px-3 font-sans text-slate-600 dark:text-slate-400 truncate max-w-[180px]" title={item.description}>
+                                <td className="py-2 px-3 font-sans text-ink-muted truncate max-w-[180px]" title={item.description}>
                                   {item.description || '—'}
                                 </td>
                                 <td className="py-2 px-3 font-sans">

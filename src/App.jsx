@@ -918,9 +918,7 @@ export default function App() {
   return (
     <div
       style={{ zoom: `${zoomLevel}%` }}
-      className={`min-h-screen flex flex-col transition-colors duration-200 ${
-        isLight ? 'bg-slate-100 text-slate-800' : 'bg-slate-950 text-slate-100'
-      }`}
+      className="min-h-screen flex flex-col transition-colors duration-200 bg-app text-ink"
     >
       {/* Top Header */}
       <Header

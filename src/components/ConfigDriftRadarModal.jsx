@@ -230,7 +230,7 @@ export function ConfigDriftRadarModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                <h3 className="font-mono font-bold text-base sm:text-lg text-ink">
                   Config Drift Radar & Auto-Rollback Engine
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
@@ -274,7 +274,7 @@ export function ConfigDriftRadarModal({
               <Server className="w-3.5 h-3.5 text-blue-400" />
               Всего свитчей
             </span>
-            <div className="text-xl font-bold font-mono mt-1 text-slate-900 dark:text-white">
+            <div className="text-xl font-bold font-mono mt-1 text-ink">
               {report?.totalSwitches ?? switches.length}
             </div>
           </div>
@@ -414,7 +414,7 @@ export function ConfigDriftRadarModal({
               <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/20">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
-              <h4 className="text-base font-bold text-slate-900 dark:text-white">
+              <h4 className="text-base font-bold text-ink">
                 Конфигурационный дрифт не обнаружен!
               </h4>
               <p className="text-xs text-slate-400 max-w-md">
@@ -451,7 +451,7 @@ export function ConfigDriftRadarModal({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="font-mono font-bold text-sm text-slate-900 dark:text-white truncate">
+                          <h4 className="font-mono font-bold text-sm text-ink truncate">
                             {item.switchName}
                           </h4>
                           <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20 font-semibold">
@@ -613,7 +613,7 @@ export function ConfigDriftRadarModal({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer transition-colors"
+            className="px-4 py-1.5 rounded-xl btn-secondary font-semibold cursor-pointer transition-colors"
           >
             Закрыть
           </button>

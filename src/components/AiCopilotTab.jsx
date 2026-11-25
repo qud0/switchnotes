@@ -150,7 +150,7 @@ export default function AiCopilotTab({
                   </span>
                 </h3>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-ink-muted">
                 Интерфейс {diagnosis.portName} • Свитч {diagnosis.switchName}
               </p>
             </div>
@@ -172,7 +172,7 @@ export default function AiCopilotTab({
             <div key={i} className={`p-2 rounded-xl text-xs border ${
               isLight ? 'bg-white border-slate-200 shadow-xs' : 'bg-black/20 border-slate-800/80'
             }`}>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">{cor.label}</span>
+              <span className="text-[10px] text-ink-muted block">{cor.label}</span>
               <span className={`font-mono font-bold ${
                 cor.status === 'critical' ? 'text-rose-500 dark:text-rose-400' :
                 cor.status === 'warning' ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
@@ -193,7 +193,7 @@ export default function AiCopilotTab({
         {/* Action Plan */}
         {diagnosis.actionPlan && diagnosis.actionPlan.length > 0 && (
           <div className="space-y-1.5 pt-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-ink-muted">
               Рекомендуемый порядок устранения:
             </span>
             <ul className={`space-y-1 text-xs ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
@@ -220,7 +220,7 @@ export default function AiCopilotTab({
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => handleCopy(diagnosis.remediationScript)}
-                  className="px-2 py-1 rounded-md text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 rounded-md text-[11px] btn-secondary flex items-center gap-1 transition-colors"
                 >
                   {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                   <span>{copied ? 'Скопировано' : 'Копировать'}</span>

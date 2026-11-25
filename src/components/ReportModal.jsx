@@ -384,14 +384,14 @@ export function ReportModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-ink">
                   Паспорт объекта и кабельный журнал
                 </h3>
                 <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                   PDF • Excel • HTML
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Полный технический паспорт узла связи со спецификацией портов, СКС, VLAN и IPAM
               </p>
             </div>

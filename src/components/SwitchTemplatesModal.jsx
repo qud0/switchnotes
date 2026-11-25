@@ -100,14 +100,14 @@ export function SwitchTemplatesModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-ink">
                   Каталог шаблонов сетевого оборудования
                 </h2>
                 <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-semibold">
                   {filteredTemplates.length} из {SWITCH_TEMPLATES.length} моделей
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Точные заводские профили оборудования (Eltex, Cisco, MikroTik, SNR, Huawei, D-Link, Zyxel, Ubiquiti) с реальной схемой портов
               </p>
             </div>
@@ -134,7 +134,7 @@ export function SwitchTemplatesModal({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск по модели, серии, PoE, 10G SFP+, названию..."
-                className={`w-full h-9 pl-9 pr-7 text-xs border rounded-xl outline-none transition-all placeholder-slate-400 focus:border-blue-500 ${
+                className={`w-full h-9 pl-9 pr-7 text-xs border rounded-xl outline-none transition-all placeholder:text-ink-placeholder focus:border-blue-500 ${
                   isLight
                     ? 'bg-white border-slate-200 text-slate-900'
                     : 'bg-slate-900 border-slate-800 text-white'
@@ -185,7 +185,7 @@ export function SwitchTemplatesModal({
                       ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
                       : (isLight
                           ? 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                          : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-850 hover:text-white')
+                          : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-surface-hover hover:text-white')
                   }`}
                 >
                   <span>{bf.label}</span>
@@ -207,7 +207,7 @@ export function SwitchTemplatesModal({
               isLight ? 'border-slate-300 bg-slate-50' : 'border-slate-800 bg-slate-950/40'
             }`}>
               <Server className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-              <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <h3 className="text-sm font-semibold text-ink-secondary">
                 Шаблоны не найдены
               </h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
@@ -250,12 +250,12 @@ export function SwitchTemplatesModal({
                       </div>
 
                       {/* Model Title */}
-                      <h3 className="font-bold text-base text-slate-900 dark:text-white font-mono leading-tight mb-2">
+                      <h3 className="font-bold text-base text-ink font-mono leading-tight mb-2">
                         {tmpl.model}
                       </h3>
 
                       {/* Description */}
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-2">
+                      <p className="text-xs text-ink-muted line-clamp-2 mb-2">
                         {tmpl.description}
                       </p>
 
@@ -321,7 +321,7 @@ export function SwitchTemplatesModal({
                       </div>
 
                       {/* Hardware Specs Grid */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2.5 border-y border-slate-200 dark:border-slate-800 text-[11px] mb-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2.5 border-y border-edge text-[11px] mb-3">
                         <div>
                           <span className="text-slate-400 block text-[10px] uppercase font-semibold">Медные порты</span>
                           <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
@@ -352,7 +352,7 @@ export function SwitchTemplatesModal({
 
                         <div>
                           <span className="text-slate-400 block text-[10px] uppercase font-semibold">Размер в стойке</span>
-                          <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                          <span className="font-mono font-bold text-ink-secondary">
                             {tmpl.unitHeight || 1}U (19")
                           </span>
                         </div>

@@ -364,7 +364,7 @@ export function BlastRadiusModal({
               type="button"
               onClick={onClose}
               disabled={isExecuting}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
             >
               Отмена (Безопасно)
             </button>

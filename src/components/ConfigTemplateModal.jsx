@@ -357,7 +357,7 @@ export function ConfigTemplateModal({
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopy}
-              className="h-8 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Скопировано!' : 'Копировать CLI'}</span>

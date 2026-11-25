@@ -656,7 +656,7 @@ export default function WebSerialModal({
                     className={`py-2 px-3 rounded-lg text-xs font-medium border text-center transition-all cursor-pointer ${
                       selectedVendor === 'snr'
                         ? 'bg-sky-500/20 text-sky-300 border-sky-500/50 shadow-sm'
-                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-slate-850'
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-surface-hover'
                     }`}
                   >
                     SNR (SNR-OS)
@@ -667,7 +667,7 @@ export default function WebSerialModal({
                     className={`py-2 px-3 rounded-lg text-xs font-medium border text-center transition-all cursor-pointer ${
                       selectedVendor === 'mikrotik'
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-sm'
-                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-slate-850'
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-surface-hover'
                     }`}
                   >
                     MikroTik (RouterOS)

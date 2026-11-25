@@ -609,10 +609,10 @@ export function ConfigBackupModal({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white font-mono truncate">
+                <h2 className="text-base font-bold text-ink font-mono truncate">
                   {switchData.name}
                 </h2>
-                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-300 dark:border-slate-700">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-ink-secondary font-semibold border border-edge-strong">
                   {switchData.vendor} {switchData.model}
                 </span>
                 {switchData.ip && (
@@ -621,7 +621,7 @@ export function ConfigBackupModal({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-xs text-ink-muted truncate">
                 Автоматический бэкап по SSH, версионирование и визуальное сравнение (Diff)
               </p>
             </div>
@@ -742,7 +742,7 @@ export function ConfigBackupModal({
                   isLight ? 'border-slate-200 bg-white' : 'border-slate-800 bg-slate-900/60'
                 }`}>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5 text-blue-500" />
                       Сбор по SSH
                     </span>
@@ -913,7 +913,7 @@ export function ConfigBackupModal({
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <div className="flex items-center gap-1.5">
                               <span className={`w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-500' : 'bg-slate-400'}`} />
-                              <span className="font-bold font-mono text-slate-900 dark:text-white">
+                              <span className="font-bold font-mono text-ink">
                                 {idx === 0 ? 'Текущая версия' : `Ревизия #${backups.length - idx}`}
                               </span>
                               {b.isGolden && (
@@ -998,7 +998,7 @@ export function ConfigBackupModal({
                         {/* Copy Button */}
                         <button
                           onClick={handleCopyConfig}
-                          className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                          className="h-7 px-2.5 rounded-lg btn-secondary hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copied ? 'Скопировано!' : 'Копировать'}</span>
@@ -1033,7 +1033,7 @@ export function ConfigBackupModal({
                           return (
                             <div
                               key={idx}
-                              className={`flex items-start hover:bg-slate-850 px-1 rounded-xs ${
+                              className={`flex items-start hover:bg-surface-hover px-1 rounded-xs ${
                                 isMatch ? 'bg-amber-500/20 border-l-2 border-amber-400' : ''
                               }`}
                             >
@@ -1986,7 +1986,7 @@ export function ConfigBackupModal({
                         <button
                           type="submit"
                           disabled={savingGitRemote}
-                          className="h-9 px-3 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer transition-colors shrink-0"
+                          className="h-9 px-3 rounded-lg border border-slate-700 btn-secondary text-xs font-medium cursor-pointer transition-colors shrink-0"
                         >
                           {savingGitRemote ? 'Сохранение...' : 'Задать Remote'}
                         </button>
@@ -2085,13 +2085,13 @@ export function ConfigBackupModal({
                     <RotateCcw className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-base font-bold text-ink flex items-center gap-2">
                       <span>Скрипт отката конфигурации</span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                         {switchData.vendor || 'RouterOS'}
                       </span>
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-ink-muted">
                       Откат нежелательных изменений ревизии B к базовой ревизии A на устройстве <strong>{switchData.name}</strong>
                     </p>
                   </div>
@@ -2128,14 +2128,14 @@ export function ConfigBackupModal({
                       setRollbackCopied(true);
                       setTimeout(() => setRollbackCopied(false), 2000);
                     }}
-                    className="h-7 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {rollbackCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{rollbackCopied ? 'Скопировано!' : 'Копировать'}</span>
                   </button>
                   <button
                     onClick={handleDownloadRollback}
-                    className="h-7 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Скачать скрипт</span>

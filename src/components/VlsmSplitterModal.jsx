@@ -308,13 +308,13 @@ export function VlsmSplitterModal({
               <Scissors className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-base font-bold text-ink flex items-center gap-2">
                 <span>Интерактивный калькулятор нарезки подсетей (VLSM)</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
                   Subnet Splitter
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Визуальное пропорциональное деление адресного пространства на подсети с генерацией шлюзов и VLAN
               </p>
             </div>
@@ -392,7 +392,7 @@ export function VlsmSplitterModal({
         )}
 
         {/* VISUAL PARTITION BAR (Disk-Manager style) */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="p-4 border-b border-edge shrink-0">
           <div className="flex items-center justify-between text-xs font-semibold mb-2">
             <span className="flex items-center gap-1.5 text-slate-400">
               <Layers className="w-4 h-4 text-indigo-400" />
@@ -470,10 +470,10 @@ export function VlsmSplitterModal({
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-sm text-slate-900 dark:text-white">
+                        <span className="font-mono font-bold text-sm text-ink">
                           {block.cidr}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-200 dark:bg-slate-800 text-ink-secondary">
                           /{p?.prefix}
                         </span>
                       </div>

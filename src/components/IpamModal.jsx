@@ -135,10 +135,10 @@ export function IpamModal({
               <Globe className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-ink">
                 {allocationData ? 'Редактировать IP-адрес' : 'Выделение IP-адреса'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Адресный план сети (IPAM)
               </p>
             </div>
@@ -156,7 +156,7 @@ export function IpamModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* VLAN Selector */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 VLAN и подсеть *
               </label>
               <select
@@ -177,7 +177,7 @@ export function IpamModal({
             {/* IP Address */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   IP-адрес *
                 </label>
                 <button
@@ -206,7 +206,7 @@ export function IpamModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Hostname */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Имя хоста / Оборудования
               </label>
               <input
@@ -222,7 +222,7 @@ export function IpamModal({
 
             {/* MAC Address */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 MAC-адрес
               </label>
               <input
@@ -240,7 +240,7 @@ export function IpamModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Device Type */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Тип устройства
               </label>
               <select
@@ -258,7 +258,7 @@ export function IpamModal({
 
             {/* Status */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Статус
               </label>
               <select
@@ -278,7 +278,7 @@ export function IpamModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Location */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Кабинет / Местоположение
               </label>
               <input
@@ -294,7 +294,7 @@ export function IpamModal({
 
             {/* Connected To (Switch port or Socket) */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Порт коммутатора / Розетка
               </label>
               <input
@@ -311,7 +311,7 @@ export function IpamModal({
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Назначение / Описание
             </label>
             <textarea
@@ -326,7 +326,7 @@ export function IpamModal({
           </div>
 
           {/* Actions */}
-          <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-3 flex items-center justify-end gap-3 border-t border-edge">
             <button
               type="button"
               onClick={onClose}

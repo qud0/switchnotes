@@ -368,7 +368,7 @@ export function ServersView({
         }`}>
           <div>
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Серверы & СХД</div>
-            <div className="text-2xl font-bold font-mono mt-1 text-slate-900 dark:text-white">
+            <div className="text-2xl font-bold font-mono mt-1 text-ink">
               {metrics.onlineServers} <span className="text-sm font-normal text-slate-500">/ {metrics.totalServers}</span>
             </div>
             <div className="text-[11px] text-emerald-500 flex items-center gap-1 mt-1 font-medium">
@@ -446,7 +446,7 @@ export function ServersView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск ноды, ВМ, IP, VLAN..."
-              className={`w-full h-9 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder-slate-400 focus:border-blue-500 ${
+              className={`w-full h-9 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder:text-ink-placeholder focus:border-blue-500 ${
                 isLight
                   ? 'bg-slate-100 border-slate-200 text-slate-900 focus:bg-white'
                   : 'bg-slate-950 border-slate-800 text-white focus:bg-slate-900'
@@ -643,7 +643,7 @@ export function ServersView({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-base text-slate-900 dark:text-white font-mono truncate">
+                        <h3 className="font-bold text-base text-ink font-mono truncate">
                           {srv.name}
                         </h3>
                         {srv.hostname && (
@@ -686,14 +686,14 @@ export function ServersView({
                         </span>
 
                         {srv.unit && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/10 text-ink-muted border border-slate-500/20">
                             Unit {srv.unit}{srv.unitHeight > 1 ? `-${srv.unit + srv.unitHeight - 1}` : ''} ({srv.unitHeight}U)
                           </span>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
+                      <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-ink-muted">
+                        <span className="flex items-center gap-1 font-medium text-ink-secondary">
                           <Terminal className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                           {srv.os || 'Linux'}
                         </span>
@@ -839,7 +839,7 @@ export function ServersView({
                                 }`}
                               >
                                 <div className="flex items-center justify-between">
-                                  <div className="flex items-center gap-1.5 font-mono font-bold text-xs text-slate-900 dark:text-white">
+                                  <div className="flex items-center gap-1.5 font-mono font-bold text-xs text-ink">
                                     <Cable className={`w-3.5 h-3.5 ${is10G ? 'text-amber-400' : 'text-blue-400'}`} />
                                     <span>{nic.name}</span>
                                   </div>
@@ -979,7 +979,7 @@ export function ServersView({
 
                                     {/* Name & OS */}
                                     <td className="py-2.5 px-3">
-                                      <div className="font-semibold text-slate-900 dark:text-white font-mono">
+                                      <div className="font-semibold text-ink font-mono">
                                         {vm.name}
                                       </div>
                                       <div className="text-[10px] text-slate-400">
@@ -1327,7 +1327,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
               <Cpu className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-ink">
                 {isEditing ? `Редактирование: ${server.name}` : 'Добавление сервера / гипервизора'}
               </h2>
               <p className="text-xs text-slate-400">
@@ -1624,7 +1624,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                     type="button"
                     onClick={() => handleApplyPresetNics('proxmox')}
                     className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
-                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300'
+                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
                     }`}
                   >
                     + Шаблон Proxmox (2×1G + 2×10G)
@@ -1633,7 +1633,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                     type="button"
                     onClick={() => handleApplyPresetNics('esxi')}
                     className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
-                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300'
+                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
                     }`}
                   >
                     + Шаблон ESXi (vmnic0..3)
@@ -1808,7 +1808,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                     type="button"
                     onClick={() => handleApplyPresetBridges('proxmox')}
                     className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
-                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300'
+                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
                     }`}
                   >
                     + Шаблон Proxmox (bond0 + vmbr0)
@@ -1817,7 +1817,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                     type="button"
                     onClick={() => handleApplyPresetBridges('esxi')}
                     className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
-                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300'
+                      isLight ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
                     }`}
                   >
                     + Шаблон ESXi (vSwitch0)
@@ -2064,7 +2064,7 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
               <Server className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-ink">
                 {isEditing ? `ВМ #${vm.vmid}: ${vm.name}` : `Новая ВМ на "${server.name}"`}
               </h2>
               <p className="text-xs text-slate-400">

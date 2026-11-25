@@ -170,7 +170,7 @@ export default function MacDiscoveryModal({
               className={`h-9 px-3 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                 showSshSettings
                   ? 'bg-blue-600 text-white border-blue-500'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+                  : 'btn-secondary border-slate-700'
               }`}
             >
               <Key className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export default function MacDiscoveryModal({
                 className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                   activeFilter === f.id
                     ? 'bg-blue-600 text-white'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                    : 'btn-secondary'
                 }`}
               >
                 {f.label}
@@ -324,7 +324,7 @@ export default function MacDiscoveryModal({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск по MAC, порту, IP..."
-                className="w-full h-8 pl-8 pr-3 bg-slate-950/80 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                className="w-full h-8 pl-8 pr-3 bg-slate-950/80 border border-slate-700 rounded-lg text-xs text-white placeholder:text-ink-placeholder focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -480,7 +480,7 @@ export default function MacDiscoveryModal({
                                 onOpenDeviceTrace(r.mac);
                               }
                             }}
-                            className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] inline-flex items-center gap-1 transition-colors border border-slate-700 cursor-pointer"
+                            className="h-7 px-2.5 rounded-lg btn-secondary text-[11px] inline-flex items-center gap-1 transition-colors border border-slate-700 cursor-pointer"
                             title="Открыть сквозную трассировку по MAC"
                           >
                             <Activity className="w-3 h-3 text-blue-400" />
@@ -503,7 +503,7 @@ export default function MacDiscoveryModal({
           </span>
           <button
             onClick={onClose}
-            className="h-9 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors cursor-pointer"
+            className="h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

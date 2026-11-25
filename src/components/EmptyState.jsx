@@ -28,11 +28,11 @@ export function EmptyState({
         <div className="w-10 h-10 rounded-xl mx-auto mb-2.5 flex items-center justify-center bg-blue-500/10 text-blue-500 dark:text-blue-400">
           <Icon className="w-5 h-5" />
         </div>
-        <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-snug">
+        <p className="text-xs font-semibold text-ink-secondary leading-snug">
           {title}
         </p>
         {description && (
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
+          <p className="text-[11px] text-ink-muted mt-1 max-w-xs mx-auto leading-relaxed">
             {description}
           </p>
         )}
@@ -52,7 +52,7 @@ export function EmptyState({
               <button
                 type="button"
                 onClick={secondaryAction.onClick}
-                className="px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium rounded-lg transition-colors cursor-pointer"
+                className="px-3 py-1.5 border border-edge-strong hover:bg-slate-100 dark:hover:bg-slate-800 text-ink-secondary text-[11px] font-medium rounded-lg transition-colors cursor-pointer"
               >
                 {secondaryAction.label}
               </button>
@@ -75,11 +75,11 @@ export function EmptyState({
       <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 border border-blue-500/20 text-blue-500 dark:text-blue-400 shadow-sm animate-pop-in">
         <Icon className="w-8 h-8" />
       </div>
-      <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100 mb-1">
+      <h3 className="text-base font-semibold text-ink mb-1">
         {title}
       </h3>
       {description && (
-        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+        <p className="text-xs text-ink-muted max-w-md leading-relaxed">
           {description}
         </p>
       )}
@@ -99,7 +99,7 @@ export function EmptyState({
             <button
               type="button"
               onClick={secondaryAction.onClick}
-              className="px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium rounded-xl transition-all cursor-pointer"
+              className="px-4 py-2 border border-edge-strong hover:bg-slate-100 dark:hover:bg-slate-800 text-ink-secondary text-xs font-medium rounded-xl transition-all cursor-pointer"
             >
               {secondaryAction.label}
             </button>

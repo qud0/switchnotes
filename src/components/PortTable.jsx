@@ -306,12 +306,12 @@ export function PortTable({
       isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900/90 border-slate-800 text-slate-100'
     }`}>
       {/* Header and Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-edge">
         <div>
-          <h2 className="text-base font-bold font-mono text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold font-mono text-ink">
             Кабельный журнал и таблица портов
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-ink-muted">
             Сводная таблица коммутации портов {switchData.name} ({ports.length} портов)
           </p>
         </div>
@@ -513,7 +513,7 @@ export function PortTable({
                     )}
 
                     {visibleColumns.includes('name') && (
-                      <td className="py-2.5 px-3 font-mono font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <td className="py-2.5 px-3 font-mono font-medium text-ink flex items-center gap-1.5">
                         <span>{port.name || `port ${port.number}`}</span>
                         {port.type === 'sfp' && (
                           <span className="text-[9px] px-1.5 py-0.2 rounded font-sans font-bold bg-purple-500/15 text-purple-400 border border-purple-500/25">
@@ -585,7 +585,7 @@ export function PortTable({
                     {visibleColumns.includes('connectedTo') && (
                       <td className="py-2.5 px-3">
                         {port.connectedTo ? (
-                          <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+                          <div className="flex items-center gap-1.5 text-ink-secondary">
                             <span className="font-mono text-xs">{port.connectedTo}</span>
                             {port.linkedSwitchId && (
                               <button
@@ -660,7 +660,7 @@ export function PortTable({
                                 e.stopPropagation();
                                 setCableTestPort(port);
                               }}
-                              className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 hover:border-blue-500/40 transition-all cursor-pointer shadow-2xs"
+                              className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-ink-muted hover:text-blue-500 dark:hover:text-blue-400 hover:border-blue-500/40 transition-all cursor-pointer shadow-2xs"
                               title="Аппаратный тест кабеля TDR (длина пар, обрывы, замыкания)"
                             >
                               <Activity className="w-3.5 h-3.5" />

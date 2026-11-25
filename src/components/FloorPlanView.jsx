@@ -679,7 +679,7 @@ export default function FloorPlanView({
                   ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
                   : isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                  : 'btn-secondary'
               }`}
             >
               <Edit2 className="w-3.5 h-3.5" />
@@ -714,7 +714,7 @@ export default function FloorPlanView({
                     ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                     : isLight
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                    : 'btn-secondary'
                 }`}
                 title="Экспорт плана этажа в PNG, SVG или PDF"
               >
@@ -878,7 +878,7 @@ export default function FloorPlanView({
                 className={`h-8 px-3 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition-colors cursor-pointer ${
                   isLight
                     ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+                    : 'btn-secondary border-slate-700'
                 }`}
                 title="Загрузить чертёж этажа (PNG, JPG, SVG) в качестве подложки"
               >
@@ -1438,9 +1438,9 @@ export default function FloorPlanView({
                       </div>
                     )}
                     {outletWiring.switchPort.description && (
-                      <div className="flex justify-between items-center pt-1 border-t border-slate-200 dark:border-slate-800/80">
+                      <div className="flex justify-between items-center pt-1 border-t border-edge/80">
                         <span className="text-slate-400 text-[11px]">Инфо порта:</span>
-                        <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate max-w-[150px]">
+                        <span className="text-ink-muted text-[11px] truncate max-w-[150px]">
                           «{outletWiring.switchPort.description}»
                         </span>
                       </div>
@@ -1454,7 +1454,7 @@ export default function FloorPlanView({
                 )}
 
                 {/* Edit Binding button */}
-                <div className="pt-1 border-t border-slate-200 dark:border-slate-800/80 flex items-center gap-1.5">
+                <div className="pt-1 border-t border-edge/80 flex items-center gap-1.5">
                   <button
                     onClick={() => {
                       setBindingOutlet(selectedOutlet);
@@ -1463,7 +1463,7 @@ export default function FloorPlanView({
                     className={`flex-1 h-8 rounded-lg border text-[11px] font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                       isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
-                        : 'bg-slate-900 hover:bg-slate-850 text-slate-300 border-slate-700'
+                        : 'bg-slate-900 hover:bg-surface-hover text-slate-300 border-slate-700'
                     }`}
                   >
                     <Link2 className="w-3.5 h-3.5 text-indigo-500" />
@@ -1497,7 +1497,7 @@ export default function FloorPlanView({
                     className={`w-full h-9 rounded-xl border font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                       isLight
                         ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                        : 'btn-secondary'
                     }`}
                   >
                     <Server className="w-3.5 h-3.5 text-indigo-500" />
@@ -1517,7 +1517,7 @@ export default function FloorPlanView({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between border-b pb-3">
                       <div>
-                        <h3 className="text-base font-bold font-sans text-slate-900 dark:text-white">{room.name}</h3>
+                        <h3 className="text-base font-bold font-sans text-ink">{room.name}</h3>
                         <p className="text-xs text-slate-500">Помещение этажа</p>
                       </div>
                       <div className="flex items-center gap-1">
@@ -1690,13 +1690,13 @@ function SocketBindingModal({
               <Link2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-ink flex items-center gap-2">
                 <span>Привязка розетки {outlet.socket}</span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 font-semibold">
                   {outlet.room}
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-muted">
                 Связать розетку этажа напрямую с физическим портом коммутатора
               </p>
             </div>
@@ -1713,7 +1713,7 @@ function SocketBindingModal({
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {/* Target Switch Selector */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Коммутатор доступа
             </label>
             <select
@@ -1734,7 +1734,7 @@ function SocketBindingModal({
           {/* Switch Port Selector */}
           {selectedSwitch && (
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                 Порт коммутатора
               </label>
               <select
@@ -1775,7 +1775,7 @@ function SocketBindingModal({
                 </span>
               </div>
               {selectedPort.connectedTo && (
-                <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800/80">
+                <div className="flex items-center justify-between pt-1 border-t border-edge/80">
                   <span className="text-slate-500">Подключено к:</span>
                   <span className="text-slate-400 truncate max-w-[200px]">«{selectedPort.connectedTo}»</span>
                 </div>
@@ -1827,7 +1827,7 @@ function SocketBindingModal({
               type="button"
               onClick={onClose}
               className={`h-9 px-4 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+                isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'btn-secondary border-slate-700'
               }`}
             >
               Отмена

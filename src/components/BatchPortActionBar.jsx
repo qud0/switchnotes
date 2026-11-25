@@ -269,7 +269,7 @@ export function BatchPortActionBar({
             <button
               type="button"
               onClick={() => setShowVlanPicker(!showVlanPicker)}
-              className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Tag className="w-3.5 h-3.5 text-blue-400" />
               <span>VLAN</span>
@@ -325,7 +325,7 @@ export function BatchPortActionBar({
             type="button"
             onClick={onOpenBatchDrawer}
             title="Открыть детальные настройки для всех выбранных портов"
-            className="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Sliders className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">Детально</span>

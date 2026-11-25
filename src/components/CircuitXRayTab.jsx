@@ -181,7 +181,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold truncate ${isLight ? 'text-slate-900' : 'text-white'}`} title={trace.endpoint.name}>
               {trace.endpoint.name}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] font-mono text-ink-muted">
               <div>IP: <span className={isLight ? 'text-slate-800 font-semibold' : 'text-slate-200'}>{trace.endpoint.ip || 'DHCP'}</span></div>
               <div className="truncate" title={trace.endpoint.mac}>MAC: <span>{trace.endpoint.mac || '—'}</span></div>
               <div>VLAN: <span className="text-blue-600 dark:text-blue-400 font-semibold">#{trace.endpoint.vlanId}</span></div>
@@ -199,7 +199,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
               {trace.socket.id}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
               <div className="truncate" title={trace.socket.room}>{trace.socket.room}</div>
               <div className="text-[10px] truncate">{trace.socket.cableType}</div>
               <div className="font-mono text-amber-600 dark:text-amber-400 font-semibold">{trace.socket.cableLengthMeters} м</div>
@@ -217,7 +217,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold truncate ${isLight ? 'text-slate-900' : 'text-white'}`} title={trace.patchPanel.name}>
               {trace.patchPanel.name}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
               <div>Порт: <b className={isLight ? 'text-slate-900 font-bold' : 'text-white'}>#{trace.patchPanel.portNum}</b></div>
               <div className="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
                 <CheckCircle2 className="w-3 h-3" />
@@ -237,7 +237,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold truncate ${isLight ? 'text-slate-900' : 'text-white'}`} title={trace.accessSwitch.name}>
               {trace.accessSwitch.name}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
               <div>Порт: <b className={isLight ? 'text-slate-900 font-bold' : 'text-white'}>{trace.accessSwitch.portName}</b></div>
               <div>VLAN: <span className="text-blue-600 dark:text-blue-400 font-semibold">{trace.accessSwitch.vlanName}</span></div>
               <div className="text-[10px]">{trace.accessSwitch.ip}</div>
@@ -255,7 +255,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
               {trace.uplink.portName}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
               <div>В ядро: <span className={isLight ? 'text-slate-800 font-medium' : 'text-slate-200'}>{trace.uplink.remoteSwitchName}</span></div>
               <div className="text-[10px] font-mono text-purple-600 dark:text-purple-300 truncate font-semibold" title={`VLANs: ${trace.uplink.trunkVlans.join(', ')}`}>
                 Tagged: {trace.uplink.trunkVlans.join(', ')}
@@ -274,7 +274,7 @@ export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {
             <div className={`text-xs font-bold font-mono ${isLight ? 'text-slate-900' : 'text-white'}`}>
               {trace.gateway.ip}
             </div>
-            <div className="mt-2 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
               <div>Сеть: <span className={`font-mono ${isLight ? 'text-slate-800 font-medium' : 'text-slate-200'}`}>{trace.gateway.subnet}</span></div>
               <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Шлюз активен</div>
             </div>

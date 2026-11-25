@@ -549,7 +549,7 @@ export default function NetworkToolsView({
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-ink">
                   Интеллектуальный «Траблшутер» сетевых неполадок (L1-L4)
                 </h2>
               </div>
@@ -616,7 +616,7 @@ export default function NetworkToolsView({
                   </span>
                   <Activity className="w-3.5 h-3.5 text-slate-500" />
                 </div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">{card.title}</h4>
+                <h4 className="text-xs font-bold text-ink">{card.title}</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed">{card.desc}</p>
               </div>
             ))}
@@ -635,19 +635,19 @@ export default function NetworkToolsView({
           }`}>
             <div className="flex flex-col lg:flex-row gap-4 items-end">
               <div className="flex-1 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-slate-300">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label className="text-xs font-semibold text-ink-secondary">
                     Диапазон или CIDR подсеть сканирования:
                   </label>
                   {/* Mode switcher: Live vs Simulation */}
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px]">
+                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-surface-subtle border border-edge text-[11px]">
                     <button
                       type="button"
                       onClick={() => setScanMode('simulation')}
                       className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                         scanMode === 'simulation'
                           ? 'bg-purple-600 text-white shadow-xs'
-                          : 'text-slate-400 hover:text-white'
+                          : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       Симуляция (Демо)
@@ -658,7 +658,7 @@ export default function NetworkToolsView({
                       className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                         scanMode === 'live'
                           ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'text-slate-400 hover:text-white'
+                          : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       Реальное время (Live)
@@ -667,27 +667,27 @@ export default function NetworkToolsView({
                 </div>
 
                 <div className="relative">
-                  <Globe className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Globe className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={scanSubnetInput}
                     onChange={(e) => setScanSubnetInput(e.target.value)}
                     placeholder="Например: 192.168.10.0/24 или 192.168.10.1 - 192.168.10.50"
-                    className="w-full h-11 pl-10 pr-4 bg-slate-950/80 border border-slate-700 rounded-xl text-white font-mono text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                    className="w-full h-11 pl-10 pr-4 ui-input rounded-xl font-mono text-sm"
                   />
                 </div>
               </div>
 
               {/* Quick VLAN shortcuts */}
               <div className="space-y-1.5">
-                <span className="text-xs text-slate-400 block font-medium">Быстрый выбор VLAN:</span>
+                <span className="text-xs text-ink-muted block font-medium">Быстрый выбор VLAN:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {vlans.filter(v => v.subnet).map(v => (
                     <button
                       key={v.id}
                       type="button"
                       onClick={() => setScanSubnetInput(v.subnet)}
-                      className="h-11 px-3 text-xs font-mono rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="h-11 px-3 text-xs font-mono rounded-xl btn-secondary flex items-center gap-1.5"
                     >
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
                       <span>{v.name} ({v.subnet})</span>
@@ -700,7 +700,7 @@ export default function NetworkToolsView({
               <button
                 onClick={handleStartScan}
                 disabled={isScanning || !scanSubnetInput.trim()}
-                className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all shrink-0 cursor-pointer"
+                className="h-11 px-6 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 shrink-0"
               >
                 {isScanning ? (
                   <>
@@ -717,10 +717,10 @@ export default function NetworkToolsView({
             </div>
 
             {/* Scan options row: ports and SNMP community */}
-            <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="pt-3 border-t border-edge flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-slate-400 font-semibold flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-ink-secondary font-semibold flex items-center gap-1">
+                  <Zap className="w-3.5 h-3.5 text-amber-500" />
                   <span>Порты оборудования:</span>
                 </span>
                 {[
@@ -731,7 +731,7 @@ export default function NetworkToolsView({
                   { port: 8080, label: 'UniFi Web (8080)' },
                   { port: 8443, label: 'UniFi SSL (8443)' }
                 ].map(p => (
-                  <label key={p.port} className="flex items-center gap-1.5 cursor-pointer text-slate-300 select-none">
+                  <label key={p.port} className="flex items-center gap-1.5 cursor-pointer text-ink-secondary select-none">
                     <input
                       type="checkbox"
                       checked={selectedScanPorts.includes(p.port)}
@@ -747,12 +747,12 @@ export default function NetworkToolsView({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-semibold">SNMP v2c Community:</span>
+                <span className="text-ink-secondary font-semibold">SNMP v2c Community:</span>
                 <input
                   type="text"
                   value={snmpCommunity}
                   onChange={(e) => setSnmpCommunity(e.target.value)}
-                  className="h-7 w-24 px-2 rounded bg-slate-950 border border-slate-700 text-white font-mono text-xs outline-none focus:border-blue-500"
+                  className="h-7 w-24 px-2 rounded ui-input font-mono text-xs"
                 />
               </div>
             </div>
@@ -932,7 +932,7 @@ export default function NetworkToolsView({
                                 <button
                                   type="button"
                                   onClick={() => onSelectSwitch && onSelectSwitch(dev.existingSwitchId)}
-                                  className="h-8 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                  className="h-8 px-3 rounded-lg btn-secondary text-xs inline-flex items-center gap-1"
                                 >
                                   <span>Открыть</span>
                                   <ChevronRight className="w-3 h-3" />
@@ -951,16 +951,16 @@ export default function NetworkToolsView({
 
           {/* Add Switch Modal */}
           {addSwitchModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Plus className="w-5 h-5 text-blue-500" />
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xs" style={{ backgroundColor: 'var(--bg-backdrop)' }}>
+              <div className="ui-modal rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5 animate-pop-in">
+                <div className="flex items-center justify-between pb-3 border-b border-edge">
+                  <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                    <Plus className="w-5 h-5 text-accent-text" />
                     <span>Добавление коммутатора в один клик</span>
                   </h3>
                   <button
                     onClick={() => setAddSwitchModal(null)}
-                    className="text-slate-400 hover:text-white p-1 rounded-lg"
+                    className="btn-ghost p-1.5 rounded-lg"
                   >
                     ✕
                   </button>
@@ -968,41 +968,41 @@ export default function NetworkToolsView({
 
                 <div className="grid grid-cols-2 gap-4 text-xs font-sans">
                   <div className="col-span-2">
-                    <label className="block text-slate-400 font-semibold mb-1">Имя коммутатора:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Имя коммутатора:</label>
                     <input
                       type="text"
                       value={addSwitchModal.name}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                      className="w-full h-9 px-3 rounded-lg ui-input font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">IP-адрес:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">IP-адрес:</label>
                     <input
                       type="text"
                       value={addSwitchModal.ip}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, ip: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">MAC-адрес:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">MAC-адрес:</label>
                     <input
                       type="text"
                       value={addSwitchModal.mac}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, mac: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">Вендор:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Вендор:</label>
                     <select
                       value={addSwitchModal.vendor}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, vendor: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-select"
                     >
                       <option value="MikroTik">MikroTik RouterOS</option>
                       <option value="SNR">SNR (NAG)</option>
@@ -1012,51 +1012,51 @@ export default function NetworkToolsView({
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">Модель:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Модель:</label>
                     <input
                       type="text"
                       value={addSwitchModal.model}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, model: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">Медные порты (RJ-45):</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Медные порты (RJ-45):</label>
                     <input
                       type="number"
                       value={addSwitchModal.copperPorts}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, copperPorts: parseInt(e.target.value) || 24 }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1">Оптические порты (SFP/SFP+):</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Оптические порты (SFP/SFP+):</label>
                     <input
                       type="number"
                       value={addSwitchModal.sfpPorts}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, sfpPorts: parseInt(e.target.value) || 2 }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input font-mono"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-slate-400 font-semibold mb-1">Расположение / Стойка:</label>
+                    <label className="block text-ink-secondary font-semibold mb-1">Расположение / Стойка:</label>
                     <input
                       type="text"
                       value={addSwitchModal.location}
                       onChange={(e) => setAddSwitchModal(prev => ({ ...prev, location: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white outline-none"
+                      className="w-full h-9 px-3 rounded-lg ui-input"
                     />
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+                <div className="pt-3 border-t border-edge flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setAddSwitchModal(null)}
-                    className="h-9 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                    className="h-9 px-4 rounded-xl btn-secondary text-xs"
                   >
                     Отмена
                   </button>
@@ -1064,7 +1064,7 @@ export default function NetworkToolsView({
                     type="button"
                     onClick={handleConfirmAddSwitch}
                     disabled={addingSwitch}
-                    className="h-9 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer shadow-sm"
+                    className="h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-sm"
                   >
                     {addingSwitch ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                     <span>Добавить коммутатор</span>
@@ -1081,15 +1081,13 @@ export default function NetworkToolsView({
       {/* ========================================================================= */}
       {activeTab === 'lldp' && (
         <div className="space-y-4">
-          <div className={`p-5 rounded-2xl border shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 ${
-            isLight ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
-          }`}>
+          <div className="p-5 rounded-2xl ui-card shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-bold flex items-center gap-2">
-                <Link2 className="w-5 h-5 text-indigo-400" />
+              <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                <Link2 className="w-5 h-5 text-indigo-500" />
                 <span>Авто-топология по LLDP / CDP (IEEE 802.1AB)</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Автоматическое обнаружение соседей через опрос LLDP-MIB / MNDP и соединение портов коммутаторов в интерактивной топологии
               </p>
             </div>
@@ -1099,7 +1097,7 @@ export default function NetworkToolsView({
                 type="button"
                 onClick={handleLoadLldpTopology}
                 disabled={lldpLoading}
-                className="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-xs"
+                className="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-xs disabled:opacity-50"
               >
                 {lldpLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
                 <span>Опросить соседей по LLDP</span>
@@ -1109,7 +1107,7 @@ export default function NetworkToolsView({
                 <button
                   type="button"
                   onClick={onNavigateToTopology}
-                  className="h-9 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-all border border-slate-700"
+                  className="h-9 px-4 rounded-xl btn-secondary text-xs flex items-center gap-1.5"
                 >
                   <Network className="w-3.5 h-3.5" />
                   <span>Открыть карту сети</span>
@@ -1232,14 +1230,14 @@ export default function NetworkToolsView({
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse" />
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-ink flex items-center gap-2">
                   <span>Сквозной проброс VLAN по цепочке коммутаторов (End-to-End Wizard)</span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
                     v2.0
                   </span>
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Интеллектуальный мастер автоматически находит путь между ядром сети и портом доступа, 
                 рассчитывает необходимые тегированные (Tagged / Trunk) порты на всех промежуточных коммутаторах 
                 и генерирует готовые команды для MikroTik RouterOS, SNR NAG, Cisco и Ubiquiti.
@@ -1276,22 +1274,22 @@ export default function NetworkToolsView({
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-bold flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-blue-500" />
+                <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                  <Sliders className="w-5 h-5 text-accent-text" />
                   <span>Массовый конфигуратор портов и VLAN (Batch Port Provisioning)</span>
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Групповая настройка портов Access/Trunk, PVID и STP со строгой автогенерацией команд под MikroTik, SNR и Ubiquiti и отправкой по SSH
                 </p>
               </div>
 
               {/* Target switch selector */}
               <div className="min-w-64">
-                <label className="text-xs font-semibold text-slate-400 block mb-1">Целевой коммутатор:</label>
+                <label className="text-xs font-semibold text-ink-secondary block mb-1">Целевой коммутатор:</label>
                 <select
                   value={provisionSwitchId}
                   onChange={(e) => setProvisionSwitchId(e.target.value)}
-                  className="w-full h-9 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs outline-none focus:border-blue-500"
+                  className="w-full h-9 px-3 rounded-xl ui-select font-mono text-xs"
                 >
                   {switches.map(sw => (
                     <option key={sw.id} value={sw.id}>
@@ -1303,10 +1301,10 @@ export default function NetworkToolsView({
             </div>
 
             {/* Interactive Port Grid Selector */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+            <div className="p-4 rounded-xl ui-card-subtle space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-300 flex items-center gap-2">
-                  <Hash className="w-3.5 h-3.5 text-blue-400" />
+                <span className="text-xs font-semibold text-ink-secondary flex items-center gap-2">
+                  <Hash className="w-3.5 h-3.5 text-accent-text" />
                   <span>Выберите группу портов для настройки (Выбрано: {selectedPortNumbers.length}):</span>
                 </span>
 
@@ -1314,35 +1312,35 @@ export default function NetworkToolsView({
                   <button
                     type="button"
                     onClick={handleSelectAllCopper}
-                    className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium cursor-pointer"
+                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Все RJ-45 (1-24)
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectHalf(1)}
-                    className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium cursor-pointer"
+                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Порты 1-12
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectHalf(2)}
-                    className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium cursor-pointer"
+                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Порты 13-24
                   </button>
                   <button
                     type="button"
                     onClick={handleSelectSfp}
-                    className="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium cursor-pointer"
+                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     SFP Аплинки
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedPortNumbers([])}
-                    className="h-7 px-2.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-[11px] font-medium cursor-pointer"
+                    className="h-7 px-2.5 rounded-lg btn-danger-soft text-[11px]"
                   >
                     Сбросить
                   </button>
@@ -1363,10 +1361,10 @@ export default function NetworkToolsView({
                       onClick={() => togglePortNumber(portNum)}
                       className={`h-8 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer flex flex-col items-center justify-center ${
                         isSelected
-                          ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-400'
+                          ? 'bg-accent text-white shadow-sm ring-2 ring-blue-400'
                           : isSfp
-                            ? 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                            : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800'
+                            ? 'border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300'
+                            : 'btn-secondary'
                       }`}
                     >
                       <span>{isSfp ? `S${portNum - 24}` : portNum}</span>
@@ -1379,13 +1377,13 @@ export default function NetworkToolsView({
             {/* VLAN & Parameter Form */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-sans">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1.5">Режим порта (Switchport Mode):</label>
-                <div className="flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                <label className="block text-ink-secondary font-semibold mb-1.5">Режим порта (Switchport Mode):</label>
+                <div className="flex rounded-xl bg-surface-subtle p-1 border border-edge">
                   <button
                     type="button"
                     onClick={() => setProvisionMode('access')}
                     className={`flex-1 h-7 rounded-lg font-semibold transition-all cursor-pointer ${
-                      provisionMode === 'access' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                      provisionMode === 'access' ? 'bg-accent text-white shadow-xs' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     Access (Untagged)
@@ -1394,7 +1392,7 @@ export default function NetworkToolsView({
                     type="button"
                     onClick={() => setProvisionMode('trunk')}
                     className={`flex-1 h-7 rounded-lg font-semibold transition-all cursor-pointer ${
-                      provisionMode === 'trunk' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                      provisionMode === 'trunk' ? 'bg-accent text-white shadow-xs' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     Trunk (Tagged)
@@ -1403,13 +1401,13 @@ export default function NetworkToolsView({
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1.5">
+                <label className="block text-ink-secondary font-semibold mb-1.5">
                   {provisionMode === 'access' ? 'Access VLAN (PVID):' : 'Native VLAN (PVID):'}
                 </label>
                 <select
                   value={provisionPvid}
                   onChange={(e) => setProvisionPvid(parseInt(e.target.value) || 1)}
-                  className="w-full h-9 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                  className="w-full h-9 px-3 rounded-xl ui-select font-mono"
                 >
                   {vlans.map(v => (
                     <option key={v.id} value={v.id}>
@@ -1420,18 +1418,18 @@ export default function NetworkToolsView({
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1.5">Описание (Interface Description):</label>
+                <label className="block text-ink-secondary font-semibold mb-1.5">Описание (Interface Description):</label>
                 <input
                   type="text"
                   value={provisionDesc}
                   onChange={(e) => setProvisionDesc(e.target.value)}
                   placeholder="USERS_LAN"
-                  className="w-full h-9 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                  className="w-full h-9 px-3 rounded-xl ui-input font-mono"
                 />
               </div>
 
               <div className="flex items-center gap-4 pt-6">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-300 select-none">
+                <label className="flex items-center gap-2 cursor-pointer text-ink-secondary select-none">
                   <input
                     type="checkbox"
                     checked={provisionEnableStp}
@@ -1441,7 +1439,7 @@ export default function NetworkToolsView({
                   <span>STP PortFast/Edge</span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer text-slate-300 select-none">
+                <label className="flex items-center gap-2 cursor-pointer text-ink-secondary select-none">
                   <input
                     type="checkbox"
                     checked={provisionEnablePoe}
@@ -1455,8 +1453,8 @@ export default function NetworkToolsView({
 
             {/* Tagged VLAN selection for Trunk */}
             {provisionMode === 'trunk' && (
-              <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800 space-y-2 text-xs">
-                <span className="text-slate-400 font-semibold block">Разрешенные тегированные VLAN (Allowed VLANs):</span>
+              <div className="p-3 rounded-xl ui-card-subtle space-y-2 text-xs">
+                <span className="text-ink-secondary font-semibold block">Разрешенные тегированные VLAN (Allowed VLANs):</span>
                 <div className="flex flex-wrap gap-2">
                   {vlans.map(v => {
                     const isChecked = provisionTaggedVlans.includes(v.id);
@@ -1471,8 +1469,8 @@ export default function NetworkToolsView({
                         }}
                         className={`h-7 px-3 rounded-lg font-mono text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                           isChecked
-                            ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+                            ? 'bg-accent text-white shadow-xs'
+                            : 'btn-secondary'
                         }`}
                       >
                         <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
@@ -1510,7 +1508,7 @@ export default function NetworkToolsView({
                   <button
                     type="button"
                     onClick={handleDownloadProvision}
-                    className="h-8 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                    className="h-8 px-3 rounded-lg btn-secondary font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Скачать файл</span>
@@ -1606,7 +1604,7 @@ export default function NetworkToolsView({
                   type="button"
                   onClick={handleApplyOnlyDb}
                   disabled={selectedPortNumbers.length === 0}
-                  className="w-full h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full h-9 rounded-xl btn-secondary text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Обновить только в базе SwitchBook</span>
@@ -1761,13 +1759,13 @@ export default function NetworkToolsView({
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                 }`}>
                   <span className="text-slate-500 block mb-1">Адрес сети:</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">{cidrData.network}/{cidrData.prefix}</span>
+                  <span className="font-mono font-bold text-ink text-sm">{cidrData.network}/{cidrData.prefix}</span>
                 </div>
                 <div className={`p-3 rounded-xl border ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                 }`}>
                   <span className="text-slate-500 block mb-1">Маска сети:</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">{cidrData.netmask}</span>
+                  <span className="font-mono font-bold text-ink text-sm">{cidrData.netmask}</span>
                 </div>
                 <div className={`p-3 rounded-xl border ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
@@ -1819,13 +1817,13 @@ export default function NetworkToolsView({
             <div className={`border rounded-2xl p-4 shadow-xl font-mono text-xs space-y-2 transition-colors ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <div className="text-slate-500 dark:text-slate-400 mb-2 font-sans font-semibold">Трассировка до {traceResult.host}:</div>
+              <div className="text-ink-muted mb-2 font-sans font-semibold">Трассировка до {traceResult.host}:</div>
               {traceResult.hops?.map(h => (
                 <div key={h.hop} className={`flex items-center gap-4 p-2 rounded-lg border ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                 }`}>
                   <span className="text-slate-400 w-8">#{h.hop}</span>
-                  <span className="text-slate-900 dark:text-white font-bold">{h.ip}</span>
+                  <span className="text-ink font-bold">{h.ip}</span>
                   <span className="text-emerald-500 font-semibold">{h.rtt} мс</span>
                 </div>
               ))}
@@ -1845,7 +1843,7 @@ export default function NetworkToolsView({
             <div className={`flex items-center justify-between pb-3 border-b ${
               isLight ? 'border-slate-200' : 'border-slate-800'
             }`}>
-              <span className="text-xs font-bold text-slate-900 dark:text-white">Бюджет блока питания PoE:</span>
+              <span className="text-xs font-bold text-ink">Бюджет блока питания PoE:</span>
               <div className="flex items-center gap-2">
                 {[250, 370, 500, 740].map(w => (
                   <button
@@ -1875,7 +1873,7 @@ export default function NetworkToolsView({
                 <div key={item.key} className={`p-3 rounded-xl border space-y-2 transition-colors ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                 }`}>
-                  <span className="text-slate-500 dark:text-slate-400 block">{item.label}</span>
+                  <span className="text-ink-muted block">{item.label}</span>
                   <input
                     type="number"
                     min="0"
@@ -1894,8 +1892,8 @@ export default function NetworkToolsView({
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
             }`}>
               <div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Нагрузка:</div>
-                <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
+                <div className="text-xs text-ink-muted">Нагрузка:</div>
+                <div className="text-lg font-bold font-mono text-ink">
                   {poeSummary.totalWatts}W из {poePsuWatts}W ({poeSummary.percent}%)
                 </div>
               </div>

@@ -85,7 +85,7 @@ export function PortTrafficHistory({
             <Activity className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-ink flex items-center gap-1.5">
               <span>Телеметрия трафика (SNMP)</span>
               {history.length > 0 && (
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Фоновый опрос активен" />
