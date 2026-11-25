@@ -104,11 +104,21 @@ export function createLabNode({
   }
 
   if (type === 'router') {
-    // L3 Router with SVI/inter-VLAN routing interfaces
-    const defaultInterfaces = interfaces.length > 0 ? interfaces : [
-      { id: 'if-vlan10', name: 'vlan10', vlanId: 10, ip: '192.168.10.1', mask: '255.255.255.0' },
-      { id: 'if-vlan20', name: 'vlan20', vlanId: 20, ip: '192.168.20.1', mask: '255.255.255.0' }
-    ];
+    // L3 Router with subinterfaces / SVI inter-VLAN routing interfaces
+    const defaultInterfaces = interfaces.length > 0
+      ? interfaces.map((itf, idx) => ({
+          id: itf.id || `sub-${itf.vlanId || idx + 1}`,
+          name: itf.name || `eth0.${itf.vlanId || (idx + 1) * 10}`,
+          physicalPort: itf.physicalPort || 'eth0',
+          vlanId: itf.vlanId !== undefined ? Number(itf.vlanId) : (idx + 1) * 10,
+          ip: itf.ip || `192.168.${(idx + 1) * 10}.1`,
+          mask: itf.mask || '255.255.255.0',
+          adminStatus: itf.adminStatus || 'up'
+        }))
+      : [
+          { id: 'sub-10', name: 'eth0.10', physicalPort: 'eth0', vlanId: 10, ip: '192.168.10.1', mask: '255.255.255.0', adminStatus: 'up' },
+          { id: 'sub-20', name: 'eth0.20', physicalPort: 'eth0', vlanId: 20, ip: '192.168.20.1', mask: '255.255.255.0', adminStatus: 'up' }
+        ];
 
     return {
       id: nodeId,
@@ -342,11 +352,27 @@ export function simulatePing({
         }
         // Switch to Router (Inter-VLAN gateway)
         else if (peerNode.type === 'router') {
-          hopDescription = `Передача пакета на шлюз по умолчанию (маршрутизатор "${peerNode.name}").`;
+          // Check if router has a subinterface configured with this 802.1Q VLAN tag
+          const incomingIf = (peerNode.interfaces || []).find(itf => Number(itf.vlanId) === Number(nextVlan));
+          if (!incomingIf) {
+            isDropped = true;
+            errorReason = `No subinterface with 802.1Q tag ${nextVlan} on router ${peerNode.name}`;
+            hopDescription = `Маршрутизатор "${peerNode.name}" не имеет субинтерфейса с тегом 802.1Q (VLAN ${nextVlan}). Кадр отброшен.`;
+          } else if (incomingIf.adminStatus === 'down') {
+            isDropped = true;
+            errorReason = `Subinterface ${incomingIf.name} is Administratively Down`;
+            hopDescription = `Субинтерфейс ${incomingIf.name} на маршрутизаторе "${peerNode.name}" выключен (Admin Down). Трафик отброшен.`;
+          } else {
+            hopDescription = `Передача пакета на шлюз по умолчанию (субинтерфейс ${incomingIf.name}, VLAN ${incomingIf.vlanId}).`;
+          }
         }
         // Switch to Destination Host
         else if (peerNode.type === 'pc' || peerNode.type === 'server') {
           if (peerNode.id === targetNode.id) {
+            // If hosts are in different subnets and packet has not yet been routed through a gateway, skip direct delivery
+            if (!current.isRouted && !isLocalSubnet) {
+              continue;
+            }
             // Check if destination access port matches current packet VLAN
             if (exitPort?.mode === 'access' && exitPort.pvid !== nextVlan) {
               isDropped = true;
@@ -367,9 +393,13 @@ export function simulatePing({
           isDropped = true;
           errorReason = `No route to target subnet ${targetNode.ip} on router ${currentNode.name}`;
           hopDescription = `Маршрутизатор "${currentNode.name}" не имеет интерфейса в подсети ${targetNode.ip}.`;
+        } else if (targetSubnetIf.adminStatus === 'down') {
+          isDropped = true;
+          errorReason = `Subinterface ${targetSubnetIf.name} is Administratively Down`;
+          hopDescription = `Исходящий субинтерфейс ${targetSubnetIf.name} на маршрутизаторе "${currentNode.name}" выключен (Admin Down). Маршрутизация невозможна.`;
         } else {
           nextVlan = targetSubnetIf.vlanId;
-          hopDescription = `Маршрутизация Inter-VLAN: перенаправление пакета в подсеть ${targetSubnetIf.ip} (VLAN ${targetSubnetIf.vlanId}).`;
+          hopDescription = `Маршрутизация Inter-VLAN: перенаправление пакета в подсеть ${targetSubnetIf.ip} через субинтерфейс ${targetSubnetIf.name} (VLAN ${targetSubnetIf.vlanId}).`;
         }
       }
 
