@@ -505,7 +505,11 @@ export function NetworkLabView({ theme = 'dark' }) {
               <h2 className="text-base font-bold font-mono text-slate-900 dark:text-white">
                 Лаборатория сети (L2/L3)
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                isLight
+                  ? 'bg-purple-100 text-purple-700 border-purple-200'
+                  : 'bg-purple-500/10 text-purple-400 border-purple-500/20'
+              }`}>
                 Interactive Sandbox
               </span>
             </div>
@@ -515,13 +519,19 @@ export function NetworkLabView({ theme = 'dark' }) {
           </div>
 
           {/* Mode Selector Tabs */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-800/60 border border-slate-700/60 text-xs ml-2">
+          <div className={`flex items-center gap-1 p-1 rounded-xl border text-xs ml-2 ${
+            isLight
+              ? 'bg-slate-100 border-slate-300'
+              : 'bg-slate-800/60 border-slate-700/60'
+          }`}>
             <button
               onClick={() => handleSwitchMode('training')}
               className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 labMode === 'training'
                   ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  : isLight
+                    ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
@@ -533,7 +543,9 @@ export function NetworkLabView({ theme = 'dark' }) {
               className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 labMode === 'exam'
                   ? 'bg-amber-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  : isLight
+                    ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
               }`}
             >
               <Trophy className="w-3.5 h-3.5" />
@@ -545,7 +557,9 @@ export function NetworkLabView({ theme = 'dark' }) {
               className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 labMode === 'ai_duel'
                   ? 'bg-rose-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  : isLight
+                    ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
               }`}
             >
               <Flame className="w-3.5 h-3.5" />
@@ -557,7 +571,9 @@ export function NetworkLabView({ theme = 'dark' }) {
               className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 labMode === 'custom'
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  : isLight
+                    ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -628,13 +644,19 @@ export function NetworkLabView({ theme = 'dark' }) {
         </div>
 
         {/* Center: Tool Modes */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-800/40 border border-slate-700/60">
+        <div className={`flex items-center gap-1.5 p-1 rounded-xl border ${
+          isLight
+            ? 'bg-slate-100 border-slate-300'
+            : 'bg-slate-800/40 border-slate-700/60'
+        }`}>
           <button
             onClick={() => { setToolMode('drag'); setConnectSource(null); }}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               toolMode === 'drag'
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                : isLight
+                  ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
             }`}
             title="Перемещение узлов по холсту"
           >
@@ -647,7 +669,9 @@ export function NetworkLabView({ theme = 'dark' }) {
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               toolMode === 'connect'
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                : isLight
+                  ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
             }`}
             title="Прокладка кабелей между портами"
           >
@@ -660,7 +684,9 @@ export function NetworkLabView({ theme = 'dark' }) {
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               toolMode === 'ping'
                 ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                : isLight
+                  ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
             }`}
             title="Тестирование пинга между узлами"
           >
@@ -672,7 +698,9 @@ export function NetworkLabView({ theme = 'dark' }) {
         {/* Right: Add Device Palette & Verify Button */}
         <div className="flex items-center gap-2">
           {/* Add Device Buttons */}
-          <div className="flex items-center gap-1 border-r border-slate-700/60 pr-2">
+          <div className={`flex items-center gap-1 border-r pr-2 ${
+            isLight ? 'border-slate-300' : 'border-slate-700/60'
+          }`}>
             <button
               onClick={() => handleAddNode('pc')}
               className={`p-2 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer ${
