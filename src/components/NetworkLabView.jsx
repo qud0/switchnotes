@@ -1096,32 +1096,147 @@ export function NetworkLabView({ theme = 'dark' }) {
               </div>
             )}
 
-            {/* Router Inspector (SVI Interfaces) */}
+            {/* Router Inspector (Router-on-a-Stick Subinterfaces) */}
             {selectedNode.type === 'router' && (
               <div className="mb-6">
-                <div className="text-xs font-semibold text-slate-400 mb-2">Интерфейсы шлюзов (Inter-VLAN SVI)</div>
-                <div className="space-y-2">
+                <div className="flex items-center justify-between mb-2">
+                  <div className={`text-xs font-semibold ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                    Субинтерфейсы 802.1Q (Router-on-a-Stick)
+                  </div>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${isLight ? 'bg-purple-100 text-purple-700' : 'bg-purple-950/60 text-purple-300 border border-purple-800/40'}`}>
+                    eth0 Trunk
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
                   {(selectedNode.interfaces || []).map((itf, idx) => (
-                    <div key={itf.id} className="p-2.5 rounded-lg border border-purple-500/30 bg-purple-950/20 text-xs font-mono">
-                      <div className="font-bold text-purple-300 mb-1">{itf.name} (VLAN {itf.vlanId})</div>
-                      <div className="text-[11px] text-slate-400">
-                        IP: <input
-                          type="text"
-                          value={itf.ip}
-                          onChange={e => {
-                            const val = e.target.value;
+                    <div
+                      key={itf.id}
+                      className={`p-2.5 rounded-xl border text-xs font-mono transition-all ${
+                        itf.adminStatus === 'down'
+                          ? isLight
+                            ? 'border-rose-300 bg-rose-50/70'
+                            : 'border-rose-900/40 bg-rose-950/20'
+                          : isLight
+                            ? 'border-purple-200 bg-purple-50/70'
+                            : 'border-purple-800/30 bg-purple-950/20'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <div className="flex items-center gap-1.5 font-bold">
+                          <span className={itf.adminStatus === 'down' ? 'text-rose-500 line-through' : (isLight ? 'text-purple-700' : 'text-purple-300')}>
+                            {itf.name || `eth0.${itf.vlanId}`}
+                          </span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded font-semibold ${
+                            isLight ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                          }`}>
+                            VLAN {itf.vlanId}
+                          </span>
+                        </div>
+
+                        {/* Admin Status Toggle */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const newStatus = itf.adminStatus === 'down' ? 'up' : 'down';
                             setNodes(prev => prev.map(n => {
                               if (n.id !== selectedNode.id) return n;
-                              const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, ip: val } : i);
+                              const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, adminStatus: newStatus } : i);
                               return { ...n, interfaces: updated };
                             }));
                           }}
-                          className="w-28 px-1.5 py-0.5 rounded border bg-slate-800 border-slate-700 text-slate-100"
-                        />
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-colors cursor-pointer ${
+                            itf.adminStatus === 'down'
+                              ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 hover:bg-rose-500/30'
+                              : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/30'
+                          }`}
+                        >
+                          {itf.adminStatus === 'down' ? 'DOWN' : 'UP'}
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                        <div>
+                          <label className={`block text-[10px] mb-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                            802.1Q VLAN Tag:
+                          </label>
+                          <input
+                            type="number"
+                            min="1"
+                            max="4094"
+                            value={itf.vlanId ?? 1}
+                            onChange={e => {
+                              const val = Number(e.target.value) || 1;
+                              setNodes(prev => prev.map(n => {
+                                if (n.id !== selectedNode.id) return n;
+                                const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, vlanId: val, name: `eth0.${val}` } : i);
+                                return { ...n, interfaces: updated };
+                              }));
+                            }}
+                            className={`w-full px-2 py-1 rounded border text-xs font-mono font-bold ${
+                              isLight
+                                ? 'bg-white border-slate-300 text-slate-800'
+                                : 'bg-slate-900 border-slate-700 text-purple-300'
+                            }`}
+                          />
+                        </div>
+
+                        <div>
+                          <label className={`block text-[10px] mb-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                            IP шлюза (Gateway):
+                          </label>
+                          <input
+                            type="text"
+                            value={itf.ip || ''}
+                            onChange={e => {
+                              const val = e.target.value;
+                              setNodes(prev => prev.map(n => {
+                                if (n.id !== selectedNode.id) return n;
+                                const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, ip: val } : i);
+                                return { ...n, interfaces: updated };
+                              }));
+                            }}
+                            className={`w-full px-2 py-1 rounded border text-xs font-mono ${
+                              isLight
+                                ? 'bg-white border-slate-300 text-slate-800'
+                                : 'bg-slate-900 border-slate-700 text-slate-100'
+                            }`}
+                          />
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
+
+                {/* Add Subinterface button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const existingVlans = (selectedNode.interfaces || []).map(i => Number(i.vlanId) || 0);
+                    const nextVlan = Math.max(10, (Math.max(0, ...existingVlans) + 10));
+                    const newSub = {
+                      id: `sub-${nextVlan}-${Date.now()}`,
+                      name: `eth0.${nextVlan}`,
+                      physicalPort: 'eth0',
+                      vlanId: nextVlan,
+                      ip: `192.168.${nextVlan}.1`,
+                      mask: '255.255.255.0',
+                      adminStatus: 'up'
+                    };
+                    setNodes(prev => prev.map(n => {
+                      if (n.id !== selectedNode.id) return n;
+                      return { ...n, interfaces: [...(n.interfaces || []), newSub] };
+                    }));
+                  }}
+                  className={`mt-2.5 w-full py-1.5 rounded-lg border border-dashed text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    isLight
+                      ? 'border-purple-300 text-purple-700 hover:bg-purple-50'
+                      : 'border-purple-700/50 text-purple-300 hover:bg-purple-950/40'
+                  }`}
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Добавить субинтерфейс</span>
+                </button>
               </div>
             )}
 
