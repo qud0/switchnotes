@@ -792,13 +792,13 @@ export function NetworkLabView({ theme = 'dark' }) {
           </div>
 
           {/* Center: Live Bot Speech / Taunt Bubble */}
-          <div className={`flex-1 max-w-2xl px-3 py-1.5 rounded-xl border flex items-center gap-2 overflow-hidden text-xs font-mono ${
+          <div className={`flex-1 max-w-3xl px-3.5 py-1.5 rounded-xl border flex items-center gap-2 overflow-hidden text-xs font-mono shadow-sm ${
             duelBotMood === 'defeated'
               ? (isLight ? 'bg-emerald-100 border-emerald-300 text-emerald-950' : 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200')
               : (isLight ? 'bg-rose-100 border-rose-300 text-rose-950' : 'bg-rose-950/40 border-rose-700/50 text-rose-200')
           }`}>
             <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-rose-500" />
-            <span className="italic truncate" title={duelBotMood === 'defeated' ? activeDuelRound.botDefeatedTaunt : activeDuelRound.botTaunt}>
+            <span className="italic leading-snug line-clamp-2" title={duelBotMood === 'defeated' ? activeDuelRound.botDefeatedTaunt : activeDuelRound.botTaunt}>
               «{duelBotMood === 'defeated' ? activeDuelRound.botDefeatedTaunt : activeDuelRound.botTaunt}»
             </span>
           </div>
@@ -1183,7 +1183,7 @@ export function NetworkLabView({ theme = 'dark' }) {
             {(selectedNode.type === 'pc' || selectedNode.type === 'server') && (
               <div className="space-y-3 mb-6">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">IP адрес</label>
+                  <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>IP адрес</label>
                   <input
                     type="text"
                     value={selectedNode.ip || ''}
@@ -1192,12 +1192,14 @@ export function NetworkLabView({ theme = 'dark' }) {
                       const val = e.target.value;
                       setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, ip: val } : n));
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono bg-slate-800/80 border-slate-700 text-slate-100"
+                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
+                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
+                    }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">Маска подсети</label>
+                  <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Маска подсети</label>
                   <input
                     type="text"
                     value={selectedNode.mask || '255.255.255.0'}
@@ -1205,12 +1207,14 @@ export function NetworkLabView({ theme = 'dark' }) {
                       const val = e.target.value;
                       setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, mask: val } : n));
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono bg-slate-800/80 border-slate-700 text-slate-100"
+                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
+                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
+                    }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">Шлюз по умолчанию (Gateway)</label>
+                  <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Шлюз по умолчанию (Gateway)</label>
                   <input
                     type="text"
                     value={selectedNode.gateway || ''}
@@ -1219,7 +1223,9 @@ export function NetworkLabView({ theme = 'dark' }) {
                       const val = e.target.value;
                       setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, gateway: val } : n));
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono bg-slate-800/80 border-slate-700 text-slate-100"
+                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
+                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
+                    }`}
                   />
                 </div>
 
@@ -1243,12 +1249,17 @@ export function NetworkLabView({ theme = 'dark' }) {
             {/* Switch Inspector (Port Configuration) */}
             {selectedNode.type === 'switch' && (
               <div className="mb-6">
-                <div className="text-xs font-semibold text-slate-400 mb-2">Настройка портов коммутатора</div>
+                <div className={`text-xs font-semibold mb-2 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Настройка портов коммутатора</div>
                 <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
                   {(selectedNode.ports || []).map((port, pIdx) => (
-                    <div key={port.id} className="p-2.5 rounded-lg border border-slate-700/80 bg-slate-800/40 text-xs">
+                    <div
+                      key={port.id}
+                      className={`p-2.5 rounded-lg border text-xs ${
+                        isLight ? 'border-slate-300 bg-slate-50' : 'border-slate-700/80 bg-slate-800/40'
+                      }`}
+                    >
                       <div className="flex items-center justify-between mb-1.5 font-mono">
-                        <span className="font-bold text-slate-200">Порт {port.number}</span>
+                        <span className={`font-bold ${isLight ? 'text-slate-900' : 'text-slate-200'}`}>Порт {port.number}</span>
                         <select
                           value={port.mode}
                           onChange={e => {
@@ -1259,7 +1270,11 @@ export function NetworkLabView({ theme = 'dark' }) {
                               return { ...n, ports: updatedPorts };
                             }));
                           }}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 border border-slate-600 text-slate-200 cursor-pointer"
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer border ${
+                            isLight
+                              ? 'bg-white border-slate-300 text-slate-800'
+                              : 'bg-slate-800 border-slate-600 text-slate-200'
+                          }`}
                         >
                           <option value="access">Access</option>
                           <option value="trunk">Trunk</option>
@@ -1268,7 +1283,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
                       {port.mode === 'access' ? (
                         <div className="flex items-center gap-2 text-[11px]">
-                          <span className="text-slate-400">VLAN ID:</span>
+                          <span className={isLight ? 'text-slate-600 font-medium' : 'text-slate-400'}>VLAN ID:</span>
                           <input
                             type="number"
                             min="1"
@@ -1282,12 +1297,14 @@ export function NetworkLabView({ theme = 'dark' }) {
                                 return { ...n, ports: updatedPorts };
                               }));
                             }}
-                            className="w-16 px-1.5 py-0.5 rounded border text-[11px] font-mono bg-slate-800 border-slate-700 text-slate-100"
+                            className={`w-16 px-1.5 py-0.5 rounded border text-[11px] font-mono ${
+                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-100'
+                            }`}
                           />
                         </div>
                       ) : (
                         <div className="text-[11px] space-y-1">
-                          <span className="text-slate-400">Allowed VLANs (через запятую):</span>
+                          <span className={isLight ? 'text-slate-600 font-medium' : 'text-slate-400'}>Allowed VLANs (через запятую):</span>
                           <input
                             type="text"
                             value={(port.allowedVlans || []).join(', ')}
@@ -1300,7 +1317,9 @@ export function NetworkLabView({ theme = 'dark' }) {
                                 return { ...n, ports: updatedPorts };
                               }));
                             }}
-                            className="w-full px-2 py-0.5 rounded border text-[11px] font-mono bg-slate-800 border-slate-700 text-purple-300"
+                            className={`w-full px-2 py-0.5 rounded border text-[11px] font-mono font-bold ${
+                              isLight ? 'bg-white border-slate-300 text-purple-700' : 'bg-slate-800 border-slate-700 text-purple-300'
+                            }`}
                           />
                         </div>
                       )}
