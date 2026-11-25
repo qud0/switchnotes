@@ -40,7 +40,11 @@ import {
   EXAM_INCIDENTS,
   generateIncident,
   verifyIncidentSolution,
-  calculateExamScore
+  calculateExamScore,
+  AI_DUEL_ROUNDS,
+  generateAiDuelRound,
+  verifyAiDuelSolution,
+  calculateAiDuelScore
 } from '../utils/networkSimulatorEngine';
 import { useToast } from '../context/ToastContext';
 
@@ -84,6 +88,31 @@ export function NetworkLabView({ theme = 'dark' }) {
   const [showHintsModal, setShowHintsModal] = useState(false);
 
   const activeIncident = EXAM_INCIDENTS.find(i => i.id === activeIncidentId);
+
+  // AI Duel Mode States
+  const [duelRoundIndex, setDuelRoundIndex] = useState(0);
+  const [duelTimerSeconds, setDuelTimerSeconds] = useState(0);
+  const [duelTimerRunning, setDuelTimerRunning] = useState(false);
+  const [duelHintsRevealed, setDuelHintsRevealed] = useState([]);
+  const [duelBotMood, setDuelBotMood] = useState('taunting'); // 'taunting' | 'defeated'
+  const [duelEvaluation, setDuelEvaluation] = useState(null);
+  const [showDuelEvaluationModal, setShowDuelEvaluationModal] = useState(false);
+  const [showDuelVictoryModal, setShowDuelVictoryModal] = useState(false);
+  const [showDuelHintsModal, setShowDuelHintsModal] = useState(false);
+  const [duelScoreResult, setDuelScoreResult] = useState(null);
+
+  const activeDuelRound = AI_DUEL_ROUNDS[duelRoundIndex] || AI_DUEL_ROUNDS[0];
+
+  // Duel Timer Effect
+  useEffect(() => {
+    let interval = null;
+    if (labMode === 'ai_duel' && duelTimerRunning) {
+      interval = setInterval(() => {
+        setDuelTimerSeconds(prev => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [labMode, duelTimerRunning]);
 
   // Timer Effect
   useEffect(() => {
@@ -192,12 +221,90 @@ export function NetworkLabView({ theme = 'dark' }) {
 
     if (mode === 'training') {
       setExamTimerRunning(false);
+      setDuelTimerRunning(false);
       handleSelectLab(activeLabId || 'lab-1');
     } else if (mode === 'exam') {
+      setDuelTimerRunning(false);
       handleSelectIncident(activeIncidentId || 'inc-1-pvid');
+    } else if (mode === 'ai_duel') {
+      setExamTimerRunning(false);
+      handleSelectDuelRound(duelRoundIndex || 0);
     } else if (mode === 'custom') {
       setExamTimerRunning(false);
+      setDuelTimerRunning(false);
       handleSelectLab('custom');
+    }
+  };
+
+  // AI Duel handlers
+  const handleSelectDuelRound = (roundIdx) => {
+    setDuelRoundIndex(roundIdx);
+    setSelectedNodeId(null);
+    setPingResult(null);
+    setConnectSource(null);
+    setDuelHintsRevealed([]);
+    setDuelEvaluation(null);
+    setDuelBotMood('taunting');
+    const round = generateAiDuelRound(roundIdx);
+    setNodes(round.nodes);
+    setLinks(round.links);
+    setDuelTimerSeconds(0);
+    setDuelTimerRunning(true);
+    toast?.info?.(`Загружен ${round.title}`);
+  };
+
+  const handleResetDuelRound = () => {
+    const round = generateAiDuelRound(duelRoundIndex);
+    setNodes(round.nodes);
+    setLinks(round.links);
+    setSelectedNodeId(null);
+    setPingResult(null);
+    setConnectSource(null);
+    setDuelEvaluation(null);
+    setDuelBotMood('taunting');
+    toast?.info?.('Раунд сброшен к исходной диверсии');
+  };
+
+  const handleVerifyDuelSolution = () => {
+    const result = verifyAiDuelSolution(duelRoundIndex, { nodes, links });
+    setDuelEvaluation(result);
+
+    if (result.solved) {
+      setDuelBotMood('defeated');
+      toast?.success?.(activeDuelRound.botDefeatedTaunt || result.feedback);
+
+      if (duelRoundIndex >= AI_DUEL_ROUNDS.length - 1) {
+        // Final boss round solved!
+        setDuelTimerRunning(false);
+        const score = calculateAiDuelScore({
+          roundsCompleted: 4,
+          timeSpentSeconds: duelTimerSeconds,
+          hintsUsed: duelHintsRevealed
+        });
+        setDuelScoreResult(score);
+        setShowDuelVictoryModal(true);
+      } else {
+        setShowDuelEvaluationModal(true);
+      }
+    } else {
+      setDuelBotMood('taunting');
+      setShowDuelEvaluationModal(true);
+      toast?.warning?.(result.feedback);
+    }
+  };
+
+  const handleNextDuelRound = () => {
+    const nextIdx = duelRoundIndex + 1;
+    if (nextIdx < AI_DUEL_ROUNDS.length) {
+      handleSelectDuelRound(nextIdx);
+      setShowDuelEvaluationModal(false);
+    }
+  };
+
+  const handleRevealDuelHint = (hintIndex) => {
+    if (!duelHintsRevealed.includes(hintIndex)) {
+      setDuelHintsRevealed(prev => [...prev, hintIndex]);
+      toast?.warning?.(`Подсказка #${hintIndex} открыта (штраф к счету -15 очков)`);
     }
   };
 
@@ -434,6 +541,18 @@ export function NetworkLabView({ theme = 'dark' }) {
             </button>
 
             <button
+              onClick={() => handleSwitchMode('ai_duel')}
+              className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                labMode === 'ai_duel'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5" />
+              <span>🔥 Дуэль с ИИ</span>
+            </button>
+
+            <button
               onClick={() => handleSwitchMode('custom')}
               className={`px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 labMode === 'custom'
@@ -446,7 +565,7 @@ export function NetworkLabView({ theme = 'dark' }) {
             </button>
           </div>
 
-          {/* Lab / Incident Selector Dropdown */}
+          {/* Lab / Incident / Duel Selector Dropdown */}
           {labMode === 'training' && (
             <div className="ml-1">
               <select
@@ -481,6 +600,26 @@ export function NetworkLabView({ theme = 'dark' }) {
                 {EXAM_INCIDENTS.map(inc => (
                   <option key={inc.id} value={inc.id}>
                     {inc.title} ({inc.difficulty})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {labMode === 'ai_duel' && (
+            <div className="ml-1">
+              <select
+                value={duelRoundIndex}
+                onChange={e => handleSelectDuelRound(Number(e.target.value))}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition-colors cursor-pointer ${
+                  isLight
+                    ? 'bg-rose-50 border-rose-300 text-rose-900'
+                    : 'bg-rose-950/40 border-rose-600/40 text-rose-200'
+                }`}
+              >
+                {AI_DUEL_ROUNDS.map((rnd, idx) => (
+                  <option key={rnd.id} value={idx}>
+                    {rnd.title} ({rnd.difficulty})
                   </option>
                 ))}
               </select>
@@ -581,7 +720,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
           {/* Reset button */}
           <button
-            onClick={labMode === 'exam' ? handleResetIncident : handleResetLab}
+            onClick={labMode === 'exam' ? handleResetIncident : (labMode === 'ai_duel' ? handleResetDuelRound : handleResetLab)}
             className={`p-2 rounded-lg border transition-colors cursor-pointer ${
               isLight ? 'border-slate-300 text-slate-600 hover:bg-slate-100' : 'border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white'
             }`}
@@ -610,8 +749,83 @@ export function NetworkLabView({ theme = 'dark' }) {
               <span>Сдать экзамен (Проверить)</span>
             </button>
           )}
+
+          {labMode === 'ai_duel' && (
+            <button
+              onClick={handleVerifyDuelSolution}
+              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer"
+            >
+              <Flame className="w-4 h-4" />
+              <span>⚔️ Отразить атаку</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {/* AI Opponent HUD Sub-bar */}
+      {labMode === 'ai_duel' && activeDuelRound && (
+        <div className={`px-4 py-2.5 border-b text-xs flex flex-wrap items-center justify-between gap-3 shrink-0 ${
+          isLight ? 'bg-rose-50/90 border-rose-200 text-rose-950' : 'bg-rose-950/30 border-rose-800/40 text-rose-200'
+        }`}>
+          {/* Left: Bot Identity & Mood */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className={`p-1.5 rounded-xl border flex items-center justify-center ${
+              duelBotMood === 'defeated'
+                ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                : 'bg-rose-500/20 border-rose-500/40 text-rose-400 animate-pulse'
+            }`}>
+              <Flame className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="font-bold flex items-center gap-1.5 text-xs">
+                <span className="text-rose-500 font-mono">Кибер-Вредитель v2.4</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono uppercase ${
+                  duelBotMood === 'defeated' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-300'
+                }`}>
+                  {duelBotMood === 'defeated' ? 'Нейтрализован' : 'Атакует ROAS'}
+                </span>
+              </div>
+              <div className="text-[10px] opacity-75 font-mono">
+                Раунд {duelRoundIndex + 1}/4: {activeDuelRound.title}
+              </div>
+            </div>
+          </div>
+
+          {/* Center: Live Bot Speech / Taunt Bubble */}
+          <div className={`flex-1 max-w-2xl px-3 py-1.5 rounded-xl border flex items-center gap-2 overflow-hidden text-xs font-mono ${
+            duelBotMood === 'defeated'
+              ? (isLight ? 'bg-emerald-100 border-emerald-300 text-emerald-950' : 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200')
+              : (isLight ? 'bg-rose-100 border-rose-300 text-rose-950' : 'bg-rose-950/40 border-rose-700/50 text-rose-200')
+          }`}>
+            <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+            <span className="italic truncate" title={duelBotMood === 'defeated' ? activeDuelRound.botDefeatedTaunt : activeDuelRound.botTaunt}>
+              «{duelBotMood === 'defeated' ? activeDuelRound.botDefeatedTaunt : activeDuelRound.botTaunt}»
+            </span>
+          </div>
+
+          {/* Right: Timer & Hints button */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className={`px-2.5 py-1 rounded-xl border flex items-center gap-1.5 font-mono font-bold text-xs ${
+              isLight ? 'bg-slate-100 border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
+            }`}>
+              <Timer className="w-3.5 h-3.5 text-rose-500" />
+              <span>{formatTimer(duelTimerSeconds)}</span>
+            </div>
+
+            <button
+              onClick={() => setShowDuelHintsModal(true)}
+              className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                isLight
+                  ? 'border-rose-400 bg-rose-100 hover:bg-rose-200 text-rose-950 font-bold'
+                  : 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300'
+              }`}
+            >
+              <Lightbulb className="w-3.5 h-3.5 text-rose-500" />
+              <span>Подсказка ({duelHintsRevealed.length}/{activeDuelRound.hints.length})</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Exam HUD Sub-bar */}
       {labMode === 'exam' && activeIncident && (
@@ -1534,6 +1748,239 @@ export function NetworkLabView({ theme = 'dark' }) {
                 className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-lg shadow-amber-500/25 flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Следующий инцидент</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* AI Duel Round Evaluation Modal */}
+      {showDuelEvaluationModal && duelEvaluation && activeDuelRound && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border ${
+            isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-900/40 text-white'
+          }`}>
+            <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
+              <div className="flex items-center gap-2">
+                <Flame className={`w-5 h-5 ${duelEvaluation.solved ? 'text-emerald-400' : 'text-rose-500'}`} />
+                <h3 className="text-base font-bold font-mono">
+                  {duelEvaluation.solved ? 'Диверсия отражена!' : 'Диверсия продолжается'}
+                </h3>
+              </div>
+              <button onClick={() => setShowDuelEvaluationModal(false)} className="p-1 rounded text-slate-400 hover:text-white cursor-pointer">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4 mb-6 text-xs font-mono">
+              <div className={`p-3 rounded-xl border flex items-center gap-3 ${
+                duelEvaluation.solved
+                  ? (isLight ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-emerald-950/30 border-emerald-700/40 text-emerald-200')
+                  : (isLight ? 'bg-rose-50 border-rose-300 text-rose-950' : 'bg-rose-950/30 border-rose-700/40 text-rose-200')
+              }`}>
+                {duelEvaluation.solved ? <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" /> : <ShieldAlert className="w-5 h-5 text-rose-500 shrink-0" />}
+                <div>
+                  <div className="font-bold text-sm mb-0.5">{activeDuelRound.title}</div>
+                  <p className="text-xs opacity-90">{duelEvaluation.feedback}</p>
+                </div>
+              </div>
+
+              <div>
+                <span className="font-semibold text-slate-400 block mb-2">Проверка безопасности:</span>
+                <div className="space-y-2">
+                  {duelEvaluation.checks.map((chk, i) => (
+                    <div
+                      key={i}
+                      className={`p-2.5 rounded-xl border flex items-center gap-2.5 ${
+                        chk.pass
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                      }`}
+                    >
+                      {chk.pass ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <XCircle className="w-4 h-4 shrink-0" />}
+                      <span>{chk.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+              <button
+                onClick={() => setShowDuelEvaluationModal(false)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white cursor-pointer"
+              >
+                Закрыть
+              </button>
+              {duelEvaluation.solved && duelRoundIndex < AI_DUEL_ROUNDS.length - 1 ? (
+                <button
+                  onClick={handleNextDuelRound}
+                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-500/20 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>Следующий раунд ➔</span>
+                </button>
+              ) : (
+                <button
+                  onClick={handleVerifyDuelSolution}
+                  className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shadow-md shadow-rose-500/20 cursor-pointer"
+                >
+                  Проверить снова
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* AI Duel Hints Modal */}
+      {showDuelHintsModal && activeDuelRound && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border ${
+            isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
+          }`}>
+            <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
+              <div className="flex items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-rose-500" />
+                <h3 className="text-base font-bold font-mono">Подсказки по диверсии</h3>
+              </div>
+              <button onClick={() => setShowDuelHintsModal(false)} className="p-1 rounded text-slate-400 hover:text-white cursor-pointer">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 mb-6 text-xs font-mono">
+              {activeDuelRound.hints.map((hintText, idx) => {
+                const hintNum = idx + 1;
+                const isRevealed = duelHintsRevealed.includes(hintNum);
+
+                return (
+                  <div key={idx} className={`p-3 rounded-xl border ${
+                    isRevealed
+                      ? (isLight ? 'bg-rose-100/80 border-rose-300 text-rose-950' : 'bg-rose-500/10 border-rose-500/30 text-rose-200')
+                      : (isLight ? 'bg-slate-100 border-slate-200 text-slate-600' : 'bg-slate-800/40 border-slate-700/40 text-slate-400')
+                  }`}>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className={`font-bold text-[11px] uppercase ${isLight ? 'text-rose-900' : 'text-rose-300'}`}>
+                        Подсказка #{hintNum} {isRevealed ? '(Открыта)' : '(Штраф: -15 очков)'}
+                      </span>
+                    </div>
+                    {isRevealed ? (
+                      <p className={`leading-relaxed font-semibold ${isLight ? 'text-slate-900' : 'text-slate-200'}`}>{hintText}</p>
+                    ) : (
+                      <p className={`italic ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Подсказка скрыта. Откройте её кнопкой ниже.</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between pt-3 border-t border-slate-700/60">
+              <span className="text-[11px] text-slate-400 font-mono">
+                Открыто: {duelHintsRevealed.length} из {activeDuelRound.hints.length}
+              </span>
+
+              <div className="flex items-center gap-2">
+                {duelHintsRevealed.length < activeDuelRound.hints.length && (
+                  <button
+                    onClick={() => handleRevealDuelHint(duelHintsRevealed.length + 1)}
+                    className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Lightbulb className="w-3.5 h-3.5" />
+                    <span>Открыть подсказку #{duelHintsRevealed.length + 1}</span>
+                  </button>
+                )}
+                <button
+                  onClick={() => setShowDuelHintsModal(false)}
+                  className="px-4 py-1.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+                >
+                  Закрыть
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* AI Duel Final Victory Modal (Cyber Defense Master) */}
+      {showDuelVictoryModal && duelScoreResult && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className={`w-full max-w-lg rounded-3xl shadow-2xl p-6 border text-center ${
+            isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-500/40 text-white'
+          }`}>
+            <div className="w-20 h-20 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-400 mx-auto flex items-center justify-center mb-4 shadow-xl shadow-rose-500/25 animate-bounce">
+              <Trophy className="w-10 h-10 text-amber-400" />
+            </div>
+
+            <h3 className="text-2xl font-black font-mono tracking-tight">
+              Кибер-Вредитель повержен!
+            </h3>
+            <p className={`text-xs mt-1 max-w-sm mx-auto ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+              Все 4 диверсии Router-on-a-Stick успешно отражены. Связь между всеми VLAN стабильна и защищена!
+            </p>
+
+            {/* Score Box */}
+            <div className={`my-5 p-4 rounded-2xl border max-w-xs mx-auto ${
+              isLight ? 'bg-rose-50 border-rose-300' : 'bg-rose-500/10 border-rose-500/30'
+            }`}>
+              <div className={`text-[11px] font-mono uppercase tracking-wider font-bold ${
+                isLight ? 'text-rose-800' : 'text-rose-400'
+              }`}>
+                Рейтинг Защиты ROAS
+              </div>
+              <div className={`text-4xl font-extrabold font-mono my-1 ${
+                isLight ? 'text-rose-600' : 'text-rose-300'
+              }`}>
+                {duelScoreResult.score} <span className={`text-base font-normal ${isLight ? 'text-rose-700/80' : 'text-rose-500/80'}`}>/ 400</span>
+              </div>
+              <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mt-1 shadow-sm ${
+                isLight ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+              }`}>
+                🎖️ {duelScoreResult.title}
+              </div>
+            </div>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 gap-3 text-xs font-mono mb-6">
+              <div className={`p-3 rounded-xl border ${
+                isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-800/40 border-slate-700/60'
+              }`}>
+                <div className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Общее время битвы</div>
+                <div className={`text-sm font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  {formatTimer(duelScoreResult.timeSpentSeconds)}
+                </div>
+              </div>
+              <div className={`p-3 rounded-xl border ${
+                isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-800/40 border-slate-700/60'
+              }`}>
+                <div className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Использовано подсказок</div>
+                <div className={`text-sm font-bold mt-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  {duelScoreResult.hintsUsedCount}
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center justify-center gap-3">
+              <button
+                onClick={() => {
+                  setShowDuelVictoryModal(false);
+                  handleSelectDuelRound(0);
+                }}
+                className={`px-4 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  isLight ? 'border-slate-300 text-slate-700 hover:bg-slate-100' : 'border-slate-700 text-slate-300 hover:text-white'
+                }`}
+              >
+                Пройти дуэль снова
+              </button>
+              <button
+                onClick={() => {
+                  setShowDuelVictoryModal(false);
+                  handleSwitchMode('training');
+                }}
+                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-lg shadow-purple-500/25 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>В режим обучения</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
