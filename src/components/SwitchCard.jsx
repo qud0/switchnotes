@@ -73,7 +73,7 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
               </span>
               {switchItem.badge && (
                 <span
-                  className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-md text-white shadow-xs shrink-0"
+                  className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-lg text-white shadow-xs shrink-0"
                   style={{ backgroundColor: switchItem.color || '#3b82f6' }}
                 >
                   {switchItem.badge}
@@ -81,7 +81,7 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
               )}
               {switchItem.driftStatus === 'drifted' ? (
                 <span
-                  className="inline-flex items-center gap-1 text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-500 border border-amber-500/30 shrink-0"
+                  className="inline-flex items-center gap-1 text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/30 shrink-0"
                   title={`Дрифт конфигурации${switchItem.lastDriftDiff ? ` (+${switchItem.lastDriftDiff.addedCount}/-${switchItem.lastDriftDiff.removedCount})` : ''}`}
                 >
                   <AlertTriangle className="w-2.5 h-2.5" />
@@ -89,7 +89,7 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
                 </span>
               ) : switchItem.driftStatus === 'in_sync' ? (
                 <span
-                  className="inline-flex items-center gap-0.5 text-[9px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded-md shrink-0"
+                  className="inline-flex items-center gap-0.5 text-[9px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded-lg shrink-0"
                   title="Конфигурация синхронизирована с эталоном (Golden Baseline)"
                 >
                   ✓ Sync

@@ -791,7 +791,7 @@ export function RackView({
           {cablingSource ? (
             <button
               onClick={() => setCablingSource(null)}
-              className="px-3 py-1 btn-secondary rounded-lg text-xs font-medium cursor-pointer transition-colors"
+              className="whitespace-nowrap px-3 py-1 btn-secondary rounded-lg text-xs font-medium cursor-pointer transition-colors"
             >
               Отменить выбор
             </button>
@@ -1037,7 +1037,7 @@ export function RackView({
                             onClick={() => onSelectPatchPanel && onSelectPatchPanel(mountedDevice.id)}
                             onMouseEnter={() => setHoveredDeviceId(mountedDevice.id)}
                             onMouseLeave={() => setHoveredDeviceId(null)}
-                            className={`w-full h-full px-2.5 py-1 rounded-md border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
+                            className={`w-full h-full px-2.5 py-1 rounded-lg border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
                               isLight
                                 ? 'bg-linear-to-r from-amber-50 to-orange-50/40 border-amber-300 hover:border-amber-500'
                                 : 'bg-linear-to-r from-slate-950 to-slate-925 border-amber-500/40 hover:border-amber-400'
@@ -1104,7 +1104,7 @@ export function RackView({
 
                             {/* Keystone count & Patched info */}
                             <div className="flex items-center gap-2 shrink-0">
-                              <span className="font-mono text-[10px] text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                              <span className="font-mono text-[10px] text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
                                 {mountedDevice.ports?.filter(p => p.connectedSwitchId).length || 0} / {mountedDevice.ports?.length || 24} скоммутировано
                               </span>
                               <span className="font-mono text-[10px] text-slate-400 font-bold">
@@ -1119,7 +1119,7 @@ export function RackView({
                             onClick={() => onSelectServer && onSelectServer(mountedDevice.id)}
                             onMouseEnter={() => setHoveredDeviceId(mountedDevice.id)}
                             onMouseLeave={() => setHoveredDeviceId(null)}
-                            className={`w-full h-full px-2.5 py-1 rounded-md border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
+                            className={`w-full h-full px-2.5 py-1 rounded-lg border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
                               isLight
                                 ? 'bg-linear-to-r from-indigo-50/80 to-purple-50/40 border-indigo-400 hover:border-indigo-600'
                                 : 'bg-linear-to-r from-slate-950 to-indigo-950/30 border-indigo-500/50 hover:border-indigo-400'
@@ -1158,7 +1158,7 @@ export function RackView({
                             {/* VMs & Specs Preview */}
                             <div className="flex items-center gap-2 shrink-0">
                               {(mountedDevice.vms || []).length > 0 && (
-                                <span className="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">
+                                <span className="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-lg border border-indigo-500/20">
                                   {mountedDevice.vms.length} ВМ
                                 </span>
                               )}
@@ -1179,7 +1179,7 @@ export function RackView({
                             onClick={() => onSelectSwitch && onSelectSwitch(mountedDevice.id)}
                             onMouseEnter={() => setHoveredDeviceId(mountedDevice.id)}
                             onMouseLeave={() => setHoveredDeviceId(null)}
-                            className={`w-full h-full px-2.5 py-1 rounded-md border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
+                            className={`w-full h-full px-2.5 py-1 rounded-lg border flex items-center justify-between gap-3 cursor-pointer transition-all shadow-xs ${
                               isLight
                                 ? 'bg-linear-to-r from-blue-50/60 to-white border-blue-400 hover:border-blue-600'
                                 : 'bg-linear-to-r from-slate-950 to-slate-900 border-blue-500/50 hover:border-blue-400'
@@ -1250,7 +1250,7 @@ export function RackView({
                             {/* IP and Ports preview */}
                             <div className="flex items-center gap-2 shrink-0">
                               {mountedDevice.ip && (
-                                <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                                <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">
                                   {mountedDevice.ip}
                                 </span>
                               )}

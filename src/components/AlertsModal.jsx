@@ -258,7 +258,7 @@ export function AlertsModal({
           <div className="flex items-center gap-2">
             {eventPulseStatus && (
               <div
-                className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-300"
+                className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300"
                 title={`Syslog: UDP ${eventPulseStatus.syslogPort} | SNMP Trap: UDP ${eventPulseStatus.trapPort} | Пакетов: ${eventPulseStatus.packetsReceived}`}
               >
                 <span className={`w-2 h-2 rounded-full ${isEventPulseConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
@@ -289,7 +289,7 @@ export function AlertsModal({
                 }`}>
                   <button
                     onClick={() => setFilterSeverity('all')}
-                    className={`h-7 px-2.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterSeverity === 'all'
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -299,7 +299,7 @@ export function AlertsModal({
                   </button>
                   <button
                     onClick={() => setFilterSeverity('critical')}
-                    className={`h-7 px-2.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterSeverity === 'critical'
                         ? 'bg-rose-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -309,7 +309,7 @@ export function AlertsModal({
                   </button>
                   <button
                     onClick={() => setFilterSeverity('warning')}
-                    className={`h-7 px-2.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterSeverity === 'warning'
                         ? 'bg-amber-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -319,7 +319,7 @@ export function AlertsModal({
                   </button>
                   <button
                     onClick={() => setFilterSeverity('info')}
-                    className={`h-7 px-2.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterSeverity === 'info'
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -335,7 +335,7 @@ export function AlertsModal({
                 }`}>
                   <button
                     onClick={() => setFilterAck('all')}
-                    className={`h-7 px-2 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterAck === 'all'
                         ? 'bg-slate-700 text-white'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -345,7 +345,7 @@ export function AlertsModal({
                   </button>
                   <button
                     onClick={() => setFilterAck('unack')}
-                    className={`h-7 px-2 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterAck === 'unack'
                         ? 'bg-rose-600 text-white'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -355,7 +355,7 @@ export function AlertsModal({
                   </button>
                   <button
                     onClick={() => setFilterAck('ack')}
-                    className={`h-7 px-2 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-7 px-2 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                       filterAck === 'ack'
                         ? 'bg-emerald-600 text-white'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -366,15 +366,7 @@ export function AlertsModal({
                 </div>
 
                 {/* Search */}
-                <input
-                  type="text"
-                  placeholder="Поиск по источнику или описанию..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className={`h-8 px-2.5 rounded-lg border text-xs outline-none focus:border-blue-500 transition-colors w-48 sm:w-60 ${
-                    isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                  }`}
-                />
+                <input type="text" placeholder="Поиск по источнику или описанию..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`h-9 px-2.5 rounded-lg border text-xs transition-colors w-48 sm:w-60 ui-input`} />
               </div>
 
               <div className="flex items-center gap-2">
@@ -519,7 +511,7 @@ export function AlertsModal({
               </div>
               <button
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl btn-secondary text-xs font-semibold cursor-pointer"
+                className="whitespace-nowrap px-4 py-2 rounded-xl btn-secondary text-xs font-semibold cursor-pointer"
               >
                 Закрыть
               </button>
@@ -574,15 +566,7 @@ export function AlertsModal({
                   <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                     Telegram Bot Token
                   </label>
-                  <input
-                    type="text"
-                    placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ"
-                    value={notifSettings.telegramBotToken || ''}
-                    onChange={(e) => setNotifSettings({ ...notifSettings, telegramBotToken: e.target.value })}
-                    className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:border-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" value={notifSettings.telegramBotToken || ''} onChange={(e) => setNotifSettings({ ...notifSettings, telegramBotToken: e.target.value })} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono ui-input`} />
                   <span className="text-[11px] text-slate-500 mt-1 block">
                     Получите у бота @BotFather командой /newbot
                   </span>
@@ -592,15 +576,7 @@ export function AlertsModal({
                   <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                     Telegram Chat ID
                   </label>
-                  <input
-                    type="text"
-                    placeholder="-1001234567890 или ID пользователя"
-                    value={notifSettings.telegramChatId || ''}
-                    onChange={(e) => setNotifSettings({ ...notifSettings, telegramChatId: e.target.value })}
-                    className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:border-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" placeholder="-1001234567890 или ID пользователя" value={notifSettings.telegramChatId || ''} onChange={(e) => setNotifSettings({ ...notifSettings, telegramChatId: e.target.value })} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono ui-input`} />
                   <span className="text-[11px] text-slate-500 mt-1 block">
                     Узнайте ID через @userinfobot или добавьте бота в группу
                   </span>
@@ -642,15 +618,7 @@ export function AlertsModal({
                 <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                   Webhook URL
                 </label>
-                <input
-                  type="text"
-                  placeholder="https://discord.com/api/webhooks/... или https://hooks.slack.com/services/..."
-                  value={notifSettings.webhookUrl || ''}
-                  onChange={(e) => setNotifSettings({ ...notifSettings, webhookUrl: e.target.value })}
-                  className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:border-purple-500 ${
-                    isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                  }`}
-                />
+                <input type="text" placeholder="https://discord.com/api/webhooks/... или https://hooks.slack.com/services/..." value={notifSettings.webhookUrl || ''} onChange={(e) => setNotifSettings({ ...notifSettings, webhookUrl: e.target.value })} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono focus:border-purple-500 ui-input`} />
               </div>
             </div>
 
@@ -693,29 +661,13 @@ export function AlertsModal({
                   <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                     Хост / IP-адрес Syslog-сервера
                   </label>
-                  <input
-                    type="text"
-                    placeholder="192.168.10.50 или syslog.company.local"
-                    value={notifSettings.syslogHost || ''}
-                    onChange={(e) => setNotifSettings({ ...notifSettings, syslogHost: e.target.value })}
-                    className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:border-cyan-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" placeholder="192.168.10.50 или syslog.company.local" value={notifSettings.syslogHost || ''} onChange={(e) => setNotifSettings({ ...notifSettings, syslogHost: e.target.value })} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono focus:border-cyan-500 ui-input`} />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                     UDP Порт
                   </label>
-                  <input
-                    type="number"
-                    placeholder="514"
-                    value={notifSettings.syslogPort || 514}
-                    onChange={(e) => setNotifSettings({ ...notifSettings, syslogPort: parseInt(e.target.value) || 514 })}
-                    className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:border-cyan-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="number" placeholder="514" value={notifSettings.syslogPort || 514} onChange={(e) => setNotifSettings({ ...notifSettings, syslogPort: parseInt(e.target.value) || 514 })} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono focus:border-cyan-500 ui-input`} />
                 </div>
               </div>
             </div>
@@ -789,16 +741,7 @@ export function AlertsModal({
                   </label>
 
                   <div className="flex items-center gap-2">
-                    <input
-                      type="number"
-                      min="10"
-                      max="10000"
-                      value={notifSettings.trafficThresholdMbps || 850}
-                      onChange={(e) => setNotifSettings({ ...notifSettings, trafficThresholdMbps: parseInt(e.target.value) || 0 })}
-                      className={`w-24 px-2.5 py-1 rounded-lg border text-xs font-mono outline-none text-right ${
-                        isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
-                      }`}
-                    />
+                    <input type="number" min="10" max="10000" value={notifSettings.trafficThresholdMbps || 850} onChange={(e) => setNotifSettings({ ...notifSettings, trafficThresholdMbps: parseInt(e.target.value) || 0 })} className={`w-24 px-2.5 py-1 rounded-lg border text-xs font-mono text-right ui-input`} />
                     <span className="text-xs text-slate-400">Мбит/с</span>
                   </div>
                 </div>
@@ -856,11 +799,7 @@ export function AlertsModal({
                 {switches && switches.length > 0 && (
                   <div>
                     <label className="block text-xs font-medium text-slate-300 mb-1">Коммутатор:</label>
-                    <select
-                      value={simForm.switchId}
-                      onChange={(e) => setSimForm({ ...simForm, switchId: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200"
-                    >
+                    <select value={simForm.switchId} onChange={(e) => setSimForm({ ...simForm, switchId: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" >
                       {switches.map((sw) => (
                         <option key={sw.id} value={sw.id}>
                           {sw.name} ({sw.ip || 'no IP'}) - {sw.vendor || 'Unknown'}
@@ -873,22 +812,11 @@ export function AlertsModal({
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-xs font-medium text-slate-300 mb-1">Номер порта:</label>
-                    <input
-                      type="number"
-                      min="1"
-                      max="52"
-                      value={simForm.portNum}
-                      onChange={(e) => setSimForm({ ...simForm, portNum: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200"
-                    />
+                    <input type="number" min="1" max="52" value={simForm.portNum} onChange={(e) => setSimForm({ ...simForm, portNum: Number(e.target.value) })} className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-slate-300 mb-1">Тип события:</label>
-                    <select
-                      value={simForm.type}
-                      onChange={(e) => setSimForm({ ...simForm, type: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200"
-                    >
+                    <select value={simForm.type} onChange={(e) => setSimForm({ ...simForm, type: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" >
                       <option value="link_down">Линк DOWN (Critical)</option>
                       <option value="link_up">Линк UP (Info)</option>
                       <option value="loop_detect">STP Loop Detect (Critical)</option>
@@ -898,13 +826,7 @@ export function AlertsModal({
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Текст сообщения:</label>
-                  <input
-                    type="text"
-                    value={simForm.message}
-                    onChange={(e) => setSimForm({ ...simForm, message: e.target.value })}
-                    placeholder="Например: Тестовое отключение кабеля инженером"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200"
-                  />
+                  <input type="text" value={simForm.message} onChange={(e) => setSimForm({ ...simForm, message: e.target.value })} placeholder="Например: Тестовое отключение кабеля инженером" className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
                 </div>
               </div>
 

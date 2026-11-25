@@ -839,7 +839,7 @@ export default function FloorPlanView({
                     <button
                       key={t.id}
                       onClick={() => setSelectedOutletType(t.id)}
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer ${
+                      className={`px-2 py-0.5 rounded-lg text-[11px] font-medium cursor-pointer ${
                         selectedOutletType === t.id ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
                       }`}
                     >
@@ -1334,19 +1334,19 @@ export default function FloorPlanView({
                 </div>
 
                 <div className="flex items-center gap-1 text-[11px] font-mono overflow-x-auto pb-1">
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border font-bold text-slate-800 dark:text-slate-200 shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border font-bold text-slate-800 dark:text-slate-200 shrink-0">
                     {selectedOutlet.socket}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" />
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border text-blue-600 dark:text-blue-400 shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border text-blue-600 dark:text-blue-400 shrink-0">
                     ПП: #{selectedOutlet.portNum}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" />
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border text-emerald-600 dark:text-emerald-400 shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border text-emerald-600 dark:text-emerald-400 shrink-0">
                     {outletWiring?.switchPort ? `Порт ${outletWiring.switchPort.number}` : 'Нет кросса'}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" />
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border text-indigo-600 dark:text-indigo-400 shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border text-indigo-600 dark:text-indigo-400 shrink-0">
                     VLAN {outletWiring?.switchPort?.pvid || 10}
                   </span>
                 </div>
@@ -1402,7 +1402,7 @@ export default function FloorPlanView({
                     <span>Коммутатор доступа</span>
                   </div>
                   {outletWiring?.isDirectBinding && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
                       Прямая привязка
                     </span>
                   )}

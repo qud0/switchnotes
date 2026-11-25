@@ -210,7 +210,7 @@ export function VirtualTdrTester({
             <button
               type="button"
               onClick={() => setTestMode('auto')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                 testMode === 'auto'
                   ? 'bg-blue-600 text-white shadow-2xs font-bold'
                   : 'text-slate-400 hover:text-white'
@@ -221,7 +221,7 @@ export function VirtualTdrTester({
             <button
               type="button"
               onClick={() => setTestMode('simulated')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                 testMode === 'simulated'
                   ? 'bg-purple-600 text-white shadow-2xs font-bold'
                   : 'text-slate-400 hover:text-white'

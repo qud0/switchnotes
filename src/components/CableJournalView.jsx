@@ -613,17 +613,7 @@ export function CableJournalView({
           {/* Search Box */}
           <div className="relative w-full sm:w-56">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Розетка, кабинет, кабель, VLAN..."
-              className={`w-full h-8.5 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder:text-ink-placeholder focus:border-blue-500 ${
-                isLight
-                  ? 'bg-slate-100 border-slate-200 text-slate-900 focus:bg-white'
-                  : 'bg-slate-950 border-slate-800 text-white focus:bg-slate-900'
-              }`}
-            />
+            <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Розетка, кабинет, кабель, VLAN..." className={`w-full h-9 border rounded-xl pl-8 pr-7 text-xs transition-all placeholder:text-ink-placeholder ui-input`} />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
@@ -640,13 +630,7 @@ export function CableJournalView({
           {activeTab === 'journal' ? (
             <>
               {/* Status Filter */}
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className={`h-9 px-3 rounded-xl border text-xs outline-none cursor-pointer ${
-                  isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-200'
-                }`}
-              >
+              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={`h-9 px-3 rounded-xl border text-xs cursor-pointer ui-select`} >
                 <option value="all">Все статусы</option>
                 <option value="connected">В работе (Connected)</option>
                 <option value="free">Свободные (Unpatched)</option>
@@ -654,13 +638,7 @@ export function CableJournalView({
               </select>
 
               {/* Panel Filter */}
-              <select
-                value={panelFilter}
-                onChange={(e) => setPanelFilter(e.target.value)}
-                className={`h-9 px-3 rounded-xl border text-xs outline-none cursor-pointer ${
-                  isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-200'
-                }`}
-              >
+              <select value={panelFilter} onChange={(e) => setPanelFilter(e.target.value)} className={`h-9 px-3 rounded-xl border text-xs cursor-pointer ui-select`} >
                 <option value="all">Все панели & Серверы</option>
                 {patchPanels.map(p => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -721,26 +699,14 @@ export function CableJournalView({
           ) : (
             <>
               {/* Label Maker Options */}
-              <select
-                value={labelType}
-                onChange={(e) => setLabelType(e.target.value)}
-                className={`h-9 px-3 rounded-xl border text-xs font-medium outline-none cursor-pointer ${
-                  isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-200'
-                }`}
-              >
+              <select value={labelType} onChange={(e) => setLabelType(e.target.value)} className={`h-9 px-3 rounded-xl border text-xs font-medium cursor-pointer ui-select`} >
                 <option value="flags">🏷️ Кабельные флажки (Патч-корды)</option>
                 <option value="wrap">🔄 Круговая самоламинация (Wrap-around)</option>
                 <option value="sockets">🔌 Розетки настенные (Faceplate)</option>
                 <option value="strip">📋 Полоса 19" патч-панели (Keystones)</option>
               </select>
 
-              <select
-                value={labelFormat}
-                onChange={(e) => setLabelFormat(e.target.value)}
-                className={`h-9 px-3 rounded-xl border text-xs font-medium outline-none cursor-pointer ${
-                  isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-200'
-                }`}
-              >
+              <select value={labelFormat} onChange={(e) => setLabelFormat(e.target.value)} className={`h-9 px-3 rounded-xl border text-xs font-medium cursor-pointer ui-select`} >
                 <option value="a4_24">Лист A4 (24 шт / 70x37 мм)</option>
                 <option value="a4_40">Лист A4 (40 шт / 48x25 мм)</option>
                 <option value="thermal_58">Термоэтикетка (58x40 мм / Рулон)</option>
@@ -837,7 +803,7 @@ export function CableJournalView({
                         {/* Socket */}
                         {cjVisibleColumns.includes('socket') && (
                           <td className="py-3 px-3.5">
-                            <span className="font-mono font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-[11px]">
+                            <span className="font-mono font-bold px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-[11px]">
                               {line.socket}
                             </span>
                           </td>
@@ -913,7 +879,7 @@ export function CableJournalView({
                           <td className="py-3 px-3.5">
                             {line.vlanId ? (
                               <span
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold"
                                 style={{
                                   backgroundColor: `${line.vlanColor}18`,
                                   color: line.vlanColor,
@@ -1388,56 +1354,24 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">Маркировка кабеля (Тэг)</label>
-              <input
-                type="text"
-                required
-                value={formData.cableMark}
-                onChange={(e) => setFormData({ ...formData, cableMark: e.target.value })}
-                placeholder="К-201-1"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" required value={formData.cableMark} onChange={(e) => setFormData({ ...formData, cableMark: e.target.value })} placeholder="К-201-1" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">Розетка (Socket)</label>
-              <input
-                type="text"
-                required
-                value={formData.socket}
-                onChange={(e) => setFormData({ ...formData, socket: e.target.value })}
-                placeholder="Р-1.1"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" required value={formData.socket} onChange={(e) => setFormData({ ...formData, socket: e.target.value })} placeholder="Р-1.1" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
           <div>
             <label className="block text-slate-400 font-medium mb-1">Помещение / Рабочее место</label>
-            <input
-              type="text"
-              value={formData.room}
-              onChange={(e) => setFormData({ ...formData, room: e.target.value })}
-              placeholder="Каб. 201 (Бухгалтерия) / Стол 3"
-              className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            />
+            <input type="text" value={formData.room} onChange={(e) => setFormData({ ...formData, room: e.target.value })} placeholder="Каб. 201 (Бухгалтерия) / Стол 3" className={`w-full h-9 px-3 rounded-xl ui-input`} />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">Категория кабеля СКС</label>
-              <select
-                value={formData.cableCategory}
-                onChange={(e) => setFormData({ ...formData, cableCategory: e.target.value })}
-                className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              >
+              <select value={formData.cableCategory} onChange={(e) => setFormData({ ...formData, cableCategory: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
                 {CABLE_CATEGORIES.map(c => (
                   <option key={c} value={c}>{c}</option>
                 ))}
@@ -1446,15 +1380,7 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">Длина трассы (м)</label>
-              <input
-                type="text"
-                value={formData.cableLength}
-                onChange={(e) => setFormData({ ...formData, cableLength: e.target.value })}
-                placeholder="25м"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.cableLength} onChange={(e) => setFormData({ ...formData, cableLength: e.target.value })} placeholder="25м" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
@@ -1468,13 +1394,7 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
                   onChange={(e) => setFormData({ ...formData, patchCordColor: e.target.value })}
                   className="w-9 h-9 rounded-xl border cursor-pointer p-0.5 bg-transparent"
                 />
-                <select
-                  value={formData.patchCordColor}
-                  onChange={(e) => setFormData({ ...formData, patchCordColor: e.target.value })}
-                  className={`flex-1 h-9 px-2 rounded-xl border outline-none text-xs cursor-pointer ${
-                    isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                  }`}
-                >
+                <select value={formData.patchCordColor} onChange={(e) => setFormData({ ...formData, patchCordColor: e.target.value })} className={`flex-1 h-9 px-2 rounded-xl border text-xs cursor-pointer ui-select`} >
                   {PATCH_CORD_COLORS.map(c => (
                     <option key={c.hex} value={c.hex}>{c.name}</option>
                   ))}
@@ -1484,27 +1404,13 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">Длина патч-корда</label>
-              <input
-                type="text"
-                value={formData.patchCordLength}
-                onChange={(e) => setFormData({ ...formData, patchCordLength: e.target.value })}
-                placeholder="1м / 2м"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.patchCordLength} onChange={(e) => setFormData({ ...formData, patchCordLength: e.target.value })} placeholder="1м / 2м" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
           <div>
             <label className="block text-slate-400 font-medium mb-1">Статус линии</label>
-            <select
-              value={formData.status}
-              onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-              className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            >
+            <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
               <option value="connected">В работе (Connected)</option>
               <option value="free">Свободен (Unpatched)</option>
               <option value="reserved">Резерв (Reserved)</option>
@@ -1514,15 +1420,7 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
 
           <div>
             <label className="block text-slate-400 font-medium mb-1">Назначение / Примечания</label>
-            <input
-              type="text"
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Рабочее место Главный бухгалтер (ПК)"
-              className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            />
+            <input type="text" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} placeholder="Рабочее место Главный бухгалтер (ПК)" className={`w-full h-9 px-3 rounded-xl ui-input`} />
           </div>
 
           <div className={`pt-4 border-t flex items-center justify-end gap-2.5 ${

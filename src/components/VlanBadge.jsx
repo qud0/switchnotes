@@ -13,7 +13,7 @@ export function VlanBadge({ vlan, showName = true, size = 'sm', className = '' }
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md font-mono font-medium shadow-xs border border-white/10 ${sizeClasses} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-lg font-mono font-medium shadow-xs border border-white/10 ${sizeClasses} ${className}`}
       style={{
         backgroundColor: `${color}25`,
         borderColor: `${color}55`,

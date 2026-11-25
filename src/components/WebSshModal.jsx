@@ -341,7 +341,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleClearTerminal}
-              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium cursor-pointer transition-colors"
+              className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium cursor-pointer transition-colors"
               title="Очистить терминал (Ctrl+L)"
             >
               Очистить
@@ -350,7 +350,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleCopyLog}
-              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Копировать текст сессии в буфер"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -360,7 +360,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={handleDownloadLog}
-              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Скачать лог терминала в файл"
             >
               <Download className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={connectTerminal}
-              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               title="Переподключить сессию SSH"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export default function WebSshModal({
             <button
               type="button"
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="h-8 w-8 rounded-lg btn-secondary flex items-center justify-center cursor-pointer transition-colors"
+              className="whitespace-nowrap h-8 w-8 rounded-lg btn-secondary flex items-center justify-center cursor-pointer transition-colors"
               title={isFullscreen ? 'Свернуть' : 'На весь экран'}
             >
               {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -405,7 +405,7 @@ export default function WebSshModal({
                 key={i}
                 type="button"
                 onClick={() => sendShortcutCommand(sc.cmd)}
-                className="h-6 px-2.5 rounded-md bg-slate-800/80 hover:bg-blue-600 text-slate-300 hover:text-white font-mono text-[11px] transition-colors cursor-pointer border border-slate-700/60"
+                className="h-6 px-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 text-slate-300 hover:text-white font-mono text-[11px] transition-colors cursor-pointer border border-slate-700/60"
               >
                 {sc.label}
               </button>
@@ -428,7 +428,7 @@ export default function WebSshModal({
                 type="text"
                 value={credentials.username}
                 onChange={(e) => setCredentials(prev => ({ ...prev, username: e.target.value }))}
-                className="w-full h-8 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
               />
             </div>
             <div>
@@ -438,7 +438,7 @@ export default function WebSshModal({
                 value={credentials.password}
                 onChange={(e) => setCredentials(prev => ({ ...prev, password: e.target.value }))}
                 placeholder="••••••••"
-                className="w-full h-8 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
               />
             </div>
             <div>
@@ -447,7 +447,7 @@ export default function WebSshModal({
                 type="number"
                 value={credentials.port}
                 onChange={(e) => setCredentials(prev => ({ ...prev, port: parseInt(e.target.value) || 22 }))}
-                className="w-full h-8 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none"
               />
             </div>
             <div className="flex items-end">

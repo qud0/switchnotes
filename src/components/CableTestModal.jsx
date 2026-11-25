@@ -82,7 +82,7 @@ export function CableTestModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
+            className="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
           >
             Закрыть
           </button>

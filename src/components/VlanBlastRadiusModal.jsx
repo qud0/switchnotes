@@ -201,7 +201,7 @@ export default function VlanBlastRadiusModal({
             <select
               value={selectedSwitchId}
               onChange={(e) => setSelectedSwitchId(e.target.value)}
-              className={`w-full h-8 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
+              className={`w-full h-9 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
                 isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
               }`}
             >
@@ -217,7 +217,7 @@ export default function VlanBlastRadiusModal({
             <select
               value={selectedPortId}
               onChange={(e) => setSelectedPortId(e.target.value)}
-              className={`w-full h-8 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
+              className={`w-full h-9 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
                 isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
               }`}
             >
@@ -236,7 +236,7 @@ export default function VlanBlastRadiusModal({
             <select
               value={action}
               onChange={(e) => setAction(e.target.value)}
-              className={`w-full h-8 px-2.5 rounded-lg border text-xs font-medium outline-none cursor-pointer ${
+              className={`w-full h-9 px-2.5 rounded-lg border text-xs font-medium outline-none cursor-pointer ${
                 isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
               }`}
             >
@@ -258,7 +258,7 @@ export default function VlanBlastRadiusModal({
                 value={targetVlansStr}
                 onChange={(e) => setTargetVlansStr(e.target.value)}
                 placeholder="10,20,30,50"
-                className={`w-full h-8 px-2.5 rounded-lg border text-xs font-mono outline-none ${
+                className={`w-full h-9 px-2.5 rounded-lg border text-xs font-mono outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
                 }`}
               />
@@ -266,7 +266,7 @@ export default function VlanBlastRadiusModal({
               <select
                 value={targetVlanId}
                 onChange={(e) => setTargetVlanId(Number(e.target.value))}
-                className={`w-full h-8 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
+                className={`w-full h-9 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
                 }`}
               >

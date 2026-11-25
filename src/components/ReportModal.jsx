@@ -473,7 +473,7 @@ export function ReportModal({
                 type="text"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                className={`text-xs px-2.5 h-8 rounded-lg border w-56 outline-none ${
+                className={`text-xs px-2.5 h-9 rounded-lg border w-56 outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-white'
                 }`}
               />
@@ -485,7 +485,7 @@ export function ReportModal({
                 type="text"
                 value={facilityAddress}
                 onChange={(e) => setFacilityAddress(e.target.value)}
-                className={`text-xs px-2.5 h-8 rounded-lg border w-60 outline-none ${
+                className={`text-xs px-2.5 h-9 rounded-lg border w-60 outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-white'
                 }`}
               />
@@ -497,7 +497,7 @@ export function ReportModal({
                 type="text"
                 value={engineerName}
                 onChange={(e) => setEngineerName(e.target.value)}
-                className={`text-xs px-2.5 h-8 rounded-lg border w-44 outline-none ${
+                className={`text-xs px-2.5 h-9 rounded-lg border w-44 outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-white'
                 }`}
               />
@@ -509,7 +509,7 @@ export function ReportModal({
             <select
               value={reportScope}
               onChange={(e) => setReportScope(e.target.value)}
-              className={`text-xs px-2.5 h-8 rounded-lg border outline-none ${
+              className={`text-xs px-2.5 h-9 rounded-lg border outline-none ${
                 isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-white'
               }`}
             >

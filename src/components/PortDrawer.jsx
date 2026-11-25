@@ -507,13 +507,7 @@ export function PortDrawer({
             <label className="block text-xs font-semibold text-ink-secondary">
               Назначенный VLAN (PVID / Untagged)
             </label>
-            <select
-              value={pvid}
-              onChange={(e) => setPvid(Number(e.target.value))}
-              className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-hidden ${
-                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-              }`}
-            >
+            <select value={pvid} onChange={(e) => setPvid(Number(e.target.value))} className={`w-full border rounded-lg px-3 py-2 text-sm font-mono ui-select`} >
               {vlans.map((v) => (
                 <option key={v.id} value={v.id}>
                   VLAN {v.id} — {v.name}
@@ -536,13 +530,7 @@ export function PortDrawer({
               <label className="block text-xs font-semibold text-purple-700 dark:text-purple-300 mb-1">
                 Native / Untagged VLAN (PVID)
               </label>
-              <select
-                value={pvid}
-                onChange={(e) => setPvid(Number(e.target.value))}
-                className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-purple-500 focus:outline-hidden ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                }`}
-              >
+              <select value={pvid} onChange={(e) => setPvid(Number(e.target.value))} className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-purple-500 ui-select`} >
                 {vlans.map((v) => (
                   <option key={v.id} value={v.id}>
                     VLAN {v.id} — {v.name} (Native)
@@ -583,7 +571,7 @@ export function PortDrawer({
                   return (
                     <label
                       key={vlan.id}
-                      className={`flex items-center gap-2 p-1.5 rounded-md cursor-pointer border transition-all text-xs ${
+                      className={`flex items-center gap-2 p-1.5 rounded-lg cursor-pointer border transition-all text-xs ${
                         isChecked
                           ? (isLight ? 'bg-purple-50 border-purple-400 text-purple-900' : 'bg-slate-900 border-purple-500/50 text-white')
                           : 'bg-transparent border-transparent text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900/40'
@@ -644,13 +632,7 @@ export function PortDrawer({
               <div className="space-y-3 pt-2">
                 <div>
                   <label className="block text-xs text-slate-500 mb-1">Удаленный коммутатор</label>
-                  <select
-                    value={linkedSwitchId}
-                    onChange={(e) => handleSelectPeerSwitch(e.target.value)}
-                    className={`w-full border rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:outline-hidden ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                    }`}
-                  >
+                  <select value={linkedSwitchId} onChange={(e) => handleSelectPeerSwitch(e.target.value)} className={`w-full border rounded-lg px-3 py-2 text-sm ui-select`} >
                     <option value="">-- Выберите коммутатор --</option>
                     {availablePeerSwitches.map(sw => (
                       <option key={sw.id} value={sw.id}>
@@ -663,13 +645,7 @@ export function PortDrawer({
                 {selectedPeerSwitch && (
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Порт удаленного коммутатора</label>
-                    <select
-                      value={linkedPortId}
-                      onChange={(e) => handleSelectPeerPort(e.target.value)}
-                      className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-hidden ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={linkedPortId} onChange={(e) => handleSelectPeerPort(e.target.value)} className={`w-full border rounded-lg px-3 py-2 text-sm font-mono ui-select`} >
                       <option value="">-- Выберите порт --</option>
                       {selectedPeerSwitch.ports?.map(p => (
                         <option key={p.id} value={p.id}>
@@ -742,13 +718,7 @@ export function PortDrawer({
               <div className="space-y-3 pt-2">
                 <div>
                   <label className="block text-xs text-slate-500 mb-1">Патч-панель</label>
-                  <select
-                    value={patchPanelId}
-                    onChange={(e) => handleSelectPatchPanel(e.target.value)}
-                    className={`w-full border rounded-lg px-3 py-2 text-sm focus:border-amber-500 focus:outline-hidden ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                    }`}
-                  >
+                  <select value={patchPanelId} onChange={(e) => handleSelectPatchPanel(e.target.value)} className={`w-full border rounded-lg px-3 py-2 text-sm focus:border-amber-500 ui-select`} >
                     <option value="">-- Выберите патч-панель --</option>
                     {patchPanels.map(pp => (
                       <option key={pp.id} value={pp.id}>
@@ -761,13 +731,7 @@ export function PortDrawer({
                 {selectedPatchPanel && (
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Порт патч-панели</label>
-                    <select
-                      value={patchPanelPortId}
-                      onChange={(e) => handleSelectPatchPanelPort(e.target.value)}
-                      className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-hidden ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={patchPanelPortId} onChange={(e) => handleSelectPatchPanelPort(e.target.value)} className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-amber-500 ui-select`} >
                       <option value="">-- Выберите порт --</option>
                       {selectedPatchPanel.ports?.map(p => (
                         <option key={p.id} value={p.id}>
@@ -818,29 +782,11 @@ export function PortDrawer({
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div>
                 <label className="block text-xs text-slate-500 mb-1">Номер LAG (1–8)</label>
-                <input
-                  type="number"
-                  min="1"
-                  max="16"
-                  value={lagId}
-                  onChange={(e) => setLagId(e.target.value)}
-                  placeholder="1"
-                  className={`w-full border rounded-lg px-3 py-1.5 text-xs font-mono focus:border-indigo-500 focus:outline-hidden ${
-                    isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                  }`}
-                />
+                <input type="number" min="1" max="16" value={lagId} onChange={(e) => setLagId(e.target.value)} placeholder="1" className={`w-full border rounded-lg px-3 py-1.5 text-xs font-mono focus:border-indigo-500 ui-input`} />
               </div>
               <div>
                 <label className="block text-xs text-slate-500 mb-1">Имя группы</label>
-                <input
-                  type="text"
-                  value={lagName}
-                  onChange={(e) => setLagName(e.target.value)}
-                  placeholder="bond1 или Port-Channel 1"
-                  className={`w-full border rounded-lg px-3 py-1.5 text-xs focus:border-indigo-500 focus:outline-hidden ${
-                    isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                  }`}
-                />
+                <input type="text" value={lagName} onChange={(e) => setLagName(e.target.value)} placeholder="bond1 или Port-Channel 1" className={`w-full border rounded-lg px-3 py-1.5 text-xs focus:border-indigo-500 ui-input`} />
               </div>
             </div>
           ) : (
@@ -860,42 +806,20 @@ export function PortDrawer({
             <label className="block text-xs text-slate-500 mb-1">
               Назначение / Описание (Description)
             </label>
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Например: Бухгалтерия, рабочее место 2"
-              className={`w-full border rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:outline-hidden ${
-                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            />
+            <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Например: Бухгалтерия, рабочее место 2" className={`w-full border rounded-lg px-3 py-2 text-sm ui-input`} />
           </div>
 
           <div>
             <label className="block text-xs text-slate-500 mb-1">
               Куда подключен кабель (Connected To)
             </label>
-            <input
-              type="text"
-              value={connectedTo}
-              onChange={(e) => setConnectedTo(e.target.value)}
-              placeholder="Например: Розетка 2.14 или Патч-панель PP1-04"
-              className={`w-full border rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:outline-hidden ${
-                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            />
+            <input type="text" value={connectedTo} onChange={(e) => setConnectedTo(e.target.value)} placeholder="Например: Розетка 2.14 или Патч-панель PP1-04" className={`w-full border rounded-lg px-3 py-2 text-sm ui-input`} />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs text-slate-500 mb-1">Скорость порта</label>
-              <select
-                value={speed}
-                onChange={(e) => setSpeed(e.target.value)}
-                className={`w-full border rounded-lg px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-hidden ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              >
+              <select value={speed} onChange={(e) => setSpeed(e.target.value)} className={`w-full border rounded-lg px-3 py-2 text-sm font-mono ui-select`} >
                 <option value="Auto">Auto-Negotiate</option>
                 <option value="100M">100 Mbps</option>
                 <option value="1G">1 Gbps</option>

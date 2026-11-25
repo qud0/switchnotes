@@ -269,7 +269,7 @@ export function BatchPortActionBar({
             <button
               type="button"
               onClick={() => setShowVlanPicker(!showVlanPicker)}
-              className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Tag className="w-3.5 h-3.5 text-blue-400" />
               <span>VLAN</span>
@@ -288,7 +288,7 @@ export function BatchPortActionBar({
                 <select
                   value={selectedVlanId}
                   onChange={(e) => setSelectedVlanId(parseInt(e.target.value))}
-                  className="w-full h-8 px-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs outline-none"
+                  className="w-full h-9 px-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs outline-none"
                 >
                   {vlans.map(v => (
                     <option key={v.id} value={v.id}>
@@ -325,7 +325,7 @@ export function BatchPortActionBar({
             type="button"
             onClick={onOpenBatchDrawer}
             title="Открыть детальные настройки для всех выбранных портов"
-            className="h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            className="whitespace-nowrap h-8 px-2.5 rounded-lg btn-secondary text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Sliders className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">Детально</span>

@@ -204,18 +204,18 @@ export default function AuditHistoryView({
     switch (action) {
       case 'create':
       case 'create_snapshot':
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Создание</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Создание</span>;
       case 'update':
       case 'edit':
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">Изменение</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">Изменение</span>;
       case 'delete':
       case 'delete_snapshot':
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">Удаление</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">Удаление</span>;
       case 'restore_snapshot':
       case 'rollback':
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Откат</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Откат</span>;
       default:
-        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-500/10 text-ink-muted border border-slate-500/20">{action}</span>;
+        return <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-slate-500/10 text-ink-muted border border-slate-500/20">{action}</span>;
     }
   };
 
@@ -388,7 +388,7 @@ export default function AuditHistoryView({
                           <span>{new Date(snap.timestamp).toLocaleString('ru-RU')}</span>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700 shrink-0">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700 shrink-0">
                         {snap.author || 'admin'}
                       </span>
                     </div>
@@ -722,13 +722,13 @@ export default function AuditHistoryView({
                             </div>
                             <div className="flex items-center gap-3 font-mono text-[11px]">
                               {/* Before in Snapshot */}
-                              <div className="px-2 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                              <div className="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                                 <span className="text-[9px] uppercase block text-rose-500 font-sans">В снимке:</span>
                                 PVID: {portDiff.snapshotPort.pvid} | Режим: {portDiff.snapshotPort.mode} {portDiff.snapshotPort.connection ? `(${portDiff.snapshotPort.connection})` : ''}
                               </div>
                               <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" />
                               {/* Current */}
-                              <div className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              <div className="px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                 <span className="text-[9px] uppercase block text-emerald-500 font-sans">Сейчас:</span>
                                 PVID: {portDiff.currentPort.pvid} | Режим: {portDiff.currentPort.mode} {portDiff.currentPort.connection ? `(${portDiff.currentPort.connection})` : ''}
                               </div>

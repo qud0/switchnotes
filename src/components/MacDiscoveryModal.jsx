@@ -207,7 +207,7 @@ export default function MacDiscoveryModal({
                     value={sshHost}
                     onChange={(e) => setSshHost(e.target.value)}
                     placeholder="192.168.10.x"
-                    className="h-8 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-36"
+                    className="h-9 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-36"
                   />
                 </div>
 
@@ -217,7 +217,7 @@ export default function MacDiscoveryModal({
                     type="text"
                     value={sshUser}
                     onChange={(e) => setSshUser(e.target.value)}
-                    className="h-8 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-24"
+                    className="h-9 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-24"
                   />
                 </div>
 
@@ -228,7 +228,7 @@ export default function MacDiscoveryModal({
                     value={sshPassword}
                     onChange={(e) => setSshPassword(e.target.value)}
                     placeholder="••••••"
-                    className="h-8 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-28"
+                    className="h-9 px-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs w-28"
                   />
                 </div>
 
@@ -324,7 +324,7 @@ export default function MacDiscoveryModal({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск по MAC, порту, IP..."
-                className="w-full h-8 pl-8 pr-3 bg-slate-950/80 border border-slate-700 rounded-lg text-xs text-white placeholder:text-ink-placeholder focus:outline-none focus:border-blue-500"
+                className="w-full h-9 pl-8 pr-3 bg-slate-950/80 border border-slate-700 rounded-lg text-xs text-white placeholder:text-ink-placeholder focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -480,7 +480,7 @@ export default function MacDiscoveryModal({
                                 onOpenDeviceTrace(r.mac);
                               }
                             }}
-                            className="h-7 px-2.5 rounded-lg btn-secondary text-[11px] inline-flex items-center gap-1 transition-colors border border-slate-700 cursor-pointer"
+                            className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary text-[11px] inline-flex items-center gap-1 transition-colors border border-slate-700 cursor-pointer"
                             title="Открыть сквозную трассировку по MAC"
                           >
                             <Activity className="w-3 h-3 text-blue-400" />
@@ -503,7 +503,7 @@ export default function MacDiscoveryModal({
           </span>
           <button
             onClick={onClose}
-            className="h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors cursor-pointer"
+            className="whitespace-nowrap h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

@@ -306,7 +306,7 @@ export function BlastRadiusModal({
                 {impactedVlans.slice(0, 10).map(v => (
                   <span
                     key={v.id}
-                    className="text-xs px-2 py-0.5 rounded-md font-mono border flex items-center gap-1"
+                    className="text-xs px-2 py-0.5 rounded-lg font-mono border flex items-center gap-1"
                     style={{ borderColor: `${v.color || '#3b82f6'}40`, backgroundColor: `${v.color || '#3b82f6'}15`, color: v.color || '#93c5fd' }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
@@ -364,7 +364,7 @@ export function BlastRadiusModal({
               type="button"
               onClick={onClose}
               disabled={isExecuting}
-              className="px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
+              className="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold btn-secondary transition-colors cursor-pointer"
             >
               Отмена (Безопасно)
             </button>

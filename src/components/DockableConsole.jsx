@@ -114,7 +114,7 @@ export default function DockableConsole({
         <div className="flex items-center gap-1 text-slate-400">
           <button
             onClick={cycleHeight}
-            className={`p-1.5 rounded-md hover:text-white transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
+            className={`p-1.5 rounded-lg hover:text-white transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
             title="Изменить высоту панели"
           >
             {heightMode === 'expanded' ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -122,7 +122,7 @@ export default function DockableConsole({
 
           <button
             onClick={() => setIsMinimized(!isMinimized)}
-            className={`p-1.5 rounded-md hover:text-white transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
+            className={`p-1.5 rounded-lg hover:text-white transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
             title={isMinimized ? 'Развернуть консоль' : 'Свернуть консоль'}
           >
             {isMinimized ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -130,7 +130,7 @@ export default function DockableConsole({
 
           <button
             onClick={onClose}
-            className={`p-1.5 rounded-md hover:text-rose-400 transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
+            className={`p-1.5 rounded-lg hover:text-rose-400 transition-colors ${isLight ? 'hover:bg-slate-200' : 'hover:bg-slate-800'}`}
             title="Закрыть консоль"
           >
             <X className="w-3.5 h-3.5" />

@@ -626,7 +626,7 @@ export default function CampusMapView({
             <span>Режим протяжки ВОЛС от: <strong>{localBuildings.find(b => b.id === linkingSourceId)?.name || 'Корпуса'}</strong>. Нажмите целевой корпус.</span>
             <button
               onClick={() => setLinkingSourceId(null)}
-              className="ml-2 px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 hover:bg-rose-500/40 text-[10px] cursor-pointer"
+              className="ml-2 px-1.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/40 text-[10px] cursor-pointer"
             >
               Отмена
             </button>
@@ -927,7 +927,7 @@ export default function CampusMapView({
                               if (justFinishedDragRef.current) return;
                               if (onSelectSwitch) onSelectSwitch(sw.id);
                             }}
-                            className={`px-1.5 py-0.5 rounded-md border text-[9px] font-mono flex items-center gap-1 transition-all cursor-pointer ${
+                            className={`px-1.5 py-0.5 rounded-lg border text-[9px] font-mono flex items-center gap-1 transition-all cursor-pointer ${
                               isLight
                                 ? 'bg-slate-100 hover:bg-blue-50 border-slate-200 hover:border-blue-400 text-slate-800 hover:text-blue-600'
                                 : 'bg-slate-950/80 hover:bg-blue-950/50 border-slate-800 hover:border-blue-500/60 text-slate-300 hover:text-blue-300'
@@ -1132,7 +1132,7 @@ export default function CampusMapView({
       {/* Modal: Добавление / Редактирование корпуса завода */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className={`w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto transition-all ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
             <div className={`px-5 py-4 border-b flex items-center justify-between ${
@@ -1442,7 +1442,7 @@ export default function CampusMapView({
       {/* Optical Link Budget & Attenuation Modal */}
       {inspectedLinkBudget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl space-y-4 ${
+          <div className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-edge">

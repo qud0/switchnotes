@@ -770,56 +770,23 @@ export function ConfigBackupModal({
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
                         <label className="text-[10px] text-slate-400 block mb-0.5 font-medium">Хост / IP</label>
-                        <input
-                          type="text"
-                          value={sshHost}
-                          onChange={(e) => setSshHost(e.target.value)}
-                          placeholder="192.168.1.1"
-                          required
-                          className={`w-full h-8 px-2.5 rounded-lg text-xs font-mono border outline-none focus:border-blue-500 ${
-                            isLight ? 'bg-slate-50 border-slate-300' : 'bg-slate-950 border-slate-700 text-white'
-                          }`}
-                        />
+                        <input type="text" value={sshHost} onChange={(e) => setSshHost(e.target.value)} placeholder="192.168.1.1" required className={`w-full h-9 px-2.5 rounded-lg text-xs font-mono ui-input`} />
                       </div>
                       <div>
                         <label className="text-[10px] text-slate-400 block mb-0.5 font-medium">Порт</label>
-                        <input
-                          type="number"
-                          value={sshPort}
-                          onChange={(e) => setSshPort(e.target.value)}
-                          className={`w-full h-8 px-2 text-xs font-mono border rounded-lg outline-none focus:border-blue-500 text-center ${
-                            isLight ? 'bg-slate-50 border-slate-300' : 'bg-slate-950 border-slate-700 text-white'
-                          }`}
-                        />
+                        <input type="number" value={sshPort} onChange={(e) => setSshPort(e.target.value)} className={`w-full h-9 px-2 text-xs font-mono border rounded-lg text-center ui-input`} />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="text-[10px] text-slate-400 block mb-0.5 font-medium">Логин</label>
-                        <input
-                          type="text"
-                          value={sshUser}
-                          onChange={(e) => setSshUser(e.target.value)}
-                          placeholder="admin"
-                          required
-                          className={`w-full h-8 px-2.5 rounded-lg text-xs font-mono border outline-none focus:border-blue-500 ${
-                            isLight ? 'bg-slate-50 border-slate-300' : 'bg-slate-950 border-slate-700 text-white'
-                          }`}
-                        />
+                        <input type="text" value={sshUser} onChange={(e) => setSshUser(e.target.value)} placeholder="admin" required className={`w-full h-9 px-2.5 rounded-lg text-xs font-mono ui-input`} />
                       </div>
                       <div>
                         <label className="text-[10px] text-slate-400 block mb-0.5 font-medium">Пароль</label>
                         <div className="relative">
-                          <input
-                            type={showPassword ? 'text' : 'password'}
-                            value={sshPassword}
-                            onChange={(e) => setSshPassword(e.target.value)}
-                            placeholder="••••••"
-                            className={`w-full h-8 pl-2.5 pr-7 rounded-lg text-xs font-mono border outline-none focus:border-blue-500 ${
-                              isLight ? 'bg-slate-50 border-slate-300' : 'bg-slate-950 border-slate-700 text-white'
-                            }`}
-                          />
+                          <input type={showPassword ? 'text' : 'password'} value={sshPassword} onChange={(e) => setSshPassword(e.target.value)} placeholder="••••••" className={`w-full h-9 pl-2.5 pr-7 rounded-lg text-xs font-mono ui-input`} />
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
@@ -917,7 +884,7 @@ export function ConfigBackupModal({
                                 {idx === 0 ? 'Текущая версия' : `Ревизия #${backups.length - idx}`}
                               </span>
                               {b.isGolden && (
-                                <span className="px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-mono font-bold" title="Утвержденный эталон (Golden Baseline)">
+                                <span className="px-1.5 py-0.2 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-mono font-bold" title="Утвержденный эталон (Golden Baseline)">
                                   ⭐ Эталон
                                 </span>
                               )}
@@ -977,7 +944,7 @@ export function ConfigBackupModal({
                         <span className="font-mono font-bold text-white">
                           Конфигурация от {new Date(activeBackup.timestamp).toLocaleString('ru-RU')}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-800 text-slate-400">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg bg-slate-800 text-slate-400">
                           {activeBackup.author}
                         </span>
                       </div>
@@ -986,19 +953,13 @@ export function ConfigBackupModal({
                         {/* Search input inside text */}
                         <div className="relative">
                           <Search className="w-3 h-3 text-slate-500 absolute left-2 top-1/2 -translate-y-1/2" />
-                          <input
-                            type="text"
-                            value={configSearch}
-                            onChange={(e) => setConfigSearch(e.target.value)}
-                            placeholder="Поиск по конфигу..."
-                            className="h-7 w-36 sm:w-48 pl-6 pr-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white outline-none focus:border-blue-500"
-                          />
+                          <input type="text" value={configSearch} onChange={(e) => setConfigSearch(e.target.value)} placeholder="Поиск по конфигу..." className="ui-input h-7 w-36 sm:w-48 pl-6 pr-2 rounded-lg text-xs font-mono text-white" />
                         </div>
 
                         {/* Copy Button */}
                         <button
                           onClick={handleCopyConfig}
-                          className="h-7 px-2.5 rounded-lg btn-secondary hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                          className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copied ? 'Скопировано!' : 'Копировать'}</span>
@@ -1075,13 +1036,7 @@ export function ConfigBackupModal({
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
                     <span className="text-slate-500 font-medium">Базовая (A):</span>
-                    <select
-                      value={diffVersionA}
-                      onChange={(e) => setDiffVersionA(e.target.value)}
-                      className={`h-8 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
-                        isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={diffVersionA} onChange={(e) => setDiffVersionA(e.target.value)} className={`h-9 px-2.5 rounded-lg border text-xs font-mono cursor-pointer ui-select`} >
                       {backups.map((b, i) => (
                         <option key={b.id} value={b.id}>
                           {new Date(b.timestamp).toLocaleDateString('ru-RU')} ({b.author}) — #{backups.length - i}
@@ -1096,13 +1051,7 @@ export function ConfigBackupModal({
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
                     <span className="text-slate-500 font-medium">Новая (B):</span>
-                    <select
-                      value={diffVersionB}
-                      onChange={(e) => setDiffVersionB(e.target.value)}
-                      className={`h-8 px-2.5 rounded-lg border text-xs font-mono outline-none cursor-pointer ${
-                        isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={diffVersionB} onChange={(e) => setDiffVersionB(e.target.value)} className={`h-9 px-2.5 rounded-lg border text-xs font-mono cursor-pointer ui-select`} >
                       {backups.map((b, i) => (
                         <option key={b.id} value={b.id}>
                           {new Date(b.timestamp).toLocaleDateString('ru-RU')} ({b.author}) — #{backups.length - i}
@@ -1121,10 +1070,10 @@ export function ConfigBackupModal({
                     </span>
                   ) : (
                     <>
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-mono font-bold border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono font-bold border border-emerald-500/30">
                         +{diffResult.stats.added} строк
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-400 font-mono font-bold border border-rose-500/30">
+                      <span className="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 font-mono font-bold border border-rose-500/30">
                         -{diffResult.stats.removed} строк
                       </span>
                     </>
@@ -1501,7 +1450,7 @@ export function ConfigBackupModal({
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-slate-500">Платформа:</span>
-                  <span className="font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-200">
+                  <span className="font-mono font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200">
                     {switchData.vendor} ({switchData.vendor === 'MikroTik' ? 'RouterOS CLI' : 'Cisco-like CLI'})
                   </span>
                 </div>
@@ -1581,19 +1530,7 @@ export function ConfigBackupModal({
                   <span className="absolute left-3 top-2.5 font-mono text-slate-500 font-bold text-xs select-none">
                     $
                   </span>
-                  <input
-                    type="text"
-                    value={cliCommand}
-                    onChange={(e) => setCliCommand(e.target.value)}
-                    placeholder={
-                      switchData.vendor === 'MikroTik'
-                        ? 'Введите команду (например: /interface vlan print или /system reboot)'
-                        : 'Введите команду (например: show running-config interface gigabitethernet 1/0/1)'
-                    }
-                    className={`w-full h-10 pl-7 pr-3 rounded-xl border font-mono text-xs outline-none transition-all ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800 focus:border-blue-500' : 'bg-slate-950 border-slate-800 text-slate-100 focus:border-blue-500'
-                    }`}
-                  />
+                  <input type="text" value={cliCommand} onChange={(e) => setCliCommand(e.target.value)} placeholder={ switchData.vendor === 'MikroTik' ? 'Введите команду (например: /interface vlan print или /system reboot)' : 'Введите команду (например: show running-config interface gigabitethernet 1/0/1)' } className={`w-full h-9 pl-7 pr-3 rounded-xl border font-mono text-xs transition-all ui-input`} />
                 </div>
                 <button
                   type="submit"
@@ -1783,13 +1720,7 @@ export function ConfigBackupModal({
                           <label className="block text-xs text-slate-400 font-semibold mb-1">
                             Фоновый сбор:
                           </label>
-                          <select
-                            value={scheduleSettings?.enabled ? 'true' : 'false'}
-                            onChange={(e) => setScheduleSettings(prev => ({ ...prev, enabled: e.target.value === 'true' }))}
-                            className={`w-full h-9 px-3 rounded-lg border text-xs outline-none ${
-                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                            }`}
-                          >
+                          <select value={scheduleSettings?.enabled ? 'true' : 'false'} onChange={(e) => setScheduleSettings(prev => ({ ...prev, enabled: e.target.value === 'true' }))} className={`w-full h-9 px-3 rounded-lg border text-xs ui-select`} >
                             <option value="true">Включен (по расписанию)</option>
                             <option value="false">Отключен</option>
                           </select>
@@ -1799,13 +1730,7 @@ export function ConfigBackupModal({
                           <label className="block text-xs text-slate-400 font-semibold mb-1">
                             Периодичность:
                           </label>
-                          <select
-                            value={scheduleSettings?.intervalHours || 24}
-                            onChange={(e) => setScheduleSettings(prev => ({ ...prev, intervalHours: parseInt(e.target.value) || 24 }))}
-                            className={`w-full h-9 px-3 rounded-lg border text-xs outline-none ${
-                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                            }`}
-                          >
+                          <select value={scheduleSettings?.intervalHours || 24} onChange={(e) => setScheduleSettings(prev => ({ ...prev, intervalHours: parseInt(e.target.value) || 24 }))} className={`w-full h-9 px-3 rounded-lg border text-xs ui-select`} >
                             <option value="1">Каждый 1 час</option>
                             <option value="6">Каждые 6 часов</option>
                             <option value="12">Каждые 12 часов</option>
@@ -1818,36 +1743,14 @@ export function ConfigBackupModal({
                           <label className="block text-xs text-slate-400 font-semibold mb-1">
                             SSH Логин по умолчанию:
                           </label>
-                          <input
-                            type="text"
-                            value={scheduleSettings?.credentials?.username || ''}
-                            onChange={(e) => setScheduleSettings(prev => ({
-                              ...prev,
-                              credentials: { ...(prev.credentials || {}), username: e.target.value }
-                            }))}
-                            placeholder="admin"
-                            className={`w-full h-9 px-3 rounded-lg border text-xs font-mono outline-none ${
-                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                            }`}
-                          />
+                          <input type="text" value={scheduleSettings?.credentials?.username || ''} onChange={(e) => setScheduleSettings(prev => ({ ...prev, credentials: { ...(prev.credentials || {}), username: e.target.value } }))} placeholder="admin" className={`w-full h-9 px-3 rounded-lg border text-xs font-mono ui-input`} />
                         </div>
 
                         <div>
                           <label className="block text-xs text-slate-400 font-semibold mb-1">
                             SSH Порт по умолчанию:
                           </label>
-                          <input
-                            type="number"
-                            value={scheduleSettings?.credentials?.port || 22}
-                            onChange={(e) => setScheduleSettings(prev => ({
-                              ...prev,
-                              credentials: { ...(prev.credentials || {}), port: parseInt(e.target.value) || 22 }
-                            }))}
-                            placeholder="22"
-                            className={`w-full h-9 px-3 rounded-lg border text-xs font-mono outline-none ${
-                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                            }`}
-                          />
+                          <input type="number" value={scheduleSettings?.credentials?.port || 22} onChange={(e) => setScheduleSettings(prev => ({ ...prev, credentials: { ...(prev.credentials || {}), port: parseInt(e.target.value) || 22 } }))} placeholder="22" className={`w-full h-9 px-3 rounded-lg border text-xs font-mono ui-input`} />
                         </div>
                       </div>
 
@@ -1967,26 +1870,18 @@ export function ConfigBackupModal({
                           </h4>
                         </div>
                         {gitStatus?.remoteUrl && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                             Remote подключен
                           </span>
                         )}
                       </div>
 
                       <form onSubmit={handleSaveGitRemote} className="flex gap-2">
-                        <input
-                          type="text"
-                          value={remoteGitUrl}
-                          onChange={(e) => setRemoteGitUrl(e.target.value)}
-                          placeholder="git@gitlab.corp.local:network/switch-configs.git или https://github.com/org/repo.git"
-                          className={`flex-1 h-9 px-3 rounded-lg border text-xs font-mono outline-none ${
-                            isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-800 text-white'
-                          }`}
-                        />
+                        <input type="text" value={remoteGitUrl} onChange={(e) => setRemoteGitUrl(e.target.value)} placeholder="git@gitlab.corp.local:network/switch-configs.git или https://github.com/org/repo.git" className={`flex-1 h-9 px-3 rounded-lg border text-xs font-mono ui-input`} />
                         <button
                           type="submit"
                           disabled={savingGitRemote}
-                          className="h-9 px-3 rounded-lg border border-slate-700 btn-secondary text-xs font-medium cursor-pointer transition-colors shrink-0"
+                          className="whitespace-nowrap h-9 px-3 rounded-lg border border-slate-700 btn-secondary text-xs font-medium cursor-pointer transition-colors shrink-0"
                         >
                           {savingGitRemote ? 'Сохранение...' : 'Задать Remote'}
                         </button>
@@ -2128,14 +2023,14 @@ export function ConfigBackupModal({
                       setRollbackCopied(true);
                       setTimeout(() => setRollbackCopied(false), 2000);
                     }}
-                    className="h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="whitespace-nowrap h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {rollbackCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{rollbackCopied ? 'Скопировано!' : 'Копировать'}</span>
                   </button>
                   <button
                     onClick={handleDownloadRollback}
-                    className="h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="whitespace-nowrap h-7 px-3 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Скачать скрипт</span>
@@ -2179,27 +2074,9 @@ export function ConfigBackupModal({
               }`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs text-slate-400 font-medium">SSH доступ:</span>
-                  <input
-                    type="text"
-                    value={sshHost}
-                    onChange={(e) => setSshHost(e.target.value)}
-                    placeholder="Хост IP"
-                    className="h-8 w-28 px-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white outline-none"
-                  />
-                  <input
-                    type="text"
-                    value={sshUser}
-                    onChange={(e) => setSshUser(e.target.value)}
-                    placeholder="Логин"
-                    className="h-8 w-20 px-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white outline-none"
-                  />
-                  <input
-                    type="password"
-                    value={sshPassword}
-                    onChange={(e) => setSshPassword(e.target.value)}
-                    placeholder="Пароль"
-                    className="h-8 w-24 px-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white outline-none"
-                  />
+                  <input type="text" value={sshHost} onChange={(e) => setSshHost(e.target.value)} placeholder="Хост IP" className="ui-input h-9 w-28 px-2 rounded-lg text-xs font-mono text-white" />
+                  <input type="text" value={sshUser} onChange={(e) => setSshUser(e.target.value)} placeholder="Логин" className="ui-input h-9 w-20 px-2 rounded-lg text-xs font-mono text-white" />
+                  <input type="password" value={sshPassword} onChange={(e) => setSshPassword(e.target.value)} placeholder="Пароль" className="ui-input h-9 w-24 px-2 rounded-lg text-xs font-mono text-white" />
                 </div>
 
                 <div className="flex items-center gap-2">

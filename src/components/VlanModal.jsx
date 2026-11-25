@@ -287,7 +287,7 @@ export function VlanModal({ isOpen, onClose, vlans, onVlansUpdated, theme = 'dar
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="w-4 h-4 rounded-md shrink-0 shadow-xs"
+                      className="w-4 h-4 rounded-lg shrink-0 shadow-xs"
                       style={{ backgroundColor: vlan.color }}
                     />
                     <div className="min-w-0">

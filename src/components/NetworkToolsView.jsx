@@ -611,7 +611,7 @@ export default function NetworkToolsView({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20">
                     {card.layer}
                   </span>
                   <Activity className="w-3.5 h-3.5 text-slate-500" />
@@ -644,7 +644,7 @@ export default function NetworkToolsView({
                     <button
                       type="button"
                       onClick={() => setScanMode('simulation')}
-                      className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                         scanMode === 'simulation'
                           ? 'bg-purple-600 text-white shadow-xs'
                           : 'text-ink-muted hover:text-ink'
@@ -655,7 +655,7 @@ export default function NetworkToolsView({
                     <button
                       type="button"
                       onClick={() => setScanMode('live')}
-                      className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                         scanMode === 'live'
                           ? 'bg-emerald-600 text-white shadow-xs'
                           : 'text-ink-muted hover:text-ink'
@@ -687,7 +687,7 @@ export default function NetworkToolsView({
                       key={v.id}
                       type="button"
                       onClick={() => setScanSubnetInput(v.subnet)}
-                      className="h-11 px-3 text-xs font-mono rounded-xl btn-secondary flex items-center gap-1.5"
+                      className="whitespace-nowrap h-11 px-3 text-xs font-mono rounded-xl btn-secondary flex items-center gap-1.5"
                     >
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
                       <span>{v.name} ({v.subnet})</span>
@@ -700,7 +700,7 @@ export default function NetworkToolsView({
               <button
                 onClick={handleStartScan}
                 disabled={isScanning || !scanSubnetInput.trim()}
-                className="h-11 px-6 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 shrink-0"
+                className="whitespace-nowrap h-11 px-6 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 shrink-0"
               >
                 {isScanning ? (
                   <>
@@ -932,7 +932,7 @@ export default function NetworkToolsView({
                                 <button
                                   type="button"
                                   onClick={() => onSelectSwitch && onSelectSwitch(dev.existingSwitchId)}
-                                  className="h-8 px-3 rounded-lg btn-secondary text-xs inline-flex items-center gap-1"
+                                  className="whitespace-nowrap h-8 px-3 rounded-lg btn-secondary text-xs inline-flex items-center gap-1"
                                 >
                                   <span>Открыть</span>
                                   <ChevronRight className="w-3 h-3" />
@@ -952,7 +952,7 @@ export default function NetworkToolsView({
           {/* Add Switch Modal */}
           {addSwitchModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xs" style={{ backgroundColor: 'var(--bg-backdrop)' }}>
-              <div className="ui-modal rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5 animate-pop-in">
+              <div className="ui-modal rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5 animate-pop-in max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-3 border-b border-edge">
                   <h3 className="text-base font-bold text-ink flex items-center gap-2">
                     <Plus className="w-5 h-5 text-accent-text" />
@@ -960,7 +960,7 @@ export default function NetworkToolsView({
                   </h3>
                   <button
                     onClick={() => setAddSwitchModal(null)}
-                    className="btn-ghost p-1.5 rounded-lg"
+                    className="whitespace-nowrap btn-ghost p-1.5 rounded-lg"
                   >
                     ✕
                   </button>
@@ -1056,7 +1056,7 @@ export default function NetworkToolsView({
                   <button
                     type="button"
                     onClick={() => setAddSwitchModal(null)}
-                    className="h-9 px-4 rounded-xl btn-secondary text-xs"
+                    className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs"
                   >
                     Отмена
                   </button>
@@ -1064,7 +1064,7 @@ export default function NetworkToolsView({
                     type="button"
                     onClick={handleConfirmAddSwitch}
                     disabled={addingSwitch}
-                    className="h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-sm"
+                    className="whitespace-nowrap h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-sm"
                   >
                     {addingSwitch ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                     <span>Добавить коммутатор</span>
@@ -1107,7 +1107,7 @@ export default function NetworkToolsView({
                 <button
                   type="button"
                   onClick={onNavigateToTopology}
-                  className="h-9 px-4 rounded-xl btn-secondary text-xs flex items-center gap-1.5"
+                  className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs flex items-center gap-1.5"
                 >
                   <Network className="w-3.5 h-3.5" />
                   <span>Открыть карту сети</span>
@@ -1243,10 +1243,10 @@ export default function NetworkToolsView({
                 и генерирует готовые команды для MikroTik RouterOS, SNR NAG, Cisco и Ubiquiti.
               </p>
               <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-slate-400">
-                <span className="px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700/60">✓ Автопоиск пути (BFS)</span>
-                <span className="px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700/60">✓ Bridge VLAN Filtering</span>
-                <span className="px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700/60">✓ SNR-OS switchport trunk</span>
-                <span className="px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700/60">✓ Применение в 1 клик</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Автопоиск пути (BFS)</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Bridge VLAN Filtering</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ SNR-OS switchport trunk</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Применение в 1 клик</span>
               </div>
             </div>
 
@@ -1312,35 +1312,35 @@ export default function NetworkToolsView({
                   <button
                     type="button"
                     onClick={handleSelectAllCopper}
-                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
+                    className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Все RJ-45 (1-24)
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectHalf(1)}
-                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
+                    className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Порты 1-12
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectHalf(2)}
-                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
+                    className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     Порты 13-24
                   </button>
                   <button
                     type="button"
                     onClick={handleSelectSfp}
-                    className="h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
+                    className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-secondary text-[11px]"
                   >
                     SFP Аплинки
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedPortNumbers([])}
-                    className="h-7 px-2.5 rounded-lg btn-danger-soft text-[11px]"
+                    className="whitespace-nowrap h-7 px-2.5 rounded-lg btn-danger-soft text-[11px]"
                   >
                     Сбросить
                   </button>
@@ -1508,7 +1508,7 @@ export default function NetworkToolsView({
                   <button
                     type="button"
                     onClick={handleDownloadProvision}
-                    className="h-8 px-3 rounded-lg btn-secondary font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                    className="whitespace-nowrap h-8 px-3 rounded-lg btn-secondary font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Скачать файл</span>
@@ -1538,7 +1538,7 @@ export default function NetworkToolsView({
                       type="text"
                       disabled
                       value={selectedProvisionSwitch?.ip || ''}
-                      className="w-full h-8 px-3 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 font-mono outline-none"
                     />
                   </div>
 
@@ -1548,7 +1548,7 @@ export default function NetworkToolsView({
                       type="text"
                       value={sshCredentials.username}
                       onChange={(e) => setSshCredentials(prev => ({ ...prev, username: e.target.value }))}
-                      className="w-full h-8 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -1559,7 +1559,7 @@ export default function NetworkToolsView({
                       value={sshCredentials.password}
                       onChange={(e) => setSshCredentials(prev => ({ ...prev, password: e.target.value }))}
                       placeholder="••••••••"
-                      className="w-full h-8 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -1604,7 +1604,7 @@ export default function NetworkToolsView({
                   type="button"
                   onClick={handleApplyOnlyDb}
                   disabled={selectedPortNumbers.length === 0}
-                  className="w-full h-9 rounded-xl btn-secondary text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="whitespace-nowrap w-full h-9 rounded-xl btn-secondary text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Обновить только в базе SwitchBook</span>
@@ -1880,7 +1880,7 @@ export default function NetworkToolsView({
                     max="48"
                     value={poeLoads[item.key]}
                     onChange={(e) => setPoeLoads(prev => ({ ...prev, [item.key]: parseInt(e.target.value) || 0 }))}
-                    className={`w-full h-8 px-2 rounded-lg border font-mono font-bold ${
+                    className={`w-full h-9 px-2 rounded-lg border font-mono font-bold ${
                       isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
                     }`}
                   />

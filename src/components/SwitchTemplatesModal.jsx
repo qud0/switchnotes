@@ -370,7 +370,7 @@ export function SwitchTemplatesModal({
                         {(tmpl.tags || []).map(t => (
                           <span
                             key={t}
-                            className={`text-[10px] px-2 py-0.5 rounded-md font-medium border ${
+                            className={`text-[10px] px-2 py-0.5 rounded-lg font-medium border ${
                               isLight
                                 ? 'bg-slate-100 border-slate-200 text-slate-600'
                                 : 'bg-slate-800/60 border-slate-750 text-slate-400'

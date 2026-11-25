@@ -1635,13 +1635,7 @@ export function TopologyView({
             <span>Трассировка пути:</span>
           </div>
 
-          <select
-            value={pathFindStart}
-            onChange={e => setPathFindStart(e.target.value)}
-            className={`px-2 py-1 rounded-md border text-xs font-mono outline-none cursor-pointer ${
-              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
-            }`}
-          >
+          <select value={pathFindStart} onChange={e => setPathFindStart(e.target.value)} className={`px-2 py-1 rounded-lg border text-xs font-mono cursor-pointer ui-select`} >
             <option value="">-- Откуда (Свитч А) --</option>
             {switches.map(sw => (
               <option key={sw.id} value={sw.id}>{sw.name} ({sw.model})</option>
@@ -1650,13 +1644,7 @@ export function TopologyView({
 
           <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
 
-          <select
-            value={pathFindEnd}
-            onChange={e => setPathFindEnd(e.target.value)}
-            className={`px-2 py-1 rounded-md border text-xs font-mono outline-none cursor-pointer ${
-              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
-            }`}
-          >
+          <select value={pathFindEnd} onChange={e => setPathFindEnd(e.target.value)} className={`px-2 py-1 rounded-lg border text-xs font-mono cursor-pointer ui-select`} >
             <option value="">-- Куда (Свитч Б) --</option>
             {switches.map(sw => (
               <option key={sw.id} value={sw.id}>{sw.name} ({sw.model})</option>
@@ -1664,7 +1652,7 @@ export function TopologyView({
           </select>
 
           {tracedPathLinkIds.size > 0 && (
-            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-500 border border-amber-500/30 font-mono text-[11px] shrink-0 font-bold">
+            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/30 font-mono text-[11px] shrink-0 font-bold">
               <CheckCircle2 className="w-3 h-3" />
               <span>Путь найден: {tracedPathLinkIds.size} хоп(а)</span>
             </div>
@@ -1698,7 +1686,7 @@ export function TopologyView({
               <select
                 value={stpManualRootId || ''}
                 onChange={(e) => setStpManualRootId(e.target.value || null)}
-                className={`h-7 px-2 rounded-md border text-[11px] font-mono outline-none cursor-pointer ${
+                className={`h-7 px-2 rounded-lg border text-[11px] font-mono outline-none cursor-pointer ${
                   isLight ? 'bg-white border-amber-300 text-slate-800' : 'bg-slate-900 border-amber-500/40 text-amber-300'
                 }`}
               >
@@ -1714,7 +1702,7 @@ export function TopologyView({
             {/* Protocol */}
             <div className="flex items-center gap-1 font-mono text-[11px]">
               <span className="text-slate-400">Протокол:</span>
-              <div className="flex rounded-md border border-slate-700 overflow-hidden">
+              <div className="flex rounded-lg border border-slate-700 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setStpProtocol('rstp')}
@@ -1753,7 +1741,7 @@ export function TopologyView({
               <button
                 type="button"
                 onClick={() => setStpDisabledLinks(new Set())}
-                className="h-7 px-2.5 rounded-md bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                className="h-7 px-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Восстановить обрывы ({stpDisabledLinks.size})</span>
@@ -1780,7 +1768,7 @@ export function TopologyView({
             {/* Protocol Selector */}
             <div className="flex items-center gap-1 font-mono text-[11px]">
               <span className="text-slate-400">Протокол:</span>
-              <div className="flex rounded-md border border-slate-700 overflow-hidden">
+              <div className="flex rounded-lg border border-slate-700 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setChaosProtocol('rstp')}
@@ -1826,7 +1814,7 @@ export function TopologyView({
             <button
               type="button"
               onClick={handleTriggerRandomDisaster}
-              className="h-7 px-2.5 rounded-md bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+              className="h-7 px-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Bomb className="w-3.5 h-3.5" />
               <span>Случайная авария</span>
@@ -1834,7 +1822,7 @@ export function TopologyView({
             <button
               type="button"
               onClick={handleTriggerCoreDisaster}
-              className="h-7 px-2.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+              className="h-7 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Skull className="w-3.5 h-3.5" />
               <span>Падение Core</span>
@@ -1843,7 +1831,7 @@ export function TopologyView({
               <button
                 type="button"
                 onClick={handleResetChaos}
-                className="h-7 px-2.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer shadow-md transition-all"
+                className="h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer shadow-md transition-all"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Восстановить всё ({failedLinkIds.size + failedSwitchIds.size})</span>
@@ -2556,7 +2544,7 @@ export function TopologyView({
                             return next;
                           });
                         }}
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs ${
+                        className={`px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs ${
                           isSwCrashed
                             ? 'bg-emerald-600 text-white hover:bg-emerald-500 ring-1 ring-emerald-400'
                             : 'bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40'
@@ -2578,7 +2566,7 @@ export function TopologyView({
                     )}
 
                     {sw.ip && (
-                      <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 font-semibold">
+                      <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-lg border border-emerald-500/20 font-semibold">
                         {sw.ip}
                       </span>
                     )}
@@ -2753,7 +2741,7 @@ export function TopologyView({
               >
                 <div className="p-2.5 border-b border-purple-500/20 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="p-1 rounded-md bg-purple-500/20 text-purple-400">
+                    <div className="p-1 rounded-lg bg-purple-500/20 text-purple-400">
                       <Cable className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-mono font-bold text-xs text-purple-300">{pp.name}</span>
@@ -3001,7 +2989,7 @@ export function TopologyView({
                   </div>
 
                   <span
-                    className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md border shrink-0"
+                    className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-lg border shrink-0"
                     style={{
                       borderColor: (vlanObj?.color || '#06b6d4') + '55',
                       color: vlanObj?.color || '#06b6d4',
@@ -3032,7 +3020,7 @@ export function TopologyView({
                   </div>
 
                   {ws.connectedTo && (
-                    <div className={`p-1 rounded-md text-[9px] flex items-center justify-between border ${
+                    <div className={`p-1 rounded-lg text-[9px] flex items-center justify-between border ${
                       isLight ? 'bg-white border-slate-200 text-slate-600' : 'bg-slate-950/80 border-slate-800 text-slate-400'
                     }`}>
                       <span className="text-slate-500">Порт/Розетка:</span>
@@ -3120,7 +3108,7 @@ export function TopologyView({
                           VLAN {sub.vlan.id} ({sub.vlan.name})
                         </h4>
                       </div>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-500 font-bold border border-blue-500/20">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-lg bg-blue-500/10 text-blue-500 font-bold border border-blue-500/20">
                         {sub.hostCount} хостов
                       </span>
                     </div>
@@ -3168,7 +3156,7 @@ export function TopologyView({
                 <button
                   type="button"
                   onClick={() => setIsChaosHudExpanded(!isChaosHudExpanded)}
-                  className="p-1 text-slate-400 hover:text-slate-200 cursor-pointer rounded-md hover:bg-slate-800"
+                  className="p-1 text-slate-400 hover:text-slate-200 cursor-pointer rounded-lg hover:bg-slate-800"
                   title={isChaosHudExpanded ? 'Свернуть HUD' : 'Развернуть HUD'}
                 >
                   {isChaosHudExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -3180,7 +3168,7 @@ export function TopologyView({
                     setFailedLinkIds(new Set());
                     setFailedSwitchIds(new Set());
                   }}
-                  className="p-1 text-slate-400 hover:text-rose-400 cursor-pointer rounded-md hover:bg-slate-800"
+                  className="p-1 text-slate-400 hover:text-rose-400 cursor-pointer rounded-lg hover:bg-slate-800"
                   title="Закрыть симулятор Chaos Monkey"
                 >
                   <X className="w-4 h-4" />
@@ -3713,55 +3701,24 @@ export function TopologyView({
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">Имя хоста (Hostname) *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="pc-accountant-03, arm-102"
-                      value={newWsHostname}
-                      onChange={(e) => setNewWsHostname(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500' : 'bg-slate-950 border-slate-800 text-white focus:border-cyan-400'
-                      }`}
-                    />
+                    <input type="text" required placeholder="pc-accountant-03, arm-102" value={newWsHostname} onChange={(e) => setNewWsHostname(e.target.value)} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ui-input`} />
                   </div>
 
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">IP-адрес</label>
-                    <input
-                      type="text"
-                      placeholder="192.168.20.75 (или пусто для DHCP)"
-                      value={newWsIp}
-                      onChange={(e) => setNewWsIp(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500' : 'bg-slate-950 border-slate-800 text-white focus:border-cyan-400'
-                      }`}
-                    />
+                    <input type="text" placeholder="192.168.20.75 (или пусто для DHCP)" value={newWsIp} onChange={(e) => setNewWsIp(e.target.value)} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ui-input`} />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">MAC-адрес</label>
-                    <input
-                      type="text"
-                      placeholder="00:1A:2B:3C:4D:5E"
-                      value={newWsMac}
-                      onChange={(e) => setNewWsMac(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500' : 'bg-slate-950 border-slate-800 text-white focus:border-cyan-400'
-                      }`}
-                    />
+                    <input type="text" placeholder="00:1A:2B:3C:4D:5E" value={newWsMac} onChange={(e) => setNewWsMac(e.target.value)} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden ui-input`} />
                   </div>
 
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">VLAN</label>
-                    <select
-                      value={newWsVlanId}
-                      onChange={(e) => setNewWsVlanId(Number(e.target.value))}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden cursor-pointer ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                      }`}
-                    >
+                    <select value={newWsVlanId} onChange={(e) => setNewWsVlanId(Number(e.target.value))} className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-hidden cursor-pointer ui-select`} >
                       {vlans.map(v => (
                         <option key={v.id} value={v.id} className={isLight ? 'bg-white text-slate-900' : 'bg-slate-900 text-white'}>
                           VLAN {v.id} ({v.name})
@@ -3774,28 +3731,12 @@ export function TopologyView({
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">Сотрудник / Должность</label>
-                    <input
-                      type="text"
-                      placeholder="Иванов И.И. (Бухгалтер)"
-                      value={newWsUser}
-                      onChange={(e) => setNewWsUser(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs outline-hidden ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500' : 'bg-slate-950 border-slate-800 text-white focus:border-cyan-400'
-                      }`}
-                    />
+                    <input type="text" placeholder="Иванов И.И. (Бухгалтер)" value={newWsUser} onChange={(e) => setNewWsUser(e.target.value)} className={`w-full px-3 py-2 rounded-xl border text-xs outline-hidden ui-input`} />
                   </div>
 
                   <div>
                     <label className="block text-slate-400 mb-1 font-medium">Кабинет / Локация</label>
-                    <input
-                      type="text"
-                      placeholder="Каб. 201, 2 этаж"
-                      value={newWsLocation}
-                      onChange={(e) => setNewWsLocation(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs outline-hidden ${
-                        isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500' : 'bg-slate-950 border-slate-800 text-white focus:border-cyan-400'
-                      }`}
-                    />
+                    <input type="text" placeholder="Каб. 201, 2 этаж" value={newWsLocation} onChange={(e) => setNewWsLocation(e.target.value)} className={`w-full px-3 py-2 rounded-xl border text-xs outline-hidden ui-input`} />
                   </div>
                 </div>
 
@@ -3811,19 +3752,7 @@ export function TopologyView({
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-slate-500 mb-1 text-[11px]">Коммутатор</label>
-                      <select
-                        value={newWsSwitchId}
-                        onChange={(e) => {
-                          setNewWsSwitchId(e.target.value);
-                          if (e.target.value) {
-                            setNewWsPatchPanelId('');
-                            setNewWsPatchPortNumber('');
-                          }
-                        }}
-                        className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden cursor-pointer ${
-                          isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                        }`}
-                      >
+                      <select value={newWsSwitchId} onChange={(e) => { setNewWsSwitchId(e.target.value); if (e.target.value) { setNewWsPatchPanelId(''); setNewWsPatchPortNumber(''); } }} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden cursor-pointer ui-select`} >
                         <option value="">-- Выбрать свитч --</option>
                         {switches.map(sw => (
                           <option key={sw.id} value={sw.id}>
@@ -3835,18 +3764,7 @@ export function TopologyView({
 
                     <div>
                       <label className="block text-slate-500 mb-1 text-[11px]">Номер порта коммутатора</label>
-                      <input
-                        type="number"
-                        min="1"
-                        max="52"
-                        placeholder="Например: 5"
-                        value={newWsPortNumber}
-                        onChange={(e) => setNewWsPortNumber(e.target.value)}
-                        disabled={!newWsSwitchId}
-                        className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden ${
-                          isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                        }`}
-                      />
+                      <input type="number" min="1" max="52" placeholder="Например: 5" value={newWsPortNumber} onChange={(e) => setNewWsPortNumber(e.target.value)} disabled={!newWsSwitchId} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden ui-input`} />
                     </div>
                   </div>
 
@@ -3854,19 +3772,7 @@ export function TopologyView({
                     <div className="grid grid-cols-2 gap-3 pt-1 border-t border-slate-200/60 dark:border-slate-800/60">
                       <div>
                         <label className="block text-slate-500 mb-1 text-[11px]">Или Патч-панель</label>
-                        <select
-                          value={newWsPatchPanelId}
-                          onChange={(e) => {
-                            setNewWsPatchPanelId(e.target.value);
-                            if (e.target.value) {
-                              setNewWsSwitchId('');
-                              setNewWsPortNumber('');
-                            }
-                          }}
-                          className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden cursor-pointer ${
-                            isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                          }`}
-                        >
+                        <select value={newWsPatchPanelId} onChange={(e) => { setNewWsPatchPanelId(e.target.value); if (e.target.value) { setNewWsSwitchId(''); setNewWsPortNumber(''); } }} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden cursor-pointer ui-select`} >
                           <option value="">-- Розетка на патч-панели --</option>
                           {patchPanels.map(pp => (
                             <option key={pp.id} value={pp.id}>
@@ -3878,18 +3784,7 @@ export function TopologyView({
 
                       <div>
                         <label className="block text-slate-500 mb-1 text-[11px]">Порт панели (1-24)</label>
-                        <input
-                          type="number"
-                          min="1"
-                          max="24"
-                          placeholder="Например: 12"
-                          value={newWsPatchPortNumber}
-                          onChange={(e) => setNewWsPatchPortNumber(e.target.value)}
-                          disabled={!newWsPatchPanelId}
-                          className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden ${
-                            isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                          }`}
-                        />
+                        <input type="number" min="1" max="24" placeholder="Например: 12" value={newWsPatchPortNumber} onChange={(e) => setNewWsPatchPortNumber(e.target.value)} disabled={!newWsPatchPanelId} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-hidden ui-input`} />
                       </div>
                     </div>
                   )}
@@ -3948,7 +3843,7 @@ export function TopologyView({
                   <div className="hidden sm:flex items-center p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
                     <button
                       onClick={() => { setStitchMode('auto'); handleOpenLldpModal('auto'); }}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                         stitchMode === 'auto'
                           ? 'bg-purple-600 text-white shadow-xs'
                           : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
@@ -3958,7 +3853,7 @@ export function TopologyView({
                     </button>
                     <button
                       onClick={() => { setStitchMode('hardware'); handleOpenLldpModal('hardware'); }}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                         stitchMode === 'hardware'
                           ? 'bg-purple-600 text-white shadow-xs'
                           : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'
@@ -3968,7 +3863,7 @@ export function TopologyView({
                     </button>
                     <button
                       onClick={() => { setStitchMode('simulation'); handleOpenLldpModal('simulation'); }}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                         stitchMode === 'simulation'
                           ? 'bg-purple-600 text-white shadow-xs'
                           : 'text-ink-muted hover:text-slate-900 dark:hover:text-white'

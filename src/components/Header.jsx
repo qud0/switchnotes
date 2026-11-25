@@ -1303,7 +1303,7 @@ export function Header({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Поиск по имени, IP, MAC, VLAN или комментарию..."
-              className={`w-full h-10 border rounded-xl pl-9 pr-16 text-xs outline-none transition-all placeholder:text-ink-placeholder focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`w-full h-9 border rounded-xl pl-9 pr-16 text-xs outline-none transition-all placeholder:text-ink-placeholder focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 isLight
                   ? 'bg-white border-slate-300 text-slate-900'
                   : 'bg-slate-950 border-slate-700 text-white'

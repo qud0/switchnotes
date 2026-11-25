@@ -214,7 +214,7 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
               <select
                 value={mgmtVlanId}
                 onChange={(e) => setMgmtVlanId(e.target.value)}
-                className={`w-full h-8 px-2 rounded-lg border text-xs outline-none ${
+                className={`w-full h-9 px-2 rounded-lg border text-xs outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-white'
                 }`}
               >
@@ -231,7 +231,7 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
                 value={mgmtIp}
                 onChange={(e) => setMgmtIp(e.target.value)}
                 placeholder="192.168.10.10/24"
-                className={`w-full h-8 px-2 rounded-lg border font-mono text-xs outline-none ${
+                className={`w-full h-9 px-2 rounded-lg border font-mono text-xs outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-white'
                 }`}
               />
@@ -244,7 +244,7 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
                 value={mgmtGateway}
                 onChange={(e) => setMgmtGateway(e.target.value)}
                 placeholder="192.168.10.1"
-                className={`w-full h-8 px-2 rounded-lg border font-mono text-xs outline-none ${
+                className={`w-full h-9 px-2 rounded-lg border font-mono text-xs outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-white'
                 }`}
               />
@@ -257,7 +257,7 @@ export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBac
                 value={snmpCommunity}
                 onChange={(e) => setSnmpCommunity(e.target.value)}
                 placeholder="public"
-                className={`w-full h-8 px-2 rounded-lg border font-mono text-xs outline-none ${
+                className={`w-full h-9 px-2 rounded-lg border font-mono text-xs outline-none ${
                   isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-white'
                 }`}
               />

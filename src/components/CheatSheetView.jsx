@@ -332,7 +332,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-sm text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                    <span className="font-mono font-bold text-sm text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
                       {p.port}
                     </span>
                     <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
@@ -394,7 +394,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
                     }`}
                   >
                     <td className="py-2.5 px-4">
-                      <span className="font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                      <span className="font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
                         {s.cidr}
                       </span>
                     </td>
@@ -619,14 +619,14 @@ export default function CheatSheetView({ theme = 'dark' }) {
                 Стандарт, принятый в РФ и СНГ для подключения рабочих мест и патч-панелей:
               </p>
               <div className="grid grid-cols-2 gap-1.5 font-mono text-xs">
-                <div className="p-1.5 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-600 dark:text-orange-400 font-bold">1. Бело-оранжевый (Tx+)</div>
-                <div className="p-1.5 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-700 dark:text-orange-300 font-bold">2. Оранжевый (Tx-)</div>
-                <div className="p-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold">3. Бело-зеленый (Rx+)</div>
-                <div className="p-1.5 rounded-md bg-blue-500/20 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold">4. Синий</div>
-                <div className="p-1.5 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 font-bold">5. Бело-синий</div>
-                <div className="p-1.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold">6. Зеленый (Rx-)</div>
-                <div className="p-1.5 rounded-md bg-amber-800/10 border border-amber-800/30 text-amber-800 dark:text-amber-600 font-bold">7. Бело-коричневый</div>
-                <div className="p-1.5 rounded-md bg-amber-800/20 border border-amber-800/40 text-amber-900 dark:text-amber-500 font-bold">8. Коричневый</div>
+                <div className="p-1.5 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-600 dark:text-orange-400 font-bold">1. Бело-оранжевый (Tx+)</div>
+                <div className="p-1.5 rounded-lg bg-orange-500/20 border border-orange-500/40 text-orange-700 dark:text-orange-300 font-bold">2. Оранжевый (Tx-)</div>
+                <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold">3. Бело-зеленый (Rx+)</div>
+                <div className="p-1.5 rounded-lg bg-blue-500/20 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold">4. Синий</div>
+                <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 font-bold">5. Бело-синий</div>
+                <div className="p-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold">6. Зеленый (Rx-)</div>
+                <div className="p-1.5 rounded-lg bg-amber-800/10 border border-amber-800/30 text-amber-800 dark:text-amber-600 font-bold">7. Бело-коричневый</div>
+                <div className="p-1.5 rounded-lg bg-amber-800/20 border border-amber-800/40 text-amber-900 dark:text-amber-500 font-bold">8. Коричневый</div>
               </div>
             </div>
 

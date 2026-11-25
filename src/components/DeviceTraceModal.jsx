@@ -155,7 +155,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                 key={idx}
                 type="button"
                 onClick={() => { setQuery(item.q); handleSearch(item.q); }}
-                className="px-2.5 py-1 text-xs font-mono rounded-lg btn-secondary hover:border-slate-600 transition-colors"
+                className="whitespace-nowrap px-2.5 py-1 text-xs font-mono rounded-lg btn-secondary hover:border-slate-600 transition-colors"
               >
                 {item.label}
               </button>
@@ -218,7 +218,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   <button
                     onClick={() => triggerPing(result.target.ip)}
                     disabled={pingLoading}
-                    className="h-9 px-4 rounded-xl btn-secondary text-xs font-medium flex items-center gap-2 transition-colors border border-slate-700"
+                    className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs font-medium flex items-center gap-2 transition-colors border border-slate-700"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${pingLoading ? 'animate-spin' : ''}`} />
                     <span>Повторить пинг</span>
@@ -457,7 +457,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
           </span>
           <button
             onClick={onClose}
-            className="h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors"
+            className="whitespace-nowrap h-9 px-5 rounded-xl btn-secondary text-xs font-medium transition-colors"
           >
             Закрыть
           </button>

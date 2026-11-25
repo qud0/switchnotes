@@ -613,7 +613,7 @@ export function ConfigDriftRadarModal({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl btn-secondary font-semibold cursor-pointer transition-colors"
+            className="whitespace-nowrap px-4 py-1.5 rounded-xl btn-secondary font-semibold cursor-pointer transition-colors"
           >
             Закрыть
           </button>

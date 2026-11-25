@@ -339,7 +339,7 @@ export function VlsmSplitterModal({
               value={baseCidrInput}
               onChange={(e) => setBaseCidrInput(e.target.value)}
               placeholder="10.0.0.0/16"
-              className={`h-8 w-36 px-2.5 rounded-lg border font-mono font-bold text-xs outline-none ${
+              className={`h-9 w-36 px-2.5 rounded-lg border font-mono font-bold text-xs outline-none ${
                 isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
               }`}
             />
@@ -356,7 +356,7 @@ export function VlsmSplitterModal({
               <select
                 onChange={(e) => e.target.value && handleApplyBaseCidr(e.target.value)}
                 defaultValue=""
-                className={`h-8 px-2 rounded-lg border text-xs outline-none cursor-pointer ${
+                className={`h-9 px-2 rounded-lg border text-xs outline-none cursor-pointer ${
                   isLight ? 'bg-white border-slate-300 text-slate-700' : 'bg-slate-900 border-slate-700 text-slate-300'
                 }`}
               >
@@ -465,7 +465,7 @@ export function VlsmSplitterModal({
                   {/* Left: Swatch & CIDR Info */}
                   <div className="flex items-center gap-3 shrink-0 min-w-[240px]">
                     <span
-                      className="w-3.5 h-3.5 rounded-md shrink-0 shadow-xs"
+                      className="w-3.5 h-3.5 rounded-lg shrink-0 shadow-xs"
                       style={{ backgroundColor: block.color || '#3b82f6' }}
                     />
                     <div>
@@ -473,7 +473,7 @@ export function VlsmSplitterModal({
                         <span className="font-mono font-bold text-sm text-ink">
                           {block.cidr}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-200 dark:bg-slate-800 text-ink-secondary">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg bg-slate-200 dark:bg-slate-800 text-ink-secondary">
                           /{p?.prefix}
                         </span>
                       </div>
@@ -496,7 +496,7 @@ export function VlsmSplitterModal({
                       value={block.name || ''}
                       onChange={(e) => handleUpdateBlockField(block.id, 'name', e.target.value)}
                       placeholder="Название сегмента (например, Бухгалтерия)"
-                      className={`h-8 flex-1 min-w-[140px] px-2.5 rounded-lg border text-xs outline-none ${
+                      className={`h-9 flex-1 min-w-[140px] px-2.5 rounded-lg border text-xs outline-none ${
                         isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
                       }`}
                     />
@@ -506,7 +506,7 @@ export function VlsmSplitterModal({
                         value={block.vlanId || ''}
                         onChange={(e) => handleUpdateBlockField(block.id, 'vlanId', e.target.value)}
                         placeholder="VLAN"
-                        className={`h-8 w-16 px-2 rounded-lg border text-xs font-mono outline-none text-center ${
+                        className={`h-9 w-16 px-2 rounded-lg border text-xs font-mono outline-none text-center ${
                           isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
                         }`}
                         title="VLAN ID"

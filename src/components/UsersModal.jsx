@@ -154,9 +154,9 @@ export default function UsersModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl text-white overflow-hidden my-8">
+      <div className="relative w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl text-white flex flex-col max-h-[90vh] overflow-hidden my-8">
         {/* Заголовок */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-900/80">
+        <div className="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-900/80 shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30">
               <Users className="w-6 h-6" />
@@ -187,6 +187,7 @@ export default function UsersModal({ isOpen, onClose }) {
           </div>
         </div>
 
+        <div className="flex-1 overflow-y-auto">
         {/* Уведомления */}
         <div className="px-6 pt-4 space-y-2">
           {error && (
@@ -529,16 +530,17 @@ export default function UsersModal({ isOpen, onClose }) {
             </table>
           </div>
         </div>
+        </div>
 
         {/* Подвал с памяткой по ролям */}
-        <div className="p-4 bg-slate-950/60 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <div className="p-4 bg-slate-950/60 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-2 shrink-0">
           <div className="flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
             <span>Пароли защищены алгоритмом PBKDF2-SHA512 со случайной солью (salt).</span>
           </div>
           <button
             onClick={onClose}
-            className="py-1.5 px-4 rounded-xl btn-secondary transition text-xs font-medium"
+            className="whitespace-nowrap py-1.5 px-4 rounded-xl btn-secondary transition text-xs font-medium"
           >
             Закрыть
           </button>

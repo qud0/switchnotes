@@ -441,17 +441,7 @@ export function ServersView({
           {/* Search Box */}
           <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск ноды, ВМ, IP, VLAN..."
-              className={`w-full h-9 border rounded-xl pl-8 pr-7 text-xs outline-none transition-all placeholder:text-ink-placeholder focus:border-blue-500 ${
-                isLight
-                  ? 'bg-slate-100 border-slate-200 text-slate-900 focus:bg-white'
-                  : 'bg-slate-950 border-slate-800 text-white focus:bg-slate-900'
-              }`}
-            />
+            <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Поиск ноды, ВМ, IP, VLAN..." className={`w-full h-9 border rounded-xl pl-8 pr-7 text-xs transition-all placeholder:text-ink-placeholder ui-input`} />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
@@ -1019,7 +1009,7 @@ export function ServersView({
                                     <td className="py-2.5 px-3">
                                       {vlanInfo ? (
                                         <span
-                                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold"
+                                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-mono font-semibold"
                                           style={{
                                             backgroundColor: `${vlanInfo.color}18`,
                                             color: vlanInfo.color,
@@ -1032,7 +1022,7 @@ export function ServersView({
                                           </span>
                                         </span>
                                       ) : (
-                                        <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                                        <span className="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-slate-500/10 text-slate-400 border border-slate-500/20">
                                           VLAN {vm.vlan || 1}
                                         </span>
                                       )}
@@ -1395,42 +1385,19 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Имя сервера (Short Name) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="pve-node-01"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="pve-node-01" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">FQDN / Hostname</label>
-                  <input
-                    type="text"
-                    value={formData.hostname}
-                    onChange={(e) => setFormData({ ...formData, hostname: e.target.value })}
-                    placeholder="pve01.corp.local"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.hostname} onChange={(e) => setFormData({ ...formData, hostname: e.target.value })} placeholder="pve01.corp.local" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Производитель</label>
-                  <select
-                    value={formData.vendor}
-                    onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
-                    className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  >
+                  <select value={formData.vendor} onChange={(e) => setFormData({ ...formData, vendor: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
                     {VENDOR_OPTIONS.map(v => (
                       <option key={v} value={v}>{v}</option>
                     ))}
@@ -1439,26 +1406,12 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Модель сервера</label>
-                  <input
-                    type="text"
-                    value={formData.model}
-                    onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                    placeholder="PowerEdge R740 / ProLiant DL380"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.model} onChange={(e) => setFormData({ ...formData, model: e.target.value })} placeholder="PowerEdge R740 / ProLiant DL380" className={`w-full h-9 px-3 rounded-xl ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Тип узла</label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                    className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  >
+                  <select value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
                     {SERVER_TYPES.map(t => (
                       <option key={t.id} value={t.id}>{t.label}</option>
                     ))}
@@ -1469,41 +1422,17 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">ОС / Платформа</label>
-                  <input
-                    type="text"
-                    value={formData.os}
-                    onChange={(e) => setFormData({ ...formData, os: e.target.value })}
-                    placeholder="Proxmox VE 8.2 / ESXi 8.0"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.os} onChange={(e) => setFormData({ ...formData, os: e.target.value })} placeholder="Proxmox VE 8.2 / ESXi 8.0" className={`w-full h-9 px-3 rounded-xl ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">IP управления (Management)</label>
-                  <input
-                    type="text"
-                    value={formData.ip}
-                    onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
-                    placeholder="192.168.10.50"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.ip} onChange={(e) => setFormData({ ...formData, ip: e.target.value })} placeholder="192.168.10.50" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">MAC управления / IPMI</label>
-                  <input
-                    type="text"
-                    value={formData.mac}
-                    onChange={(e) => setFormData({ ...formData, mac: e.target.value })}
-                    placeholder="14:18:77:22:99:B0"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.mac} onChange={(e) => setFormData({ ...formData, mac: e.target.value })} placeholder="14:18:77:22:99:B0" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
               </div>
 
@@ -1511,40 +1440,17 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-slate-800/40">
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Стойка / Шкаф</label>
-                  <input
-                    type="text"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    placeholder="Серверная 1, Стойка 1"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })} placeholder="Серверная 1, Стойка 1" className={`w-full h-9 px-3 rounded-xl ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Unit в стойке (1-42)</label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="42"
-                    value={formData.unit}
-                    onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="number" min="1" max="42" value={formData.unit} onChange={(e) => setFormData({ ...formData, unit: e.target.value })} className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Высота в юнитах</label>
-                  <select
-                    value={formData.unitHeight}
-                    onChange={(e) => setFormData({ ...formData, unitHeight: e.target.value })}
-                    className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  >
+                  <select value={formData.unitHeight} onChange={(e) => setFormData({ ...formData, unitHeight: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
                     <option value="1">1U (Тонкий сервер)</option>
                     <option value="2">2U (Стандартный 2-сокетный)</option>
                     <option value="3">3U (Плотная СХД)</option>
@@ -1557,56 +1463,24 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
               <div className="space-y-3 pt-2 border-t border-slate-800/40">
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Процессоры (CPU)</label>
-                  <input
-                    type="text"
-                    value={formData.cpu}
-                    onChange={(e) => setFormData({ ...formData, cpu: e.target.value })}
-                    placeholder="2x Intel Xeon Gold 6248R (48c/96t)"
-                    className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <input type="text" value={formData.cpu} onChange={(e) => setFormData({ ...formData, cpu: e.target.value })} placeholder="2x Intel Xeon Gold 6248R (48c/96t)" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label className="block text-slate-400 font-medium mb-1">Оперативная память (RAM)</label>
-                    <input
-                      type="text"
-                      value={formData.ram}
-                      onChange={(e) => setFormData({ ...formData, ram: e.target.value })}
-                      placeholder="256 GB ECC DDR4"
-                      className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                        isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                      }`}
-                    />
+                    <input type="text" value={formData.ram} onChange={(e) => setFormData({ ...formData, ram: e.target.value })} placeholder="256 GB ECC DDR4" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                   </div>
 
                   <div>
                     <label className="block text-slate-400 font-medium mb-1">Дисковое пространство</label>
-                    <input
-                      type="text"
-                      value={formData.storage}
-                      onChange={(e) => setFormData({ ...formData, storage: e.target.value })}
-                      placeholder="8x 1.92TB NVMe RAID10"
-                      className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                        isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                      }`}
-                    />
+                    <input type="text" value={formData.storage} onChange={(e) => setFormData({ ...formData, storage: e.target.value })} placeholder="8x 1.92TB NVMe RAID10" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-slate-400 font-medium mb-1">Инженерные заметки</label>
-                  <textarea
-                    rows="2"
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="LACP bond0 к ядру CRS326, репликация Proxmox ZFS..."
-                    className={`w-full p-2.5 rounded-xl border outline-none resize-none ${
-                      isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                    }`}
-                  />
+                  <textarea rows="2" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} placeholder="LACP bond0 к ядру CRS326, репликация Proxmox ZFS..." className={`w-full p-2.5 rounded-xl border resize-none ui-textarea`} />
                 </div>
               </div>
             </div>
@@ -1679,28 +1553,13 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                           {/* NIC Name */}
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Имя порта</label>
-                            <input
-                              type="text"
-                              required
-                              value={nic.name}
-                              onChange={(e) => handleUpdateNic(idx, 'name', e.target.value)}
-                              placeholder="eno1 / vmnic0"
-                              className={`w-full h-8 px-2 rounded-lg border outline-none font-mono text-xs ${
-                                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                              }`}
-                            />
+                            <input type="text" required value={nic.name} onChange={(e) => handleUpdateNic(idx, 'name', e.target.value)} placeholder="eno1 / vmnic0" className={`w-full h-9 px-2 rounded-lg border font-mono text-xs ui-input`} />
                           </div>
 
                           {/* Type */}
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Тип</label>
-                            <select
-                              value={nic.type || 'copper'}
-                              onChange={(e) => handleUpdateNic(idx, 'type', e.target.value)}
-                              className={`w-full h-8 px-2 rounded-lg border outline-none text-xs cursor-pointer ${
-                                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                              }`}
-                            >
+                            <select value={nic.type || 'copper'} onChange={(e) => handleUpdateNic(idx, 'type', e.target.value)} className={`w-full h-9 px-2 rounded-lg border text-xs cursor-pointer ui-select`} >
                               <option value="copper">RJ-45 (Медь)</option>
                               <option value="sfp">SFP+ (Оптика / DAC)</option>
                             </select>
@@ -1709,13 +1568,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                           {/* Speed */}
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Скорость</label>
-                            <select
-                              value={nic.speed || '1G'}
-                              onChange={(e) => handleUpdateNic(idx, 'speed', e.target.value)}
-                              className={`w-full h-8 px-2 rounded-lg border outline-none text-xs cursor-pointer font-mono ${
-                                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                              }`}
-                            >
+                            <select value={nic.speed || '1G'} onChange={(e) => handleUpdateNic(idx, 'speed', e.target.value)} className={`w-full h-9 px-2 rounded-lg border text-xs cursor-pointer font-mono ui-select`} >
                               <option value="1G">1 Gbps</option>
                               <option value="2.5G">2.5 Gbps</option>
                               <option value="10G">10 Gbps</option>
@@ -1727,27 +1580,13 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                           {/* Role */}
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Роль</label>
-                            <input
-                              type="text"
-                              value={nic.role || ''}
-                              onChange={(e) => handleUpdateNic(idx, 'role', e.target.value)}
-                              placeholder="management / bond0_slave"
-                              className={`w-full h-8 px-2 rounded-lg border outline-none text-xs ${
-                                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                              }`}
-                            />
+                            <input type="text" value={nic.role || ''} onChange={(e) => handleUpdateNic(idx, 'role', e.target.value)} placeholder="management / bond0_slave" className={`w-full h-9 px-2 rounded-lg border text-xs ui-input`} />
                           </div>
 
                           {/* Connected Switch */}
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Коммутатор</label>
-                            <select
-                              value={nic.connectedSwitchId || ''}
-                              onChange={(e) => handleUpdateNic(idx, 'connectedSwitchId', e.target.value)}
-                              className={`w-full h-8 px-2 rounded-lg border outline-none text-xs cursor-pointer ${
-                                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                              }`}
-                            >
+                            <select value={nic.connectedSwitchId || ''} onChange={(e) => handleUpdateNic(idx, 'connectedSwitchId', e.target.value)} className={`w-full h-9 px-2 rounded-lg border text-xs cursor-pointer ui-select`} >
                               <option value="">(Не подключен)</option>
                               {switches.map(sw => (
                                 <option key={sw.id} value={sw.id}>
@@ -1761,14 +1600,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                           <div className="flex items-center gap-1.5">
                             <div className="flex-1">
                               <label className="block text-[10px] text-slate-400 mb-0.5">Порт коммутатора</label>
-                              <select
-                                value={nic.connectedPortId || ''}
-                                onChange={(e) => handleUpdateNic(idx, 'connectedPortId', e.target.value)}
-                                disabled={!nic.connectedSwitchId}
-                                className={`w-full h-8 px-2 rounded-lg border outline-none text-xs cursor-pointer font-mono disabled:opacity-40 ${
-                                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                                }`}
-                              >
+                              <select value={nic.connectedPortId || ''} onChange={(e) => handleUpdateNic(idx, 'connectedPortId', e.target.value)} disabled={!nic.connectedSwitchId} className={`w-full h-9 px-2 rounded-lg border text-xs cursor-pointer font-mono disabled:opacity-40 ui-select`} >
                                 <option value="">(Выберите порт)</option>
                                 {selectedSwitch?.ports?.map(p => (
                                   <option key={p.id} value={p.id || p.number}>
@@ -1859,16 +1691,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <span className="font-mono font-bold text-xs text-indigo-500">#{idx + 1}</span>
-                          <input
-                            type="text"
-                            required
-                            value={br.name}
-                            onChange={(e) => handleUpdateBridge(idx, 'name', e.target.value)}
-                            placeholder="vmbr0 / bond0"
-                            className={`h-8 px-2 rounded-lg border outline-none font-mono text-xs font-bold ${
-                              isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                            }`}
-                          />
+                          <input type="text" required value={br.name} onChange={(e) => handleUpdateBridge(idx, 'name', e.target.value)} placeholder="vmbr0 / bond0" className={`h-9 px-2 rounded-lg border font-mono text-xs font-bold ui-input`} />
                         </div>
 
                         <button
@@ -1884,13 +1707,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2.5">
                         <div>
                           <label className="block text-[10px] text-slate-400 mb-0.5">Тип виртуального интерфейса</label>
-                          <select
-                            value={br.type}
-                            onChange={(e) => handleUpdateBridge(idx, 'type', e.target.value)}
-                            className={`w-full h-8 px-2 rounded-lg border outline-none text-xs cursor-pointer ${
-                              isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                            }`}
-                          >
+                          <select value={br.type} onChange={(e) => handleUpdateBridge(idx, 'type', e.target.value)} className={`w-full h-9 px-2 rounded-lg border text-xs cursor-pointer ui-select`} >
                             <option value="Linux Bridge (VLAN-aware)">Linux Bridge (VLAN-aware 802.1Q)</option>
                             <option value="LACP (802.3ad)">LACP Bond (802.3ad Динамическая агрегация)</option>
                             <option value="Active-Backup (mode 1)">Active-Backup Bond (mode 1 Отказоустойчивость)</option>
@@ -1903,15 +1720,7 @@ function ServerEditModal({ server, switches = [], onClose, onSaved, theme = 'dar
 
                         <div>
                           <label className="block text-[10px] text-slate-400 mb-0.5">Назначение / Описание</label>
-                          <input
-                            type="text"
-                            value={br.description || ''}
-                            onChange={(e) => handleUpdateBridge(idx, 'description', e.target.value)}
-                            placeholder="Транк для виртуальных машин VLAN 10, 20, 100"
-                            className={`w-full h-8 px-2 rounded-lg border outline-none text-xs ${
-                              isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                            }`}
-                          />
+                          <input type="text" value={br.description || ''} onChange={(e) => handleUpdateBridge(idx, 'description', e.target.value)} placeholder="Транк для виртуальных машин VLAN 10, 20, 100" className={`w-full h-9 px-2 rounded-lg border text-xs ui-input`} />
                         </div>
                       </div>
 
@@ -2084,67 +1893,28 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">VMID *</label>
-              <input
-                type="number"
-                required
-                value={formData.vmid}
-                onChange={(e) => setFormData({ ...formData, vmid: e.target.value })}
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="number" required value={formData.vmid} onChange={(e) => setFormData({ ...formData, vmid: e.target.value })} className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
             <div className="col-span-2">
               <label className="block text-slate-400 font-medium mb-1">Имя ВМ / Hostname *</label>
-              <input
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="dc01.corp.local"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="dc01.corp.local" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
           <div>
             <label className="block text-slate-400 font-medium mb-1">Назначение / Роль</label>
-            <input
-              type="text"
-              value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-              placeholder="Active Directory Domain Controller / 1C / АТС Asterisk"
-              className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            />
+            <input type="text" value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })} placeholder="Active Directory Domain Controller / 1C / АТС Asterisk" className={`w-full h-9 px-3 rounded-xl ui-input`} />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">Операционная система</label>
-              <input
-                type="text"
-                value={formData.os}
-                onChange={(e) => setFormData({ ...formData, os: e.target.value })}
-                placeholder="Ubuntu 24.04 / Windows Server"
-                className={`w-full h-9 px-3 rounded-xl border outline-none ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.os} onChange={(e) => setFormData({ ...formData, os: e.target.value })} placeholder="Ubuntu 24.04 / Windows Server" className={`w-full h-9 px-3 rounded-xl ui-input`} />
             </div>
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">VLAN (Сегмент сети)</label>
-              <select
-                value={formData.vlan}
-                onChange={(e) => setFormData({ ...formData, vlan: Number(e.target.value) })}
-                className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              >
+              <select value={formData.vlan} onChange={(e) => setFormData({ ...formData, vlan: Number(e.target.value) })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer font-mono ui-select`} >
                 {vlans.map(v => (
                   <option key={v.id} value={v.id}>
                     VLAN {v.id} — {v.name} ({v.subnet || 'нет подсети'})
@@ -2179,15 +1949,7 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">IP-адрес ВМ (синхронизируется в IPAM)</label>
-              <input
-                type="text"
-                value={formData.ip}
-                onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
-                placeholder="192.168.100.10"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.ip} onChange={(e) => setFormData({ ...formData, ip: e.target.value })} placeholder="192.168.100.10" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
 
             <div>
@@ -2202,15 +1964,7 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
                   ⚡ Сгенерировать MAC
                 </button>
               </div>
-              <input
-                type="text"
-                value={formData.mac}
-                onChange={(e) => setFormData({ ...formData, mac: e.target.value })}
-                placeholder="00:50:56:B2:10:01"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.mac} onChange={(e) => setFormData({ ...formData, mac: e.target.value })} placeholder="00:50:56:B2:10:01" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
@@ -2220,15 +1974,7 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
               Виртуальный мост / Bridge (vSwitch)
             </label>
             <div className="flex items-center gap-2 mb-1.5">
-              <input
-                type="text"
-                value={formData.bridge}
-                onChange={(e) => setFormData({ ...formData, bridge: e.target.value })}
-                placeholder="vmbr0 / vSwitch0"
-                className={`flex-1 h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.bridge} onChange={(e) => setFormData({ ...formData, bridge: e.target.value })} placeholder="vmbr0 / vSwitch0" className={`flex-1 h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
             {availableBridges.length > 0 && (
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -2238,7 +1984,7 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
                     type="button"
                     key={bName}
                     onClick={() => setFormData({ ...formData, bridge: bName })}
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-mono border cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-lg text-[10px] font-mono border cursor-pointer ${
                       formData.bridge === bName
                         ? 'bg-indigo-600 border-indigo-500 text-white font-bold'
                         : isLight
@@ -2257,53 +2003,23 @@ function VmEditModal({ server, vm, vlans = [], onClose, onSaved, theme = 'dark' 
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-slate-400 font-medium mb-1">vCPU Cores</label>
-              <input
-                type="number"
-                min="1"
-                value={formData.cores}
-                onChange={(e) => setFormData({ ...formData, cores: e.target.value })}
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="number" min="1" value={formData.cores} onChange={(e) => setFormData({ ...formData, cores: e.target.value })} className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">RAM</label>
-              <input
-                type="text"
-                value={formData.ram}
-                onChange={(e) => setFormData({ ...formData, ram: e.target.value })}
-                placeholder="16 GB"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.ram} onChange={(e) => setFormData({ ...formData, ram: e.target.value })} placeholder="16 GB" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
 
             <div>
               <label className="block text-slate-400 font-medium mb-1">Диск</label>
-              <input
-                type="text"
-                value={formData.disk}
-                onChange={(e) => setFormData({ ...formData, disk: e.target.value })}
-                placeholder="120 GB"
-                className={`w-full h-9 px-3 rounded-xl border outline-none font-mono ${
-                  isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-                }`}
-              />
+              <input type="text" value={formData.disk} onChange={(e) => setFormData({ ...formData, disk: e.target.value })} placeholder="120 GB" className={`w-full h-9 px-3 rounded-xl border font-mono ui-input`} />
             </div>
           </div>
 
           <div>
             <label className="block text-slate-400 font-medium mb-1">Статус ВМ</label>
-            <select
-              value={formData.status}
-              onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-              className={`w-full h-9 px-3 rounded-xl border outline-none cursor-pointer ${
-                isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-slate-950 border-slate-800 text-white'
-              }`}
-            >
+            <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} className={`w-full h-9 px-3 rounded-xl border cursor-pointer ui-select`} >
               <option value="running">Запущена (Running)</option>
               <option value="stopped">Остановлена (Stopped)</option>
             </select>

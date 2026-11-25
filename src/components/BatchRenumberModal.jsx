@@ -103,7 +103,7 @@ export function BatchRenumberModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className={`w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden transition-all ${
+      <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
         {/* Header */}
@@ -132,7 +132,7 @@ export function BatchRenumberModal({
         </div>
 
         {/* Form Body */}
-        <div className="p-5 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
           {/* Patch Panel Select */}
           <div>
             <label className="block text-slate-400 font-semibold mb-1.5">Патч-панель</label>

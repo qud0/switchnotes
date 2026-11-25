@@ -379,16 +379,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                 <label className="block text-xs font-medium text-ink-muted mb-1">
                   Текст шильдика (Бейдж на панели)
                 </label>
-                <input
-                  type="text"
-                  maxLength={16}
-                  value={formData.badge}
-                  onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                  placeholder="Например: CORE-01, СВЯЗЬ, ACCESS-L2"
-                  className={`w-full h-9 border rounded-xl px-3 text-xs font-mono font-bold outline-none focus:border-blue-500 ${
-                    isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                  }`}
-                />
+                <input type="text" maxLength={16} value={formData.badge} onChange={(e) => setFormData({ ...formData, badge: e.target.value })} placeholder="Например: CORE-01, СВЯЗЬ, ACCESS-L2" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono font-bold ui-input`} />
               </div>
 
               <div>
@@ -457,13 +448,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                 <label className="block text-xs font-medium text-ink-muted mb-1">
                   Портов в одной секции / группе
                 </label>
-                <select
-                  value={formData.portsPerGroup}
-                  onChange={(e) => setFormData({ ...formData, portsPerGroup: parseInt(e.target.value) || 8 })}
-                  className={`w-full h-9 border rounded-xl px-3 text-xs outline-none ${
-                    isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                  }`}
-                >
+                <select value={formData.portsPerGroup} onChange={(e) => setFormData({ ...formData, portsPerGroup: parseInt(e.target.value) || 8 })} className={`w-full h-9 border rounded-xl px-3 text-xs ui-select`} >
                   <option value={4}>По 4 порта (секциями 2x2)</option>
                   <option value={8}>По 8 портов (секциями 2x4 — стандарт)</option>
                   <option value={12}>По 12 портов (секциями 2x6)</option>
@@ -475,13 +460,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                 <label className="block text-xs font-medium text-ink-muted mb-1">
                   Размещение SFP / Uplink портов
                 </label>
-                <select
-                  value={formData.sfpPosition}
-                  onChange={(e) => setFormData({ ...formData, sfpPosition: e.target.value })}
-                  className={`w-full h-9 border rounded-xl px-3 text-xs outline-none ${
-                    isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                  }`}
-                >
+                <select value={formData.sfpPosition} onChange={(e) => setFormData({ ...formData, sfpPosition: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs ui-select`} >
                   <option value="right">Справа от медных портов (стандарт)</option>
                   <option value="separate">Отдельный изолированный блок справа</option>
                 </select>
@@ -495,31 +474,14 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
               <label className="block text-xs font-medium text-ink-muted mb-1">
                 Имя коммутатора (Hostname) *
               </label>
-              <input
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="sw-core-01"
-                className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-blue-500 ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                }`}
-              />
+              <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="sw-core-01" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ui-input`} />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-ink-muted mb-1">
                 Модель
               </label>
-              <input
-                type="text"
-                value={formData.model}
-                onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                placeholder="CRS326-24G-2S+RM"
-                className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-blue-500 ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                }`}
-              />
+              <input type="text" value={formData.model} onChange={(e) => setFormData({ ...formData, model: e.target.value })} placeholder="CRS326-24G-2S+RM" className={`w-full h-9 border rounded-xl px-3 text-xs ui-input`} />
             </div>
           </div>
 
@@ -529,30 +491,14 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
               <label className="block text-xs font-medium text-ink-muted mb-1">
                 Управляющий IP-адрес
               </label>
-              <input
-                type="text"
-                value={formData.ip}
-                onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
-                placeholder="192.168.10.1"
-                className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-blue-500 ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                }`}
-              />
+              <input type="text" value={formData.ip} onChange={(e) => setFormData({ ...formData, ip: e.target.value })} placeholder="192.168.10.1" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ui-input`} />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-ink-muted mb-1">
                 MAC-адрес
               </label>
-              <input
-                type="text"
-                value={formData.mac}
-                onChange={(e) => setFormData({ ...formData, mac: e.target.value })}
-                placeholder="B8:69:F4:01:22:33"
-                className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-blue-500 ${
-                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                }`}
-              />
+              <input type="text" value={formData.mac} onChange={(e) => setFormData({ ...formData, mac: e.target.value })} placeholder="B8:69:F4:01:22:33" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ui-input`} />
             </div>
           </div>
 
@@ -592,13 +538,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                     <label className="block text-[11px] font-medium text-ink-muted mb-1">
                       Версия SNMP
                     </label>
-                    <select
-                      value={formData.snmpVersion || '2c'}
-                      onChange={(e) => setFormData({ ...formData, snmpVersion: e.target.value })}
-                      className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-emerald-500 ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={formData.snmpVersion || '2c'} onChange={(e) => setFormData({ ...formData, snmpVersion: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs focus:border-emerald-500 ui-select`} >
                       <option value="2c">SNMP v2c (стандарт)</option>
                       <option value="3">SNMP v3 (USM / Auth & Priv)</option>
                       <option value="1">SNMP v1</option>
@@ -609,17 +549,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                     <label className="block text-[11px] font-medium text-ink-muted mb-1">
                       UDP Порт
                     </label>
-                    <input
-                      type="number"
-                      min="1"
-                      max="65535"
-                      value={formData.snmpPort}
-                      onChange={(e) => setFormData({ ...formData, snmpPort: e.target.value })}
-                      placeholder="161"
-                      className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-emerald-500 ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                      }`}
-                    />
+                    <input type="number" min="1" max="65535" value={formData.snmpPort} onChange={(e) => setFormData({ ...formData, snmpPort: e.target.value })} placeholder="161" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono focus:border-emerald-500 ui-input`} />
                   </div>
 
                   {formData.snmpVersion !== '3' ? (
@@ -627,30 +557,14 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                       <label className="block text-[11px] font-medium text-ink-muted mb-1">
                         Community (строка)
                       </label>
-                      <input
-                        type="text"
-                        value={formData.snmpCommunity}
-                        onChange={(e) => setFormData({ ...formData, snmpCommunity: e.target.value })}
-                        placeholder="public"
-                        className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-emerald-500 ${
-                          isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                        }`}
-                      />
+                      <input type="text" value={formData.snmpCommunity} onChange={(e) => setFormData({ ...formData, snmpCommunity: e.target.value })} placeholder="public" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono focus:border-emerald-500 ui-input`} />
                     </div>
                   ) : (
                     <div>
                       <label className="block text-[11px] font-medium text-ink-muted mb-1">
                         Пользователь (Security Name)
                       </label>
-                      <input
-                        type="text"
-                        value={formData.snmpV3User || ''}
-                        onChange={(e) => setFormData({ ...formData, snmpV3User: e.target.value })}
-                        placeholder="admin"
-                        className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-emerald-500 ${
-                          isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                        }`}
-                      />
+                      <input type="text" value={formData.snmpV3User || ''} onChange={(e) => setFormData({ ...formData, snmpV3User: e.target.value })} placeholder="admin" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono focus:border-emerald-500 ui-input`} />
                     </div>
                   )}
                 </div>
@@ -663,13 +577,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                         <label className="block text-[11px] font-medium text-ink-muted mb-1">
                           Уровень безопасности (Security Level)
                         </label>
-                        <select
-                          value={formData.snmpV3SecurityLevel || 'authPriv'}
-                          onChange={(e) => setFormData({ ...formData, snmpV3SecurityLevel: e.target.value })}
-                          className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-emerald-500 ${
-                            isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                          }`}
-                        >
+                        <select value={formData.snmpV3SecurityLevel || 'authPriv'} onChange={(e) => setFormData({ ...formData, snmpV3SecurityLevel: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs focus:border-emerald-500 ui-select`} >
                           <option value="authPriv">authPriv (Аутентификация + Шифрование AES/DES)</option>
                           <option value="authNoPriv">authNoPriv (Только аутентификация SHA/MD5)</option>
                           <option value="noAuthNoPriv">noAuthNoPriv (Без аутентификации и шифрования)</option>
@@ -682,13 +590,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                             <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Аутентификация (Протокол)
                             </label>
-                            <select
-                              value={formData.snmpV3AuthProtocol || 'sha'}
-                              onChange={(e) => setFormData({ ...formData, snmpV3AuthProtocol: e.target.value })}
-                              className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-emerald-500 ${
-                                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                              }`}
-                            >
+                            <select value={formData.snmpV3AuthProtocol || 'sha'} onChange={(e) => setFormData({ ...formData, snmpV3AuthProtocol: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs focus:border-emerald-500 ui-select`} >
                               <option value="sha">SHA (SHA-1)</option>
                               <option value="sha256">SHA-256</option>
                               <option value="md5">MD5</option>
@@ -699,15 +601,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                             <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Пароль аутентификации (Auth Key)
                             </label>
-                            <input
-                              type="password"
-                              value={formData.snmpV3AuthKey || ''}
-                              onChange={(e) => setFormData({ ...formData, snmpV3AuthKey: e.target.value })}
-                              placeholder="Минимум 8 символов"
-                              className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-emerald-500 ${
-                                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                              }`}
-                            />
+                            <input type="password" value={formData.snmpV3AuthKey || ''} onChange={(e) => setFormData({ ...formData, snmpV3AuthKey: e.target.value })} placeholder="Минимум 8 символов" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono focus:border-emerald-500 ui-input`} />
                           </div>
                         </>
                       )}
@@ -718,13 +612,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                             <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Шифрование (Privacy Protocol)
                             </label>
-                            <select
-                              value={formData.snmpV3PrivProtocol || 'aes'}
-                              onChange={(e) => setFormData({ ...formData, snmpV3PrivProtocol: e.target.value })}
-                              className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-emerald-500 ${
-                                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                              }`}
-                            >
+                            <select value={formData.snmpV3PrivProtocol || 'aes'} onChange={(e) => setFormData({ ...formData, snmpV3PrivProtocol: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs focus:border-emerald-500 ui-select`} >
                               <option value="aes">AES (AES-128)</option>
                               <option value="des">DES</option>
                             </select>
@@ -734,15 +622,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                             <label className="block text-[11px] font-medium text-ink-muted mb-1">
                               Ключ шифрования (Priv Key)
                             </label>
-                            <input
-                              type="password"
-                              value={formData.snmpV3PrivKey || ''}
-                              onChange={(e) => setFormData({ ...formData, snmpV3PrivKey: e.target.value })}
-                              placeholder="Минимум 8 символов"
-                              className={`w-full h-9 border rounded-xl px-3 text-xs font-mono outline-none focus:border-emerald-500 ${
-                                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-                              }`}
-                            />
+                            <input type="password" value={formData.snmpV3PrivKey || ''} onChange={(e) => setFormData({ ...formData, snmpV3PrivKey: e.target.value })} placeholder="Минимум 8 символов" className={`w-full h-9 border rounded-xl px-3 text-xs font-mono focus:border-emerald-500 ui-input`} />
                           </div>
                         </>
                       )}
@@ -754,13 +634,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                   <label className="block text-[11px] font-medium text-ink-muted mb-1">
                     Режим сбора данных
                   </label>
-                  <select
-                    value={formData.snmpMode || 'auto'}
-                    onChange={(e) => setFormData({ ...formData, snmpMode: e.target.value })}
-                    className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-emerald-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                    }`}
-                  >
+                  <select value={formData.snmpMode || 'auto'} onChange={(e) => setFormData({ ...formData, snmpMode: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs focus:border-emerald-500 ui-select`} >
                     <option value="live">🔴 Реальное время (строгий сетевой опрос по IP/UDP 161)</option>
                     <option value="simulation">🟢 Симуляция (демо-трафик, нагрузка, индикация портов)</option>
                     <option value="auto">⚡ Авто-выбор (реальный опрос, при таймауте — демо)</option>
@@ -782,15 +656,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             <label className="block text-xs font-medium text-ink-muted mb-1">
               Расположение (Стойка / Этаж / Шкаф / Юнит)
             </label>
-            <input
-              type="text"
-              value={formData.location}
-              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              placeholder="Серверная 1, Стойка 1, Unit 24"
-              className={`w-full h-9 border rounded-xl px-3 text-xs outline-none focus:border-blue-500 ${
-                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-              }`}
-            />
+            <input type="text" value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })} placeholder="Серверная 1, Стойка 1, Unit 24" className={`w-full h-9 border rounded-xl px-3 text-xs ui-input`} />
           </div>
 
           {/* Port Count configuration */}
@@ -807,31 +673,13 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
                   <label className="block text-xs text-slate-500 mb-1">
                     Медные порты (RJ-45)
                   </label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="96"
-                    value={formData.copperPorts}
-                    onChange={(e) => setFormData({ ...formData, copperPorts: e.target.value })}
-                    className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="number" min="1" max="96" value={formData.copperPorts} onChange={(e) => setFormData({ ...formData, copperPorts: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ui-input`} />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-500 mb-1">
                     Оптические слоты (SFP / SFP+)
                   </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="16"
-                    value={formData.sfpPorts}
-                    onChange={(e) => setFormData({ ...formData, sfpPorts: e.target.value })}
-                    className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="number" min="0" max="16" value={formData.sfpPorts} onChange={(e) => setFormData({ ...formData, sfpPorts: e.target.value })} className={`w-full h-9 border rounded-xl px-3 text-xs font-mono ui-input`} />
                 </div>
               </div>
             </div>
@@ -842,15 +690,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
             <label className="block text-xs font-medium text-ink-muted mb-1">
               Заметки инженера (логин, прошивка, назначение)
             </label>
-            <textarea
-              rows="2"
-              value={formData.notes}
-              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="RouterOS v7.14, доступ по Winbox..."
-              className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:border-blue-500 resize-none ${
-                isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
-              }`}
-            />
+            <textarea rows="2" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} placeholder="RouterOS v7.14, доступ по Winbox..." className={`w-full p-2.5 border rounded-xl text-xs resize-none ui-textarea`} />
           </div>
 
           {/* Footer buttons (Uniform h-9 height) */}

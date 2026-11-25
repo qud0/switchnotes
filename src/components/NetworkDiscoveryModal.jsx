@@ -242,7 +242,7 @@ export function NetworkDiscoveryModal({
                   value={subnetInput}
                   onChange={(e) => setSubnetInput(e.target.value)}
                   placeholder="192.168.10.0/24"
-                  className="w-full h-10 pl-10 pr-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:border-blue-500 outline-none"
+                  className="w-full h-9 pl-10 pr-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:border-blue-500 outline-none"
                 />
               </div>
             </div>
@@ -301,7 +301,7 @@ export function NetworkDiscoveryModal({
                   key={v.id}
                   type="button"
                   onClick={() => setSubnetInput(v.subnet)}
-                  className="h-6 px-2.5 rounded-md btn-secondary font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
+                  className="whitespace-nowrap h-6 px-2.5 rounded-lg btn-secondary font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
                   <span>{v.name} ({v.subnet})</span>

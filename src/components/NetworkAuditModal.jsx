@@ -438,7 +438,7 @@ export function NetworkAuditModal({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
+            className="whitespace-nowrap px-4 py-1.5 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

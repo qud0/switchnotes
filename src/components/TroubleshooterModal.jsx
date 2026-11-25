@@ -246,7 +246,7 @@ export default function TroubleshooterModal({
             </select>
 
             {currentSw && (
-              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
+              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg">
                 IP: {currentSw.ip || 'Не задан'}
               </span>
             )}
@@ -386,7 +386,7 @@ export default function TroubleshooterModal({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по описанию..."
-              className={`w-full h-8 pl-8 pr-3 text-xs rounded-lg border outline-none transition-colors ${
+              className={`w-full h-9 pl-8 pr-3 text-xs rounded-lg border outline-none transition-colors ${
                 isLight ? 'bg-slate-50 border-slate-300 text-slate-900 focus:border-amber-500' : 'bg-slate-950/80 border-slate-800 text-white focus:border-amber-500'
               }`}
             />
@@ -436,7 +436,7 @@ export default function TroubleshooterModal({
                     {/* Main finding info */}
                     <div className="space-y-3 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${
+                        <span className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold uppercase border ${
                           isCrit ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' : isWarn ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-blue-500/10 text-blue-400 border-blue-500/30'
                         }`}>
                           {finding.layer} • {finding.severity.toUpperCase()}
@@ -534,7 +534,7 @@ export default function TroubleshooterModal({
           </span>
           <button
             onClick={onClose}
-            className="h-8 px-4 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
+            className="whitespace-nowrap h-8 px-4 btn-secondary rounded-lg font-medium transition-colors cursor-pointer"
           >
             Закрыть
           </button>

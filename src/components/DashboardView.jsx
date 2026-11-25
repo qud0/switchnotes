@@ -144,7 +144,7 @@ export default function DashboardView({
             {onOpenAuditModal && (
               <button
                 onClick={onOpenAuditModal}
-                className="h-9 px-3.5 rounded-xl text-xs flex items-center gap-1.5 btn-secondary"
+                className="whitespace-nowrap h-9 px-3.5 rounded-xl text-xs flex items-center gap-1.5 btn-secondary"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
                 <span>Экспресс-аудит</span>
@@ -174,7 +174,7 @@ export default function DashboardView({
             {onOpenFleetGitModal && (
               <button
                 onClick={onOpenFleetGitModal}
-                className="h-9 px-3.5 rounded-xl text-xs flex items-center gap-1.5 btn-secondary"
+                className="whitespace-nowrap h-9 px-3.5 rounded-xl text-xs flex items-center gap-1.5 btn-secondary"
                 title="Центр Git-бэкапов флота"
               >
                 <GitBranch className="w-3.5 h-3.5 text-accent-text" />
@@ -185,7 +185,7 @@ export default function DashboardView({
             <button
               onClick={loadDashboardData}
               disabled={loading}
-              className="h-9 px-4 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-md shadow-blue-500/20"
+              className="whitespace-nowrap h-9 px-4 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-md shadow-blue-500/20"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Опросить все коммутаторы</span>

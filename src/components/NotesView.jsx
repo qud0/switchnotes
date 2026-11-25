@@ -198,7 +198,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по тексту заметок..."
-              className={`w-full h-8 pl-8 pr-3 border rounded-lg text-xs outline-none focus:border-blue-500 ${
+              className={`w-full h-9 pl-8 pr-3 border rounded-lg text-xs outline-none focus:border-blue-500 ${
                 isLight ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-ink-placeholder' : 'bg-slate-950/80 border-slate-700 text-white placeholder:text-ink-placeholder'
               }`}
             />
@@ -343,7 +343,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="Например: Схема обжима T568B или Команды RouterOS"
-                  className={`w-full h-10 px-3 border rounded-xl font-medium outline-none focus:border-blue-500 ${
+                  className={`w-full h-9 px-3 border rounded-xl font-medium outline-none focus:border-blue-500 ${
                     isLight ? 'bg-slate-50 border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
                   }`}
                 />
@@ -357,7 +357,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
                     placeholder="СКС, VLAN, MikroTik..."
-                    className={`w-full h-10 px-3 border rounded-xl outline-none focus:border-blue-500 ${
+                    className={`w-full h-9 px-3 border rounded-xl outline-none focus:border-blue-500 ${
                       isLight ? 'bg-slate-50 border-slate-300 text-slate-900' : 'bg-slate-950 border-slate-700 text-white'
                     }`}
                   />

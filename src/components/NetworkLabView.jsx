@@ -584,15 +584,7 @@ export function NetworkLabView({ theme = 'dark' }) {
           {/* Lab / Incident / Duel Selector Dropdown */}
           {labMode === 'training' && (
             <div className="ml-1">
-              <select
-                value={activeLabId}
-                onChange={e => handleSelectLab(e.target.value)}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-medium transition-colors cursor-pointer ${
-                  isLight
-                    ? 'bg-slate-50 border-slate-300 text-slate-800'
-                    : 'bg-slate-800 border-slate-700 text-slate-100'
-                }`}
-              >
+              <select value={activeLabId} onChange={e => handleSelectLab(e.target.value)} className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-medium transition-colors cursor-pointer ui-select`} >
                 {PRESET_LABS.map(lab => (
                   <option key={lab.id} value={lab.id}>
                     {lab.title} ({lab.difficulty})
@@ -1196,15 +1188,7 @@ export function NetworkLabView({ theme = 'dark' }) {
             {/* Common Name Input */}
             <div className="mb-4">
               <label className="block text-[11px] font-semibold text-slate-400 mb-1">Имя узла</label>
-              <input
-                type="text"
-                value={selectedNode.name}
-                onChange={e => {
-                  const val = e.target.value;
-                  setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, name: val } : n));
-                }}
-                className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono bg-slate-800/80 border-slate-700 text-slate-100"
-              />
+              <input type="text" value={selectedNode.name} onChange={e => { const val = e.target.value; setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, name: val } : n)); }} className="ui-input w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono text-slate-100" />
             </div>
 
             {/* PC / Server Inspector */}
@@ -1212,49 +1196,17 @@ export function NetworkLabView({ theme = 'dark' }) {
               <div className="space-y-3 mb-6">
                 <div>
                   <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>IP адрес</label>
-                  <input
-                    type="text"
-                    value={selectedNode.ip || ''}
-                    placeholder="192.168.1.10"
-                    onChange={e => {
-                      const val = e.target.value;
-                      setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, ip: val } : n));
-                    }}
-                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
-                    }`}
-                  />
+                  <input type="text" value={selectedNode.ip || ''} placeholder="192.168.1.10" onChange={e => { const val = e.target.value; setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, ip: val } : n)); }} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ui-input`} />
                 </div>
 
                 <div>
                   <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Маска подсети</label>
-                  <input
-                    type="text"
-                    value={selectedNode.mask || '255.255.255.0'}
-                    onChange={e => {
-                      const val = e.target.value;
-                      setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, mask: val } : n));
-                    }}
-                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
-                    }`}
-                  />
+                  <input type="text" value={selectedNode.mask || '255.255.255.0'} onChange={e => { const val = e.target.value; setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, mask: val } : n)); }} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ui-input`} />
                 </div>
 
                 <div>
                   <label className={`block text-[11px] font-semibold mb-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Шлюз по умолчанию (Gateway)</label>
-                  <input
-                    type="text"
-                    value={selectedNode.gateway || ''}
-                    placeholder="192.168.1.1"
-                    onChange={e => {
-                      const val = e.target.value;
-                      setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, gateway: val } : n));
-                    }}
-                    className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
-                      isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800/80 border-slate-700 text-slate-100'
-                    }`}
-                  />
+                  <input type="text" value={selectedNode.gateway || ''} placeholder="192.168.1.1" onChange={e => { const val = e.target.value; setNodes(prev => prev.map(n => n.id === selectedNode.id ? { ...n, gateway: val } : n)); }} className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono ui-input`} />
                 </div>
 
                 {/* Quick Ping Trigger */}
@@ -1288,22 +1240,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                     >
                       <div className="flex items-center justify-between mb-1.5 font-mono">
                         <span className={`font-bold ${isLight ? 'text-slate-900' : 'text-slate-200'}`}>Порт {port.number}</span>
-                        <select
-                          value={port.mode}
-                          onChange={e => {
-                            const newMode = e.target.value;
-                            setNodes(prev => prev.map(n => {
-                              if (n.id !== selectedNode.id) return n;
-                              const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, mode: newMode } : p);
-                              return { ...n, ports: updatedPorts };
-                            }));
-                          }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer border ${
-                            isLight
-                              ? 'bg-white border-slate-300 text-slate-800'
-                              : 'bg-slate-800 border-slate-600 text-slate-200'
-                          }`}
-                        >
+                        <select value={port.mode} onChange={e => { const newMode = e.target.value; setNodes(prev => prev.map(n => { if (n.id !== selectedNode.id) return n; const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, mode: newMode } : p); return { ...n, ports: updatedPorts }; })); }} className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer ui-select`} >
                           <option value="access">Access</option>
                           <option value="trunk">Trunk</option>
                         </select>
@@ -1312,43 +1249,12 @@ export function NetworkLabView({ theme = 'dark' }) {
                       {port.mode === 'access' ? (
                         <div className="flex items-center gap-2 text-[11px]">
                           <span className={isLight ? 'text-slate-600 font-medium' : 'text-slate-400'}>VLAN ID:</span>
-                          <input
-                            type="number"
-                            min="1"
-                            max="4094"
-                            value={port.pvid || 1}
-                            onChange={e => {
-                              const val = Number(e.target.value) || 1;
-                              setNodes(prev => prev.map(n => {
-                                if (n.id !== selectedNode.id) return n;
-                                const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, pvid: val } : p);
-                                return { ...n, ports: updatedPorts };
-                              }));
-                            }}
-                            className={`w-16 px-1.5 py-0.5 rounded border text-[11px] font-mono ${
-                              isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-800 border-slate-700 text-slate-100'
-                            }`}
-                          />
+                          <input type="number" min="1" max="4094" value={port.pvid || 1} onChange={e => { const val = Number(e.target.value) || 1; setNodes(prev => prev.map(n => { if (n.id !== selectedNode.id) return n; const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, pvid: val } : p); return { ...n, ports: updatedPorts }; })); }} className={`w-16 px-1.5 py-0.5 rounded border text-[11px] font-mono ui-input`} />
                         </div>
                       ) : (
                         <div className="text-[11px] space-y-1">
                           <span className={isLight ? 'text-slate-600 font-medium' : 'text-slate-400'}>Allowed VLANs (через запятую):</span>
-                          <input
-                            type="text"
-                            value={(port.allowedVlans || []).join(', ')}
-                            placeholder="10, 20, 30"
-                            onChange={e => {
-                              const arr = e.target.value.split(',').map(s => Number(s.trim())).filter(n => !isNaN(n) && n > 0);
-                              setNodes(prev => prev.map(n => {
-                                if (n.id !== selectedNode.id) return n;
-                                const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, allowedVlans: arr } : p);
-                                return { ...n, ports: updatedPorts };
-                              }));
-                            }}
-                            className={`w-full px-2 py-0.5 rounded border text-[11px] font-mono font-bold ${
-                              isLight ? 'bg-white border-slate-300 text-purple-700' : 'bg-slate-800 border-slate-700 text-purple-300'
-                            }`}
-                          />
+                          <input type="text" value={(port.allowedVlans || []).join(', ')} placeholder="10, 20, 30" onChange={e => { const arr = e.target.value.split(',').map(s => Number(s.trim())).filter(n => !isNaN(n) && n > 0); setNodes(prev => prev.map(n => { if (n.id !== selectedNode.id) return n; const updatedPorts = n.ports.map(p => p.id === port.id ? { ...p, allowedVlans: arr } : p); return { ...n, ports: updatedPorts }; })); }} className={`w-full px-2 py-0.5 rounded border text-[11px] font-mono font-bold ${ isLight ? 'bg-white border-slate-300 text-purple-700' : 'text-purple-300' }`} />
                         </div>
                       )}
                     </div>
@@ -1421,48 +1327,14 @@ export function NetworkLabView({ theme = 'dark' }) {
                           <label className={`block text-[10px] mb-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                             802.1Q VLAN Tag:
                           </label>
-                          <input
-                            type="number"
-                            min="1"
-                            max="4094"
-                            value={itf.vlanId ?? 1}
-                            onChange={e => {
-                              const val = Number(e.target.value) || 1;
-                              setNodes(prev => prev.map(n => {
-                                if (n.id !== selectedNode.id) return n;
-                                const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, vlanId: val, name: `eth0.${val}` } : i);
-                                return { ...n, interfaces: updated };
-                              }));
-                            }}
-                            className={`w-full px-2 py-1 rounded border text-xs font-mono font-bold ${
-                              isLight
-                                ? 'bg-white border-slate-300 text-slate-800'
-                                : 'bg-slate-900 border-slate-700 text-purple-300'
-                            }`}
-                          />
+                          <input type="number" min="1" max="4094" value={itf.vlanId ?? 1} onChange={e => { const val = Number(e.target.value) || 1; setNodes(prev => prev.map(n => { if (n.id !== selectedNode.id) return n; const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, vlanId: val, name:`eth0.${val}` } : i); return { ...n, interfaces: updated }; })); }} className={`w-full px-2 py-1 rounded border text-xs font-mono font-bold ${ isLight ? 'bg-white border-slate-300 text-slate-800' : 'text-purple-300' }`} />
                         </div>
 
                         <div>
                           <label className={`block text-[10px] mb-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                             IP шлюза (Gateway):
                           </label>
-                          <input
-                            type="text"
-                            value={itf.ip || ''}
-                            onChange={e => {
-                              const val = e.target.value;
-                              setNodes(prev => prev.map(n => {
-                                if (n.id !== selectedNode.id) return n;
-                                const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, ip: val } : i);
-                                return { ...n, interfaces: updated };
-                              }));
-                            }}
-                            className={`w-full px-2 py-1 rounded border text-xs font-mono ${
-                              isLight
-                                ? 'bg-white border-slate-300 text-slate-800'
-                                : 'bg-slate-900 border-slate-700 text-slate-100'
-                            }`}
-                          />
+                          <input type="text" value={itf.ip || ''} onChange={e => { const val = e.target.value; setNodes(prev => prev.map(n => { if (n.id !== selectedNode.id) return n; const updated = n.interfaces.map(i => i.id === itf.id ? { ...i, ip: val } : i); return { ...n, interfaces: updated }; })); }} className={`w-full px-2 py-1 rounded border text-xs font-mono ui-input`} />
                         </div>
                       </div>
                     </div>
@@ -1574,7 +1446,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* Lab Evaluation Modal */}
       {showEvaluationModal && activeLab && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className={`w-full max-w-lg rounded-2xl shadow-2xl border p-5 ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl border p-5 max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
@@ -1649,7 +1521,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* Exam Hints Modal */}
       {showHintsModal && activeIncident && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
@@ -1719,7 +1591,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* Exam Victory Modal */}
       {showVictoryModal && examScoreResult && activeIncident && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
-          <div className={`w-full max-w-lg rounded-3xl shadow-2xl p-6 border text-center ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border text-center max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-amber-500/30 text-white'
           }`}>
             <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 mx-auto flex items-center justify-center mb-4 shadow-lg shadow-amber-500/20">
@@ -1805,7 +1677,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* AI Duel Round Evaluation Modal */}
       {showDuelEvaluationModal && duelEvaluation && activeDuelRound && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-900/40 text-white'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
@@ -1883,7 +1755,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* AI Duel Hints Modal */}
       {showDuelHintsModal && activeDuelRound && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
@@ -1952,7 +1824,7 @@ export function NetworkLabView({ theme = 'dark' }) {
       {/* AI Duel Final Victory Modal (Cyber Defense Master) */}
       {showDuelVictoryModal && duelScoreResult && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
-          <div className={`w-full max-w-lg rounded-3xl shadow-2xl p-6 border text-center ${
+          <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border text-center max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-500/40 text-white'
           }`}>
             <div className="w-20 h-20 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-400 mx-auto flex items-center justify-center mb-4 shadow-xl shadow-rose-500/25 animate-bounce">

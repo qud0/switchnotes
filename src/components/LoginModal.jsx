@@ -44,7 +44,7 @@ export default function LoginModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style={{ backgroundColor: 'var(--bg-backdrop)' }}>
-      <div className="relative w-full max-w-md rounded-2xl ui-modal shadow-2xl p-6 overflow-hidden animate-pop-in">
+      <div className="relative w-full max-w-md rounded-2xl ui-modal shadow-2xl p-6 max-h-[95vh] overflow-y-auto animate-pop-in">
         {/* Декоративное свечение */}
         <div className="absolute -top-16 -right-16 w-36 h-36 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -left-16 w-36 h-36 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -61,7 +61,7 @@ export default function LoginModal({ isOpen, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg btn-ghost"
+            className="whitespace-nowrap p-1.5 rounded-lg btn-ghost"
             title="Закрыть"
           >
             <X className="w-5 h-5" />
@@ -112,7 +112,7 @@ export default function LoginModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 rounded-xl btn-primary text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20"
+            className="whitespace-nowrap w-full mt-2 py-2.5 px-4 rounded-xl btn-primary text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20"
           >
             <LogIn className="w-4 h-4" />
             {loading ? 'Вход в систему...' : 'Войти'}
@@ -145,7 +145,7 @@ export default function LoginModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={() => handleQuickLogin('viewer')}
-              className="p-2.5 rounded-xl btn-secondary text-left"
+              className="whitespace-nowrap p-2.5 rounded-xl btn-secondary text-left"
             >
               <div className="text-xs font-bold text-ink">Наблюдатель</div>
               <div className="text-[10px] text-ink-muted mt-0.5">viewer / viewer123</div>

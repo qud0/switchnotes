@@ -70,7 +70,7 @@ export function PatchPanelModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div className={`w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden transition-colors ${
+      <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-colors ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
         {/* Header */}
@@ -99,7 +99,7 @@ export function PatchPanelModal({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Название / Маркировка *

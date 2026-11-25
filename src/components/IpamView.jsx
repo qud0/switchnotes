@@ -503,7 +503,7 @@ export function IpamView({
                 <div className="flex items-center gap-1 p-1 rounded-xl border max-w-fit border-edge">
                   <button
                     onClick={() => setActiveTab('grid')}
-                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                    className={`whitespace-nowrap px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       activeTab === 'grid'
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -513,7 +513,7 @@ export function IpamView({
                   </button>
                   <button
                     onClick={() => setActiveTab('table')}
-                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                    className={`whitespace-nowrap px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       activeTab === 'table'
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -612,7 +612,7 @@ export function IpamView({
                                   ? `${cell.ip} — ${cell.alloc.hostname || 'Без имени'}\nТип: ${cell.alloc.type}\nMAC: ${cell.alloc.mac || '—'}\nМесто: ${cell.alloc.location || '—'}${cell.alloc.adSync ? `\n[Active Directory]: ${cell.alloc.adDomain || ''} (${cell.alloc.adOs || 'Windows'})` : ''}\nКликните для редактирования`
                                   : `${cell.ip} — Свободный IP-адрес\nКликните для быстрого выделения`
                               }
-                              className={`h-9 rounded-md border flex flex-col items-center justify-center cursor-pointer transition-all relative select-none ${
+                              className={`h-9 rounded-xl border flex flex-col items-center justify-center cursor-pointer transition-all relative select-none ${
                                 isAllocated
                                   ? `${colors.bg} text-white border-transparent shadow-xs hover:scale-115 hover:z-20`
                                   : cell.inDhcp

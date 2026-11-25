@@ -321,15 +321,7 @@ export function ActiveDirectoryModal({
                     <Server className="w-3.5 h-3.5 text-blue-500" />
                     <span>Контроллер домена (DC / LDAP Host) *</span>
                   </label>
-                  <input
-                    type="text"
-                    value={settings.server}
-                    onChange={e => setSettings({ ...settings, server: e.target.value })}
-                    placeholder="dc01.company.local или 192.168.1.10"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="text" value={settings.server} onChange={e => setSettings({ ...settings, server: e.target.value })} placeholder="dc01.company.local или 192.168.1.10" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">IP или DNS-имя сервера с Active Directory</span>
                 </div>
 
@@ -354,15 +346,7 @@ export function ActiveDirectoryModal({
                       <span className="text-[11px]">Использовать LDAPS (SSL)</span>
                     </label>
                   </label>
-                  <input
-                    type="number"
-                    value={settings.port}
-                    onChange={e => setSettings({ ...settings, port: parseInt(e.target.value) || 389 })}
-                    placeholder="389"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="number" value={settings.port} onChange={e => setSettings({ ...settings, port: parseInt(e.target.value) || 389 })} placeholder="389" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">389 для стандартного LDAP, 636 для LDAPS</span>
                 </div>
 
@@ -372,15 +356,7 @@ export function ActiveDirectoryModal({
                     <Globe className="w-3.5 h-3.5 text-blue-500" />
                     <span>Корневой Base DN домена *</span>
                   </label>
-                  <input
-                    type="text"
-                    value={settings.baseDn}
-                    onChange={e => setSettings({ ...settings, baseDn: e.target.value })}
-                    placeholder="DC=company,DC=local"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="text" value={settings.baseDn} onChange={e => setSettings({ ...settings, baseDn: e.target.value })} placeholder="DC=company,DC=local" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">Базовый корень домена Active Directory</span>
                 </div>
 
@@ -390,15 +366,7 @@ export function ActiveDirectoryModal({
                     <Layers className="w-3.5 h-3.5 text-blue-500" />
                     <span>Подразделение поиска (OU / Search Base)</span>
                   </label>
-                  <input
-                    type="text"
-                    value={settings.searchBase}
-                    onChange={e => setSettings({ ...settings, searchBase: e.target.value })}
-                    placeholder="OU=Computers,DC=company,DC=local (или пусто для всего домена)"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="text" value={settings.searchBase} onChange={e => setSettings({ ...settings, searchBase: e.target.value })} placeholder="OU=Computers,DC=company,DC=local (или пусто для всего домена)" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">Оставьте пустым для сканирования всех подразделений</span>
                 </div>
 
@@ -408,15 +376,7 @@ export function ActiveDirectoryModal({
                     <Shield className="w-3.5 h-3.5 text-blue-500" />
                     <span>Служебная учётная запись (Bind DN)</span>
                   </label>
-                  <input
-                    type="text"
-                    value={settings.bindDn}
-                    onChange={e => setSettings({ ...settings, bindDn: e.target.value })}
-                    placeholder="switchbook_reader@company.local или DOMAIN\reader"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="text" value={settings.bindDn} onChange={e => setSettings({ ...settings, bindDn: e.target.value })} placeholder="switchbook_reader@company.local или DOMAIN\reader" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">Достаточно прав обычного пользователя (Domain Users)</span>
                 </div>
 
@@ -425,15 +385,7 @@ export function ActiveDirectoryModal({
                   <label className="text-xs font-semibold text-ink-secondary flex items-center gap-1.5">
                     <span>Пароль учетной записи</span>
                   </label>
-                  <input
-                    type="password"
-                    value={settings.password}
-                    onChange={e => setSettings({ ...settings, password: e.target.value })}
-                    placeholder="••••••••"
-                    className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${
-                      isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                    }`}
-                  />
+                  <input type="password" value={settings.password} onChange={e => setSettings({ ...settings, password: e.target.value })} placeholder="••••••••" className={`w-full px-3.5 py-2 rounded-xl border text-xs font-mono transition-colors focus:ring-2 focus:ring-blue-500 ui-input`} />
                   <span className="text-[11px] text-slate-500">Хранится в зашифрованном виде на сервере</span>
                 </div>
               </div>
@@ -452,15 +404,7 @@ export function ActiveDirectoryModal({
                     <label className="text-xs font-medium text-ink-muted">
                       DNS-сервер домена
                     </label>
-                    <input
-                      type="text"
-                      value={settings.dnsServer}
-                      onChange={e => setSettings({ ...settings, dnsServer: e.target.value })}
-                      placeholder="По умолчанию (IP контроллера)"
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-mono ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                      }`}
-                    />
+                    <input type="text" value={settings.dnsServer} onChange={e => setSettings({ ...settings, dnsServer: e.target.value })} placeholder="По умолчанию (IP контроллера)" className={`w-full px-3 py-2 rounded-xl border text-xs font-mono ui-input`} />
                     <span className="text-[10px] text-slate-500">DNS для резолва A-записей компьютеров</span>
                   </div>
 
@@ -470,16 +414,7 @@ export function ActiveDirectoryModal({
                       Исключать неактивные хосты
                     </label>
                     <div className="flex items-center gap-2">
-                      <input
-                        type="number"
-                        min="0"
-                        max="365"
-                        value={settings.filterInactiveDays}
-                        onChange={e => setSettings({ ...settings, filterInactiveDays: parseInt(e.target.value) || 0 })}
-                        className={`w-24 px-3 py-2 rounded-xl border text-xs font-mono ${
-                          isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                        }`}
-                      />
+                      <input type="number" min="0" max="365" value={settings.filterInactiveDays} onChange={e => setSettings({ ...settings, filterInactiveDays: parseInt(e.target.value) || 0 })} className={`w-24 px-3 py-2 rounded-xl border text-xs font-mono ui-input`} />
                       <span className="text-xs text-slate-500">дней без входа</span>
                     </div>
                     <span className="text-[10px] text-slate-500">Фильтр по lastLogonTimestamp (0 — без фильтра)</span>
@@ -490,13 +425,7 @@ export function ActiveDirectoryModal({
                     <label className="text-xs font-medium text-ink-muted">
                       Резервный VLAN (Fallback)
                     </label>
-                    <select
-                      value={settings.targetVlanId}
-                      onChange={e => setSettings({ ...settings, targetVlanId: parseInt(e.target.value) || '' })}
-                      className={`w-full px-3 py-2 rounded-xl border text-xs font-medium ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                      }`}
-                    >
+                    <select value={settings.targetVlanId} onChange={e => setSettings({ ...settings, targetVlanId: parseInt(e.target.value) || '' })} className={`w-full px-3 py-2 rounded-xl border text-xs font-medium ui-select`} >
                       {vlans.map(v => (
                         <option key={v.id} value={v.id}>
                           VLAN {v.id}: {v.name} ({v.subnet || 'без подсети'})
@@ -535,13 +464,7 @@ export function ActiveDirectoryModal({
                   {settings.autoSyncEnabled && (
                     <div className="flex items-center gap-1 text-xs">
                       <span className="text-slate-500">каждые</span>
-                      <select
-                        value={settings.syncIntervalHours}
-                        onChange={e => setSettings({ ...settings, syncIntervalHours: parseInt(e.target.value) || 6 })}
-                        className={`px-2 py-1 rounded-lg border text-xs ${
-                          isLight ? 'bg-white border-slate-300' : 'bg-slate-800 border-slate-700'
-                        }`}
-                      >
+                      <select value={settings.syncIntervalHours} onChange={e => setSettings({ ...settings, syncIntervalHours: parseInt(e.target.value) || 6 })} className={`px-2 py-1 rounded-lg border text-xs ui-select`} >
                         <option value="1">1 час</option>
                         <option value="3">3 часа</option>
                         <option value="6">6 часов</option>
@@ -610,15 +533,7 @@ export function ActiveDirectoryModal({
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="relative w-full sm:w-72">
                     <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input
-                      type="text"
-                      value={previewSearch}
-                      onChange={e => setPreviewSearch(e.target.value)}
-                      placeholder="Поиск по имени, IP, ОС, описанию..."
-                      className={`w-full pl-9 pr-3 py-1.5 rounded-xl border text-xs ${
-                        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-800 border-slate-700 text-white'
-                      }`}
-                    />
+                    <input type="text" value={previewSearch} onChange={e => setPreviewSearch(e.target.value)} placeholder="Поиск по имени, IP, ОС, описанию..." className={`w-full pl-9 pr-3 py-1.5 rounded-xl border text-xs ui-input`} />
                   </div>
 
                   <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">

@@ -113,14 +113,14 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
       case 'IMMINENT':
       case 'CRITICAL':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center gap-1">
             <XCircle className="w-3 h-3 text-rose-400" />
             КРИТИЧНО
           </span>
         );
       case 'WARNING':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1">
             <AlertTriangle className="w-3 h-3 text-amber-400" />
             ДЕГРАДАЦИЯ
           </span>
@@ -128,7 +128,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
       case 'STABLE':
       default:
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3 text-emerald-400" />
             СТАБИЛЬНО
           </span>
@@ -141,32 +141,32 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
     switch (classification) {
       case 'CONNECTOR_DIRT_OR_BEND':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+          <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
             ГРЯЗЬ / МИКРОИЗГИБ
           </span>
         );
       case 'LASER_AGING':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+          <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
             СТАРЕНИЕ ЛАЗЕРА
           </span>
         );
       case 'ASYMMETRIC_FIBER_FAULT':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30">
+          <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30">
             АСИММЕТРИЯ ВОЛОКНА
           </span>
         );
       case 'THERMAL_STRESS':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30">
+          <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30">
             ТЕРМОСТРЕСС
           </span>
         );
       case 'OPTIMAL':
       default:
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
             ЭТАЛОН
           </span>
         );
@@ -640,11 +640,11 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                             {span.switchA?.name} ↔ {span.switchB?.name}
                           </div>
                           {isAsym ? (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                            <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
                               АСИММЕТРИЯ {span.asymmetryDb} dB
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                               СИММЕТРИЧЕН
                             </span>
                           )}

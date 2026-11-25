@@ -33,7 +33,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div className={`w-full max-w-3xl rounded-2xl border shadow-2xl overflow-hidden transition-all my-8 ${
+      <div className={`w-full max-w-3xl rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-all my-8 ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
         {/* Header */}
@@ -71,7 +71,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
             <div className="inline-flex rounded-lg border p-0.5 bg-slate-950 border-slate-800">
               <button
                 onClick={() => setStandard('t568b')}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   standard === 't568b' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -79,7 +79,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
               </button>
               <button
                 onClick={() => setStandard('t568a')}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   standard === 't568a' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                 }`}
               >

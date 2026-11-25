@@ -320,11 +320,7 @@ export function PoeBudgetModal({
               <Server className="w-3.5 h-3.5" />
               Коммутатор:
             </span>
-            <select
-              value={activeSwitchId || ''}
-              onChange={(e) => handleSwitchChange(e.target.value)}
-              className="h-8 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs outline-none focus:border-amber-500 cursor-pointer"
-            >
+            <select value={activeSwitchId || ''} onChange={(e) => handleSwitchChange(e.target.value)} className="ui-select h-9 px-2.5 rounded-lg font-mono text-xs focus:border-amber-500 cursor-pointer" >
               {switches.map(s => (
                 <option key={s.id} value={s.id}>
                   {s.name} ({s.model || 'Switch'}) — Бюджет: {s.poeBudget || 370}W
@@ -346,7 +342,7 @@ export function PoeBudgetModal({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`h-7 px-2.5 rounded-md font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7 px-2.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-amber-600 text-white shadow-xs'
                       : 'text-slate-400 hover:text-white'
@@ -441,15 +437,7 @@ export function PoeBudgetModal({
             </div>
             <div className="flex items-center gap-1.5 text-[10px]">
               <span>Лимит БП:</span>
-              <input
-                type="number"
-                min="50"
-                max="2000"
-                step="10"
-                value={psuBudget}
-                onChange={(e) => setPsuBudget(Math.max(10, parseInt(e.target.value) || 0))}
-                className="w-16 h-5 px-1 bg-slate-950 border border-slate-700 rounded font-mono text-center font-bold text-white text-[10px]"
-              />
+              <input type="number" min="50" max="2000" step="10" value={psuBudget} onChange={(e) => setPsuBudget(Math.max(10, parseInt(e.target.value) || 0))} className="ui-input w-16 h-5 px-1 rounded font-mono text-center font-bold text-white text-[10px]" />
               <span>Вт</span>
             </div>
           </div>
@@ -504,7 +492,7 @@ export function PoeBudgetModal({
                           <button
                             type="button"
                             onClick={() => handleTogglePoe(idx)}
-                            className={`h-6 px-2 rounded-md text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                            className={`h-6 px-2 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                               port.poeEnabled
                                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -517,36 +505,12 @@ export function PoeBudgetModal({
 
                         {/* Device Description */}
                         <td className="py-2 px-3 font-sans">
-                          <input
-                            type="text"
-                            value={port.deviceDesc}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setPortsState(prev => {
-                                const next = [...prev];
-                                next[idx] = { ...next[idx], deviceDesc: val };
-                                return next;
-                              });
-                            }}
-                            placeholder="Например: AP Wi-Fi 6, IP-камера..."
-                            className="w-full h-7 px-2 rounded bg-slate-950/70 border border-slate-800 text-slate-200 text-xs focus:border-amber-500 outline-none"
-                          />
+                          <input type="text" value={port.deviceDesc} onChange={(e) => { const val = e.target.value; setPortsState(prev => { const next = [...prev]; next[idx] = { ...next[idx], deviceDesc: val }; return next; }); }} placeholder="Например: AP Wi-Fi 6, IP-камера..." className="ui-input w-full h-7 px-2 rounded text-xs focus:border-amber-500" />
                         </td>
 
                         {/* Standard */}
                         <td className="py-2 px-3 text-[11px] font-sans">
-                          <select
-                            value={port.poeStandard}
-                            onChange={(e) => {
-                              const std = e.target.value;
-                              setPortsState(prev => {
-                                const next = [...prev];
-                                next[idx] = { ...next[idx], poeStandard: std, poeEnabled: std !== 'off' };
-                                return next;
-                              });
-                            }}
-                            className="h-7 px-2 rounded bg-slate-950 border border-slate-800 text-slate-300 text-xs outline-none"
-                          >
+                          <select value={port.poeStandard} onChange={(e) => { const std = e.target.value; setPortsState(prev => { const next = [...prev]; next[idx] = { ...next[idx], poeStandard: std, poeEnabled: std !== 'off' }; return next; }); }} className="ui-select h-7 px-2 rounded text-xs" >
                             <option value="off">Off (0W)</option>
                             <option value="802.3af">802.3af (15.4W)</option>
                             <option value="802.3at">802.3at PoE+ (30W)</option>
@@ -558,16 +522,7 @@ export function PoeBudgetModal({
                         {/* Watts */}
                         <td className="py-2 px-3">
                           <div className="flex items-center gap-1.5">
-                            <input
-                              type="number"
-                              min="0"
-                              max="90"
-                              step="0.5"
-                              value={port.poeWatts}
-                              onChange={(e) => handleUpdateWatts(idx, e.target.value)}
-                              disabled={!port.poeEnabled}
-                              className="w-16 h-7 px-2 rounded bg-slate-950 border border-slate-800 text-right font-bold text-amber-400 text-xs disabled:opacity-40 outline-none"
-                            />
+                            <input type="number" min="0" max="90" step="0.5" value={port.poeWatts} onChange={(e) => handleUpdateWatts(idx, e.target.value)} disabled={!port.poeEnabled} className="ui-input w-16 h-7 px-2 rounded text-right font-bold text-amber-400 text-xs disabled:opacity-40" />
                             <span className="text-[10px] text-slate-500 font-sans">W</span>
                           </div>
                         </td>
@@ -653,22 +608,15 @@ export function PoeBudgetModal({
                           <button
                             type="button"
                             onClick={() => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, prev[item.key] - 1) }))}
-                            className="w-7 h-7 rounded btn-secondary font-bold text-xs"
+                            className="whitespace-nowrap w-7 h-7 rounded btn-secondary font-bold text-xs"
                           >
                             -
                           </button>
-                          <input
-                            type="number"
-                            min="0"
-                            max="48"
-                            value={plannerLoads[item.key]}
-                            onChange={(e) => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, parseInt(e.target.value) || 0) }))}
-                            className="w-16 h-7 text-center font-bold font-mono text-white bg-slate-900 border border-slate-700 rounded text-xs"
-                          />
+                          <input type="number" min="0" max="48" value={plannerLoads[item.key]} onChange={(e) => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, parseInt(e.target.value) || 0) }))} className="ui-input w-16 h-7 text-center font-bold font-mono text-white rounded text-xs" />
                           <button
                             type="button"
                             onClick={() => setPlannerLoads(prev => ({ ...prev, [item.key]: prev[item.key] + 1 }))}
-                            className="w-7 h-7 rounded btn-secondary font-bold text-xs"
+                            className="whitespace-nowrap w-7 h-7 rounded btn-secondary font-bold text-xs"
                           >
                             +
                           </button>
