@@ -1,22 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  X,
-  Sparkles,
-  Camera,
-  Monitor,
-  Wifi,
-  Server,
-  Network,
-  PowerOff,
-  Check,
-  Zap,
-  Sliders,
-  Terminal,
-  Shield,
-  Layers,
-  ChevronRight,
-  Info
-} from 'lucide-react';
+import { X, Sparkles, Camera, Monitor, Wifi, Server, Network, PowerOff, Check, Zap, Sliders, Terminal } from 'lucide-react';
 import { PORT_PROFILES, matchVlanForProfile } from '../data/portProfiles';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';

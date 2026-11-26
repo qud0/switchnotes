@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Activity, TrendingUp, AlertTriangle, CheckCircle2, RefreshCw, ArrowDown, ArrowUp } from 'lucide-react';
+import { Activity, RefreshCw, ArrowDown, ArrowUp } from 'lucide-react';
 import { api } from '../api';
 
 export function PortTrafficHistory({

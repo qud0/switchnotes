@@ -1,33 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  Cpu,
-  Server,
-  HardDrive,
-  Activity,
-  Layers,
-  Network,
-  Plus,
-  Search,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Edit2,
-  Trash2,
-  ExternalLink,
-  ChevronDown,
-  ChevronRight,
-  Shield,
-  Copy,
-  Check,
-  Cable,
-  Hash,
-  Terminal,
-  Settings2,
-  RefreshCw,
-  Info,
-  Download
-} from 'lucide-react';
+import { Cpu, Server, HardDrive, Activity, Layers, Network, Plus, Search, CheckCircle2, Edit2, Trash2, ChevronDown, ChevronRight, Copy, Check, Cable, Terminal, RefreshCw, Download } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { EmptyState } from './EmptyState';

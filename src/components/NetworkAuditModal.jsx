@@ -1,20 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldAlert,
-  ShieldCheck,
-  AlertCircle,
-  AlertTriangle,
-  Info,
-  CheckCircle2,
-  X,
-  RefreshCw,
-  Download,
-  ArrowRight,
-  Wrench,
-  Search,
-  Check,
-  Filter
-} from 'lucide-react';
+import { ShieldAlert, AlertCircle, AlertTriangle, Info, CheckCircle2, X, RefreshCw, Download, ArrowRight, Wrench, Search, Filter } from 'lucide-react';
 import { runNetworkAudit } from '../utils/networkAudit';
 import { useToast } from '../context/ToastContext';
 

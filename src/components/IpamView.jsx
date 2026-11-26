@@ -1,27 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  Globe,
-  Plus,
-  Search,
-  Filter,
-  Download,
-  Edit2,
-  Trash2,
-  Server,
-  Cpu,
-  RefreshCw,
-  Layers,
-  MapPin,
-  Sparkles,
-  Settings2,
-  CheckCircle2,
-  Shield,
-  Zap,
-  Tag,
-  Users,
-  Scissors,
-  Radar
-} from 'lucide-react';
+import { Globe, Plus, Search, Filter, Download, Edit2, Trash2, Server, Cpu, RefreshCw, Settings2, Users, Scissors, Radar } from 'lucide-react';
 import { parseSubnet, isIpInDhcpRange, longToIp, ipToLong } from '../utils/ipamUtils';
 import { downloadCsv } from '../utils/exportUtils';
 import { api } from '../api';

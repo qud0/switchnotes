@@ -1,24 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useToast } from '../context/ToastContext';
-import {
-  X,
-  Radio,
-  RefreshCw,
-  Server,
-  Globe,
-  Zap,
-  CheckCircle2,
-  XCircle,
-  Plus,
-  Sliders,
-  Shield,
-  Activity,
-  ArrowRight,
-  Sparkles,
-  Layers,
-  Cpu,
-  Laptop
-} from 'lucide-react';
+import { X, Radio, RefreshCw, Globe, Zap, CheckCircle2, XCircle, Plus } from 'lucide-react';
 import { api } from '../api';
 
 export function NetworkDiscoveryModal({

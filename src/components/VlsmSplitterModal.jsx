@@ -1,32 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  X,
-  Scissors,
-  Layers,
-  Plus,
-  Check,
-  Copy,
-  Download,
-  AlertTriangle,
-  CheckCircle2,
-  Globe,
-  Tag,
-  ArrowRight,
-  Info,
-  RefreshCw,
-  Sliders,
-  FolderPlus
-} from 'lucide-react';
-import {
-  parseSubnet,
-  splitSubnet,
-  canJoinSubnets,
-  joinSubnets,
-  calculateWildcardMask,
-  ipToLong,
-  longToIp
-} from '../utils/ipamUtils';
+import { X, Scissors, Layers, Plus, Check, Copy, Download, AlertTriangle, CheckCircle2, Info, RefreshCw, FolderPlus } from 'lucide-react';
+import { parseSubnet, splitSubnet, canJoinSubnets, joinSubnets, calculateWildcardMask } from '../utils/ipamUtils';
 import { api } from '../api';
 
 const PRESET_NETWORKS = [

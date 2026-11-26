@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Network, Server, Loader2 } from 'lucide-react';
+import { X, Check, Network, Loader2 } from 'lucide-react';
 import { parseSubnet } from '../utils/ipamUtils';
 
 export function IpamSubnetModal({

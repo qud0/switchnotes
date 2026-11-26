@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Activity, RefreshCw, Server, Zap, CheckCircle2, XCircle, 
-  AlertTriangle, ShieldAlert, Cpu, HardDrive, Layers, Globe, 
-  ArrowRight, Radio, ExternalLink, Clock, TrendingUp, Sparkles,
-  Wifi, Cable, Check, GitBranch
-} from 'lucide-react';
+import { Activity, RefreshCw, Server, Zap, CheckCircle2, AlertTriangle, ShieldAlert, Layers, ArrowRight, Radio, Clock, Sparkles, GitBranch } from 'lucide-react';
 import { api } from '../api';
 
 export default function DashboardView({

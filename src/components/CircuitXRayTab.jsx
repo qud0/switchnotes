@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Server, Laptop, Wifi, Printer, Video, Phone, Activity, 
-  MapPin, Layers, ArrowRight, ShieldAlert, CheckCircle2, 
-  XCircle, RefreshCw, Zap, Wrench, Cable, Network
-} from 'lucide-react';
+import { Server, Laptop, Wifi, Printer, Video, Phone, Activity, MapPin, Layers, ShieldAlert, CheckCircle2, XCircle, RefreshCw, Zap, Wrench, Cable, Network } from 'lucide-react';
 import { api } from '../api';
 
 export default function CircuitXRayTab({ switchId, port, theme = 'dark' }) {

@@ -1,25 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  X,
-  ShieldAlert,
-  AlertTriangle,
-  CheckCircle2,
-  Play,
-  RefreshCw,
-  Terminal,
-  Server,
-  Globe,
-  Link as LinkIcon,
-  RotateCcw,
-  Lock,
-  ArrowRight,
-  Layers,
-  Copy,
-  Check,
-  CheckCircle,
-  AlertCircle
-} from 'lucide-react';
+import { X, ShieldAlert, AlertTriangle, CheckCircle2, Play, RefreshCw, Link as LinkIcon, Lock, ArrowRight, Copy, Check, CheckCircle, AlertCircle } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

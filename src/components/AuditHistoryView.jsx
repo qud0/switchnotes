@@ -1,29 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  History,
-  Camera,
-  RotateCcw,
-  GitCompare,
-  Trash2,
-  Download,
-  Search,
-  Filter,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  User,
-  Shield,
-  Layers,
-  FileText,
-  Plus,
-  RefreshCw,
-  Server,
-  Cable,
-  ArrowRight,
-  Eye,
-  Info
-} from 'lucide-react';
+import { History, Camera, RotateCcw, GitCompare, Trash2, Download, Search, Filter, CheckCircle2, AlertTriangle, Clock, User, Shield, Layers, FileText, Plus, RefreshCw, Server, Cable, ArrowRight } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { EmptyState } from './EmptyState';

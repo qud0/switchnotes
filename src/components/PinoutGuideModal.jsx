@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cable, X, Check, Info, Layers, Zap, Shield, FileText } from 'lucide-react';
+import { Cable, X, Zap, Shield, FileText } from 'lucide-react';
 
 const T568B_PINS = [
   { pin: 1, name: 'Бело-оранжевый', stripe: true, baseColor: '#f97316', bg: '#ffedd5', pair: 2, signal: 'Tx+ (100M/1G)', poe: 'PoE 4P' },

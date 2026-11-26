@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import { X, Server, Check, Tag, LayoutGrid, Palette, Sliders, Layers, Activity, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, Server, Check, Tag, LayoutGrid, Activity, Sparkles } from 'lucide-react';
 import { SWITCH_TEMPLATES } from '../data/switchTemplates';
 import { SwitchTemplatesModal } from './SwitchTemplatesModal';
 
@@ -72,7 +72,6 @@ const LAYOUT_OPTIONS = [
 
 export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark' }) {
   const confirm = useConfirm();
-  if (!isOpen) return null;
 
   const isEditing = Boolean(switchData?.id);
   const isLight = theme === 'light';
@@ -244,6 +243,8 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
     }
     onClose();
   };
+
+  if (!isOpen) return null;
 
   return (
     <div 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Globe, Sparkles, MapPin, HardDrive, Shield, Loader2 } from 'lucide-react';
+import { X, Check, Globe, Sparkles, Loader2 } from 'lucide-react';
 import { findNextFreeIp } from '../utils/ipamUtils';
 import { useToast } from '../context/ToastContext';
 

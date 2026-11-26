@@ -1,34 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  Bell,
-  AlertTriangle,
-  AlertCircle,
-  Info,
-  CheckCircle2,
-  X,
-  Volume2,
-  VolumeX,
-  Filter,
-  Trash2,
-  Check,
-  Clock,
-  Radio,
-  ExternalLink,
-  ShieldAlert,
-  Server,
-  Send,
-  Settings,
-  Bot,
-  Webhook,
-  Key,
-  MessageSquare,
-  Loader2,
-  Sliders,
-  CheckCheck,
-  Zap,
-  Play,
-  RadioTower
-} from 'lucide-react';
+import { Bell, AlertTriangle, AlertCircle, Info, CheckCircle2, X, Volume2, VolumeX, Filter, Trash2, Check, Clock, Radio, ExternalLink, Server, Send, Settings, Bot, Webhook, Loader2, Sliders, CheckCheck, Zap, Play } from 'lucide-react';
 import { api } from '../api';
 
 export function AlertsModal({

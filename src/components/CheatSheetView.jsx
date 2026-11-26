@@ -1,24 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  BookOpen,
-  Search,
-  Copy,
-  Check,
-  Globe,
-  Network,
-  Shield,
-  Layers,
-  Zap,
-  Tag,
-  Hash,
-  ArrowRight,
-  ExternalLink,
-  Info,
-  Server,
-  Cable,
-  Sparkles,
-  Sliders
-} from 'lucide-react';
+import { BookOpen, Search, Copy, Check, Globe, Network, Layers, Hash, Server, Cable, Sparkles, Sliders } from 'lucide-react';
 
 // Шпаргалка по портам
 const COMMON_PORTS = [

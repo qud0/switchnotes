@@ -1,18 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import {
-  Power,
-  PowerOff,
-  Zap,
-  Tag,
-  Sparkles,
-  Sliders,
-  X,
-  Check,
-  CheckSquare,
-  AlertTriangle,
-  RefreshCw,
-  ChevronUp
-} from 'lucide-react';
+import { Power, PowerOff, Zap, Tag, Sparkles, Sliders, X, Check, RefreshCw, ChevronUp } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { calculateBatchBlastRadius } from '../utils/blastRadius';

@@ -1,27 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Users,
-  Server,
-  Globe,
-  Shield,
-  RefreshCw,
-  CheckCircle2,
-  AlertTriangle,
-  X,
-  Search,
-  Filter,
-  Check,
-  Clock,
-  Laptop,
-  HardDrive,
-  Sliders,
-  Play,
-  ArrowRight,
-  Database,
-  Layers,
-  HelpCircle,
-  AlertCircle
-} from 'lucide-react';
+import { Users, Server, Globe, Shield, RefreshCw, CheckCircle2, X, Search, Filter, Check, Clock, Laptop, Sliders, Database, Layers, AlertCircle } from 'lucide-react';
 import { api } from '../api';
 
 export function ActiveDirectoryModal({

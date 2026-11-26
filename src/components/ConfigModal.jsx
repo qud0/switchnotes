@@ -1,22 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Copy,
-  Check,
-  Terminal,
-  Download,
-  Settings2,
-  Sliders,
-  Shield,
-  Layers,
-  Globe,
-  Server,
-  Zap,
-  Info,
-  CheckCircle2,
-  Play,
-  GitCompare
-} from 'lucide-react';
+import { X, Copy, Check, Terminal, Download, Settings2, Info, GitCompare } from 'lucide-react';
 import { generateSwitchConfig } from '../utils/configGenerator';
 
 export function ConfigModal({ isOpen, onClose, switchData, vlans = [], onOpenBackupModal, theme = 'dark' }) {

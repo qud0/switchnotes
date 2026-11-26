@@ -1,29 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  X,
-  GitBranch,
-  GitCommit,
-  RefreshCw,
-  Server,
-  Download,
-  Upload,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  Search,
-  ExternalLink,
-  ChevronRight,
-  FileCode,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  Calendar,
-  Eye,
-  Sliders,
-  ShieldCheck,
-  Check,
-  Send
-} from 'lucide-react';
+import { X, GitBranch, GitCommit, RefreshCw, Server, Download, AlertTriangle, Search, ExternalLink, FileCode, Eye, Sliders, Check, Send } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

@@ -1,36 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  GraduationCap,
-  Play,
-  RotateCcw,
-  Trash2,
-  Plus,
-  Cable,
-  Zap,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  Monitor,
-  Server,
-  Layers,
-  Radio,
-  Move,
-  Settings2,
-  X,
-  Sparkles,
-  ChevronRight,
-  Info,
-  Check,
-  Award,
-  ArrowRight,
-  RefreshCw,
-  HelpCircle,
-  Timer,
-  Lightbulb,
-  Trophy,
-  Flame,
-  ShieldAlert
-} from 'lucide-react';
+import { GraduationCap, RotateCcw, Trash2, Plus, Cable, Zap, CheckCircle2, XCircle, Monitor, Server, Layers, Radio, Move, Settings2, X, Sparkles, Check, Award, ArrowRight, Timer, Lightbulb, Trophy, Flame, ShieldAlert } from 'lucide-react';
 import {
   createLabNode,
   createLabLink,

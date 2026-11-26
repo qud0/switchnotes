@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  Terminal as TerminalIcon, Copy, Download, RefreshCw, Send, Check, 
-  Shield, Zap, AlertTriangle, Radio
-} from 'lucide-react';
+import { Copy, Download, RefreshCw, Check } from 'lucide-react';
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';

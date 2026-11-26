@@ -1,5 +1,5 @@
 import React from 'react';
-import { Server, MapPin, Globe, Zap, Link as LinkIcon, AlertTriangle, Terminal, Wrench, ShieldAlert } from 'lucide-react';
+import { Server, MapPin, Zap, Link as LinkIcon, AlertTriangle, Terminal, Wrench, ShieldAlert } from 'lucide-react';
 import { checkVlanMismatch } from '../utils/vlanMismatch';
 
 export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect, onOpenWebSsh, onOpenTroubleshoot, onOpenPoeModal, onOpenBlastRadiusModal, theme = 'dark' }) {

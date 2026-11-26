@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '../context/ToastContext';
-import { 
-  Bot, Sparkles, AlertTriangle, CheckCircle2, ShieldAlert, 
-  Send, RefreshCw, Zap, Wrench, Copy, Check, Terminal, HelpCircle
-} from 'lucide-react';
+import { Bot, Sparkles, AlertTriangle, Send, RefreshCw, Zap, Copy, Check, Terminal, HelpCircle } from 'lucide-react';
 import { api } from '../api';
 
 export default function AiCopilotTab({

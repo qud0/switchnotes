@@ -1,34 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import {
-  Cable,
-  Tag,
-  Printer,
-  Download,
-  Search,
-  Filter,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Edit2,
-  Plus,
-  Trash2,
-  Layers,
-  Server,
-  Globe,
-  RefreshCw,
-  Sliders,
-  FileSpreadsheet,
-  Hash,
-  Bookmark,
-  Check,
-  Eye,
-  Copy,
-  ExternalLink,
-  ChevronDown,
-  Zap,
-  QrCode,
-  Sparkles
-} from 'lucide-react';
+import { Cable, Tag, Printer, Download, Search, Filter, CheckCircle2, Edit2, Server, Sliders, FileSpreadsheet, Bookmark, Zap } from 'lucide-react';
 import { api } from '../api';
 import { SvgQrCode } from './SvgQrCode';
 import { PinoutGuideModal } from './PinoutGuideModal';

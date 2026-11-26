@@ -326,7 +326,7 @@ export function Header({
                 className="fixed inset-0 z-40"
                 onClick={() => setMobileNavOpen(false)}
               />
-              <div className={`absolute left-0 mt-2 w-60 rounded-2xl border shadow-2xl p-1.5 z-50 text-xs backdrop-blur-md max-h-[75vh] overflow-y-auto ${
+              <div className={`absolute left-0 mt-2 w-60 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-1.5 z-50 text-xs backdrop-blur-md max-h-[75vh] overflow-y-auto ${
                 isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
               }`}>
                 {VIEWS.map((item) => {
@@ -448,7 +448,7 @@ export function Header({
               {allViewsMenuOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setAllViewsMenuOpen(false)} />
-                  <div className={`absolute right-0 mt-2 w-56 rounded-2xl border shadow-2xl p-1.5 z-50 text-xs backdrop-blur-md max-h-[70vh] overflow-y-auto ${
+                  <div className={`absolute right-0 mt-2 w-56 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-1.5 z-50 text-xs backdrop-blur-md max-h-[70vh] overflow-y-auto ${
                     isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                   }`}>
                     {VIEWS.map((item) => {
@@ -591,7 +591,7 @@ export function Header({
             {toolsMenuOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setToolsMenuOpen(false)} />
-                <div className={`absolute right-0 mt-2 w-72 rounded-2xl border shadow-2xl p-2 z-50 text-xs backdrop-blur-md ${
+                <div className={`absolute right-0 mt-2 w-72 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-2 z-50 text-xs backdrop-blur-md ${
                   isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                 }`}>
                   <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -803,7 +803,7 @@ export function Header({
             {dataMenuOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setDataMenuOpen(false)} />
-                <div className={`absolute right-0 mt-2 w-72 rounded-2xl border shadow-2xl p-2 z-50 text-xs backdrop-blur-md ${
+                <div className={`absolute right-0 mt-2 w-72 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-2 z-50 text-xs backdrop-blur-md ${
                   isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                 }`}>
                   <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -1023,7 +1023,7 @@ export function Header({
                   className="fixed inset-0 z-40"
                   onClick={() => setUserMenuOpen(false)}
                 />
-                <div className={`absolute right-0 mt-2 w-72 rounded-2xl border shadow-2xl p-3 z-50 text-xs backdrop-blur-md ${
+                <div className={`absolute right-0 mt-2 w-72 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-3 z-50 text-xs backdrop-blur-md ${
                   isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                 }`}>
                   <div className="pb-2.5 mb-2.5 border-b border-edge">
@@ -1129,7 +1129,7 @@ export function Header({
             {mobileMoreOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setMobileMoreOpen(false)} />
-                <div className={`absolute right-0 mt-2 w-72 rounded-2xl border shadow-2xl p-2.5 z-50 text-xs backdrop-blur-md max-h-[80vh] overflow-y-auto ${
+                <div className={`absolute right-0 mt-2 w-72 ui-dropdown animate-dropdown rounded-2xl shadow-2xl p-2.5 z-50 text-xs backdrop-blur-md max-h-[80vh] overflow-y-auto ${
                   isLight ? 'bg-white/98 border-slate-200 text-slate-800 shadow-slate-300/60' : 'bg-slate-900/98 border-slate-700 text-white shadow-black/80'
                 }`}>
                   <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">

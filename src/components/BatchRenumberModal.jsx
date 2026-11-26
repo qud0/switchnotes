@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Tag, X, Check, RefreshCw, Hash, Sliders, Layers } from 'lucide-react';
+import { Tag, X, Check } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

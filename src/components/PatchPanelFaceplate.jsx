@@ -1,19 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Layers,
-  Edit2,
-  Trash2,
-  Download,
-  Search,
-  CheckCircle2,
-  AlertTriangle,
-  Cable,
-  Link as LinkIcon,
-  MapPin,
-  ExternalLink,
-  ChevronRight,
-  Filter
-} from 'lucide-react';
+import { Layers, Edit2, Trash2, Download, Search, CheckCircle2, Cable, Link as LinkIcon, MapPin, ExternalLink, Filter } from 'lucide-react';
 
 export function PatchPanelFaceplate({
   panelData,

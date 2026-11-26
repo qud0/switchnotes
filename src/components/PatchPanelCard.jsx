@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, MapPin, Cable, CheckCircle2 } from 'lucide-react';
+import { Layers, MapPin } from 'lucide-react';
 
 export function PatchPanelCard({ panelItem, isSelected, onSelect, theme = 'dark' }) {
   const ports = panelItem.ports || [];

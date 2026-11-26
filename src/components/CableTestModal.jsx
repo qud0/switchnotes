@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Activity, HardDrive, Network } from 'lucide-react';
+import { X, Activity } from 'lucide-react';
 import { VirtualTdrTester } from './VirtualTdrTester';
 
 /**

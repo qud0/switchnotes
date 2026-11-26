@@ -1,26 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
 import { useToast } from '../context/ToastContext';
-import {
-  X,
-  Radar,
-  Play,
-  Square,
-  RefreshCw,
-  CheckCircle2,
-  AlertTriangle,
-  AlertOctagon,
-  HelpCircle,
-  Plus,
-  Trash2,
-  Download,
-  Server,
-  Layers,
-  Cpu,
-  Search,
-  CheckSquare,
-  Square as SquareOutline
-} from 'lucide-react';
+import { X, Radar, Play, Square, RefreshCw, CheckCircle2, AlertTriangle, AlertOctagon, Plus, Trash2, Download, Search, CheckSquare, Square as SquareOutline } from 'lucide-react';
 import { api } from '../api';
 import { downloadCsv } from '../utils/exportUtils';
 

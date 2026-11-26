@@ -4,10 +4,7 @@ import { SkeletonTable } from './Skeleton';
 import { EmptyState } from './EmptyState';
 import { api } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { 
-  X, Users, UserPlus, Shield, KeyRound, Trash2, Edit3, CheckCircle, 
-  AlertCircle, ShieldAlert, Check, RefreshCw 
-} from 'lucide-react';
+import { X, Users, UserPlus, Trash2, Edit3, AlertCircle, ShieldAlert, Check, RefreshCw } from 'lucide-react';
 
 const ROLE_INFO = {
   admin: {

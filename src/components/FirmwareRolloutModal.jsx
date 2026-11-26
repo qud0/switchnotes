@@ -1,28 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useToast } from '../context/ToastContext';
-import {
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Zap,
-  Activity,
-  HardDrive,
-  Cpu,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  X,
-  Play,
-  RotateCcw,
-  Server,
-  Layers,
-  ArrowRight,
-  Terminal,
-  Clock,
-  Radio,
-  FileCheck,
-  ChevronRight
-} from 'lucide-react';
+import { ShieldAlert, ShieldCheck, Activity, AlertTriangle, XCircle, X, Play, Server, Terminal, ChevronRight } from 'lucide-react';
 import { api } from '../api';
 
 export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = 'dark' }) {

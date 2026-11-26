@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  AlertOctagon,
-  AlertTriangle,
-  Info,
-  Server,
-  Network,
-  Camera,
-  Wifi,
-  ShieldAlert,
-  ArrowRight,
-  X,
-  PowerOff,
-  Check,
-  ChevronRight
-} from 'lucide-react';
+import { AlertOctagon, AlertTriangle, Info, Server, Network, Camera, Wifi, ArrowRight, X, PowerOff } from 'lucide-react';
 
 export function BlastRadiusModal({
   isOpen,

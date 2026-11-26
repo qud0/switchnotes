@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Radio, Layers, HardDrive } from 'lucide-react';
+import { X, Radio } from 'lucide-react';
 import { SfpDdmCard } from './SfpDdmCard';
 
 /**

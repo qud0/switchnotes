@@ -1,22 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Activity, 
-  TrendingUp, 
-  AlertTriangle, 
-  CheckCircle2, 
-  RefreshCw, 
-  ArrowDown, 
-  ArrowUp, 
-  X, 
-  Copy, 
-  Check, 
-  ExternalLink, 
-  Server, 
-  Zap, 
-  ShieldAlert, 
-  BarChart3,
-  Layers
-} from 'lucide-react';
+import { Activity, TrendingUp, AlertTriangle, CheckCircle2, RefreshCw, ArrowDown, ArrowUp, X, Copy, Check, ExternalLink, ShieldAlert, BarChart3, Layers } from 'lucide-react';
 import { api } from '../api';
 
 export function FleetTelemetryModal({ isOpen, onClose, theme = 'dark' }) {

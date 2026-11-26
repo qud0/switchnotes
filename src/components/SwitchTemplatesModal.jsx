@@ -1,19 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Search,
-  Server,
-  Zap,
-  Check,
-  Tag,
-  Filter,
-  Cpu,
-  Shield,
-  Layers,
-  ArrowRight,
-  Sparkles,
-  Network
-} from 'lucide-react';
+import { X, Search, Server, Filter, ArrowRight } from 'lucide-react';
 import { SWITCH_TEMPLATES } from '../data/switchTemplates';
 
 const BRAND_FILTERS = [

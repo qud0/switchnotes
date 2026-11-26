@@ -1,25 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useToast } from '../context/ToastContext';
-import {
-  X,
-  Zap,
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
-  Sliders,
-  Server,
-  Wifi,
-  Video,
-  Phone,
-  Shield,
-  Download,
-  Plus,
-  RefreshCw,
-  Cpu,
-  Layers,
-  BatteryCharging,
-  Info
-} from 'lucide-react';
+import { X, Zap, AlertTriangle, CheckCircle2, Sliders, Server, Wifi, Video, Phone, Shield, Plus, RefreshCw, Cpu, Layers, BatteryCharging, Info } from 'lucide-react';
 
 export const POE_PRESETS = [
   { name: 'Wi-Fi 6/7 Точка доступа', watts: 15.5, standard: '802.3at (PoE+)', priority: 'High', icon: Wifi },

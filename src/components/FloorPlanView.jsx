@@ -1,13 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { 
-  MapPin, Layers, Server, Hash, Activity, RefreshCw, Zap,
-  Laptop, Phone, Printer, Video, Wifi, Plus, X, Check,
-  CornerDownRight, ArrowRight, Eye, EyeOff, Radio,
-  Cable, ShieldCheck, Tag, Info, CheckCircle2,
-  Edit2, Save, Trash2, Move, Box, Upload, Sliders,
-  HelpCircle, RotateCcw, Link2, Unlink,
-  Download, Image, FileText
-} from 'lucide-react';
+import { MapPin, Layers, Server, Hash, Activity, RefreshCw, Zap, Laptop, Phone, Printer, Video, Wifi, Plus, X, Check, CornerDownRight, ArrowRight, Eye, EyeOff, Radio, Cable, Tag, Info, CheckCircle2, Edit2, Save, Trash2, Move, Box, Upload, Sliders, Link2, Unlink, Download, Image, FileText } from 'lucide-react';
 import { api } from '../api';
 import { exportSvgToFile, exportSvgToPng, printDiagram } from '../utils/exportGraphics';
 import { calculatePointRssi, renderWifiHeatmap } from '../utils/wifiHeatmap';

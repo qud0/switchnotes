@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Terminal, Activity, ChevronDown, ChevronUp, Maximize2, 
-  Minimize2, X, Radio, Layers, Wrench, Bot
-} from 'lucide-react';
+import { Terminal, Activity, ChevronDown, ChevronUp, Maximize2, Minimize2, X, Radio, Bot } from 'lucide-react';
 import LiveWebPcap from './LiveWebPcap';
 import CircuitXRayTab from './CircuitXRayTab';
 import WebSshTerminalTab from './WebSshTerminalTab';

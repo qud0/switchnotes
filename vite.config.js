@@ -12,7 +12,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
-          'vendor-lucide': ['lucide-react']
+          'vendor-lucide': ['lucide-react'],
+          'vendor-xterm': ['@xterm/xterm', '@xterm/addon-fit']
         }
       }
     },

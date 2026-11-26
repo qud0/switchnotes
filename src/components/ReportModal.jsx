@@ -1,21 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
-import {
-  X,
-  Printer,
-  Download,
-  FileText,
-  Check,
-  Settings2,
-  Eye,
-  FileSpreadsheet,
-  Globe,
-  Layers,
-  Server,
-  Cable,
-  Shield,
-  Zap,
-  Cpu
-} from 'lucide-react';
+import { X, Printer, Download, FileSpreadsheet, Server, Cable } from 'lucide-react';
 
 export function ReportModal({
   isOpen,

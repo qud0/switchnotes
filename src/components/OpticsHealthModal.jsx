@@ -1,22 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Activity,
-  Zap,
-  TrendingDown,
-  TrendingUp,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  X,
-  RefreshCw,
-  ArrowLeftRight,
-  ShieldAlert,
-  Thermometer,
-  Gauge,
-  Sparkles,
-  Search,
-  ExternalLink
-} from 'lucide-react';
+import { Activity, Zap, AlertTriangle, CheckCircle2, XCircle, X, RefreshCw, ArrowLeftRight, Sparkles, Search } from 'lucide-react';
 import { api } from '../api';
 
 export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {

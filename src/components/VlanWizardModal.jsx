@@ -1,25 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  X,
-  Zap,
-  ArrowRight,
-  Layers,
-  Server,
-  Network,
-  CheckCircle2,
-  AlertCircle,
-  Copy,
-  Check,
-  Terminal,
-  Activity,
-  Play,
-  Download,
-  Plus,
-  RefreshCw,
-  Sliders,
-  ChevronRight,
-  Info
-} from 'lucide-react';
+import { X, Zap, ArrowRight, Layers, Server, Network, CheckCircle2, AlertCircle, Copy, Check, Terminal, Activity, Play, Download, Sliders, ChevronRight } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

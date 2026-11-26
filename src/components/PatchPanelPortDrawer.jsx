@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Link as LinkIcon, Unlink, Network, MapPin, Cable, ArrowRight, ShieldAlert } from 'lucide-react';
+import { X, Check, Link as LinkIcon, Unlink, MapPin, Cable, ArrowRight } from 'lucide-react';
 import { VirtualTdrTester } from './VirtualTdrTester';
 
 const CABLE_TYPES = [

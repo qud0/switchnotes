@@ -1,25 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import {
-  Cable,
-  X,
-  Maximize2,
-  Minimize2,
-  Copy,
-  Download,
-  Trash2,
-  Sliders,
-  Zap,
-  AlertTriangle,
-  Play,
-  Square,
-  PlusCircle,
-  Check,
-  RefreshCw,
-  Eye,
-  FileCode,
-  Shield,
-  HelpCircle
-} from 'lucide-react';
+import { Cable, X, Maximize2, Minimize2, Copy, Download, Trash2, Zap, AlertTriangle, Play, Square, PlusCircle, Check, RefreshCw, Eye, FileCode } from 'lucide-react';
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
@@ -29,12 +9,7 @@ import {
   isWebSerialSupported,
   isSecureContextCheck
 } from '../utils/webSerialManager';
-import {
-  generateZtpConfig,
-  VENDOR_PRESETS,
-  cidrToNetmask,
-  netmaskToCidr
-} from '../utils/ztpTemplates';
+import { generateZtpConfig, VENDOR_PRESETS } from '../utils/ztpTemplates';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

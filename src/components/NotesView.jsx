@@ -1,9 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import { 
-  BookOpen, Plus, Search, Pin, Trash2, Edit3, X, Check,
-  Tag, Calendar, Sparkles, FileText, Code, CheckSquare, Loader2
-} from 'lucide-react';
+import { BookOpen, Plus, Search, Pin, Trash2, Edit3, X, Check, Loader2 } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { EmptyState } from './EmptyState';

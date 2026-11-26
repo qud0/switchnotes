@@ -1,14 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Radio, Wrench, Search, RefreshCw, Zap, CheckCircle2, XCircle, 
-  AlertTriangle, ShieldAlert, Plus, Server, Layers, Globe, 
-  ArrowRight, Activity, Calculator, Network, Check, ExternalLink,
-  Cpu, HardDrive, Wifi, Video, Phone, Laptop, Terminal, Copy, Download, FileCode,
-  Sliders, Link2, ShieldCheck, Play, Send, ChevronRight, Hash, Eye, Info,
-  Cable
-} from 'lucide-react';
+import { Radio, Wrench, RefreshCw, Zap, CheckCircle2, XCircle, Plus, Layers, Globe, ArrowRight, Activity, Calculator, Network, Check, Cpu, Terminal, Copy, Download, Sliders, Link2, ShieldCheck, Send, ChevronRight, Hash, Cable } from 'lucide-react';
 import { api } from '../api';
-import { generateSwitchConfig } from '../utils/configGenerator';
 import { useToast } from '../context/ToastContext';
 import VlanWizardModal from './VlanWizardModal';
 

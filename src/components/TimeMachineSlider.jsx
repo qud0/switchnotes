@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
 import { useToast } from '../context/ToastContext';
-import { 
-  History, RotateCcw, Play, ChevronLeft, ChevronRight, 
-  Check, AlertTriangle, Clock, User, ArrowRight, X, Sparkles
-} from 'lucide-react';
+import { History, RotateCcw, Check, Clock, User, ArrowRight, X } from 'lucide-react';
 import { api } from '../api';
 
 export default function TimeMachineSlider({

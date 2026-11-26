@@ -1,20 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Code2,
-  Copy,
-  Check,
-  Download,
-  Terminal,
-  Server,
-  Play,
-  Layers,
-  Sparkles,
-  BookOpen,
-  Plus,
-  Trash2,
-  CheckCircle2
-} from 'lucide-react';
+import { X, Code2, Copy, Check, Download, Terminal, Server, Layers, Sparkles } from 'lucide-react';
 
 export const BUILTIN_TEMPLATES = [
   {

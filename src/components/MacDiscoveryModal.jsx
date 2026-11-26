@@ -1,9 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Radio, X, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert,
-  Server, Key, Lock, Layers, Eye, Check, ArrowRight, Activity,
-  Search, Copy, ExternalLink, HelpCircle, HardDrive
-} from 'lucide-react';
+import { Radio, X, RefreshCw, CheckCircle2, AlertTriangle, Key, Check, Activity, Search } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

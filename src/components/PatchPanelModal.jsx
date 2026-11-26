@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import { X, Check, Layers, MapPin, FileText, Loader2 } from 'lucide-react';
+import { X, Check, Layers, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 
 export function PatchPanelModal({

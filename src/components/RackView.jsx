@@ -1,29 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import {
-  Server,
-  Cpu,
-  Layers,
-  ArrowRight,
-  Zap,
-  Cable,
-  CheckCircle2,
-  Gauge,
-  Thermometer,
-  Weight,
-  Activity,
-  Sliders,
-  ChevronRight,
-  Info,
-  Download,
-  Image,
-  FileText,
-  Printer,
-  FileSpreadsheet,
-  Scissors,
-  X,
-  Link2,
-  Unlink
-} from 'lucide-react';
+import { Server, Layers, ArrowRight, Zap, Cable, CheckCircle2, Gauge, Thermometer, Weight, Download, Image, FileText, Printer, FileSpreadsheet, Scissors } from 'lucide-react';
 import { api } from '../api';
 import { exportRackSvg, exportRackPng, exportRackCsv, printDiagram } from '../utils/exportGraphics';
 import { useToast } from '../context/ToastContext';

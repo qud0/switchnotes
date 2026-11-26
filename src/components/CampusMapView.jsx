@@ -1,43 +1,9 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  Factory,
-  Building,
-  Plus,
-  Trash2,
-  Edit2,
-  Move,
-  Cable,
-  Server,
-  Layers,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  Download,
-  Check,
-  X,
-  MapPin,
-  Activity,
-  ArrowRight,
-  ArrowUpRight,
-  Shield,
-  Radio,
-  Eye,
-  Sliders,
-  Sparkles,
-  Wifi,
-  Compass,
-  AlertTriangle,
-  ShieldCheck,
-  Gauge,
-  Calculator,
-  Disc,
-  Flame,
-  Info
-} from 'lucide-react';
+import { Factory, Building, Plus, Trash2, Edit2, Cable, Server, ZoomIn, ZoomOut, RotateCcw, Check, X, ArrowRight, ArrowUpRight, Radio, Wifi, Gauge, Disc } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
-import { calculateDistanceMeters, calculateOpticalBudget, FIBER_STANDARDS } from '../utils/opticalBudget';
+import { calculateDistanceMeters, calculateOpticalBudget } from '../utils/opticalBudget';
 
 const BUILDING_TYPES = [
   { id: 'office', label: 'Администрация / Офис', color: '#3b82f6', icon: '🏢' },

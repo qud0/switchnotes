@@ -1,42 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
-import {
-  X,
-  Terminal,
-  Download,
-  Upload,
-  RefreshCw,
-  Clock,
-  FileCode,
-  FileText,
-  GitCompare,
-  Copy,
-  Check,
-  Trash2,
-  Lock,
-  Eye,
-  EyeOff,
-  Server,
-  Zap,
-  Info,
-  CheckCircle2,
-  AlertTriangle,
-  Search,
-  ChevronRight,
-  ArrowRight,
-  Split,
-  Maximize2,
-  Calendar,
-  Play,
-  Settings,
-  Send,
-  Sliders,
-  GitBranch,
-  GitCommit,
-  ExternalLink,
-  RotateCcw,
-  ShieldAlert
-} from 'lucide-react';
+import { X, Terminal, Download, Upload, RefreshCw, FileCode, GitCompare, Copy, Check, Trash2, Lock, Eye, EyeOff, Zap, CheckCircle2, AlertTriangle, Search, ArrowRight, Calendar, Play, Settings, Send, Sliders, GitBranch, GitCommit, ExternalLink, RotateCcw, ShieldAlert } from 'lucide-react';
 import { api } from '../api';
 import { computeConfigDiff, formatConfigLine, generateRollbackScript } from '../utils/diffUtils';
 import { useToast } from '../context/ToastContext';

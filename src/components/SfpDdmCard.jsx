@@ -1,25 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  Radio,
-  Activity,
-  Zap,
-  Thermometer,
-  Gauge,
-  Layers,
-  ArrowRight,
-  Terminal,
-  RefreshCw,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  HelpCircle,
-  ShieldCheck,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  Info
-} from 'lucide-react';
+import { Radio, Activity, Zap, Thermometer, Gauge, Layers, Terminal, RefreshCw, Sliders, CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, ChevronUp, Cpu } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 

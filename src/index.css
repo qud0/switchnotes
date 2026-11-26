@@ -314,44 +314,6 @@
   .btn-danger-soft:hover:not(:disabled) {
     filter: brightness(0.95);
   }
-
-  /* ── Modal layout primitives ─────────────────────────── */
-  .modal-wrapper {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    overflow-y: auto;
-    background: var(--bg-backdrop);
-  }
-  .modal-panel {
-    position: relative;
-    width: 100%;
-    border-radius: 1rem; /* 16px = rounded-2xl */
-    background: var(--bg-modal);
-    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
-    display: flex;
-    flex-direction: column;
-    max-height: 90vh;
-  }
-  .modal-header {
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border-default);
-    flex-shrink: 0;
-  }
-  .modal-body {
-    flex: 1 1 0%;
-    overflow-y: auto;
-    padding: 1.25rem 1.5rem;
-  }
-  .modal-footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--border-default);
-    flex-shrink: 0;
-  }
 }
 
 /* Prefers-reduced-motion accessibility support */

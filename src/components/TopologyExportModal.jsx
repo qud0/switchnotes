@@ -1,22 +1,5 @@
 import React, { useState } from 'react';
-import {
-  X,
-  Download,
-  FileCode,
-  Network,
-  Printer,
-  FileText,
-  Check,
-  Layers,
-  Server,
-  Cable,
-  Tag,
-  Palette,
-  ExternalLink,
-  ShieldCheck,
-  Building2,
-  Sparkles
-} from 'lucide-react';
+import { X, Download, FileCode, Network, Printer, Check, ExternalLink, Sparkles } from 'lucide-react';
 import {
   generateTopologySvg,
   generateDrawioXml,

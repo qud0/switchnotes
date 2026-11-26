@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  Play, Pause, Trash2, Download, Filter, Search, ChevronRight, 
-  ChevronDown, Binary, RefreshCw, Radio, CheckCircle2, AlertCircle, FileCode
-} from 'lucide-react';
+import { Play, Pause, Trash2, Download, Filter, Search, ChevronRight, ChevronDown, Binary, RefreshCw, Radio, AlertCircle, FileCode } from 'lucide-react';
 import { api } from '../api';
 
 export default function LiveWebPcap({ switchId, port, theme = 'dark' }) {

@@ -5,23 +5,23 @@ import { api } from './api';
 import { Header } from './components/Header';
 import { SwitchCard } from './components/SwitchCard';
 import { SwitchFaceplate } from './components/SwitchFaceplate';
-import { SwitchModal } from './components/SwitchModal';
-import { SwitchTemplatesModal } from './components/SwitchTemplatesModal';
-import { VlanModal } from './components/VlanModal';
-import { PortDrawer } from './components/PortDrawer';
-import { ConfigModal } from './components/ConfigModal';
-import { ConfigBackupModal } from './components/ConfigBackupModal';
-import { ImportConfigModal } from './components/ImportConfigModal';
+const SwitchModal = lazy(() => import('./components/SwitchModal').then(m => ({ default: m.SwitchModal })));
+const SwitchTemplatesModal = lazy(() => import('./components/SwitchTemplatesModal').then(m => ({ default: m.SwitchTemplatesModal })));
+const VlanModal = lazy(() => import('./components/VlanModal').then(m => ({ default: m.VlanModal })));
+const PortDrawer = lazy(() => import('./components/PortDrawer').then(m => ({ default: m.PortDrawer })));
+const ConfigModal = lazy(() => import('./components/ConfigModal').then(m => ({ default: m.ConfigModal })));
+const ConfigBackupModal = lazy(() => import('./components/ConfigBackupModal').then(m => ({ default: m.ConfigBackupModal })));
+const ImportConfigModal = lazy(() => import('./components/ImportConfigModal').then(m => ({ default: m.ImportConfigModal })));
 import { PatchPanelCard } from './components/PatchPanelCard';
 import { PatchPanelFaceplate } from './components/PatchPanelFaceplate';
-import { PatchPanelModal } from './components/PatchPanelModal';
-import { PatchPanelPortDrawer } from './components/PatchPanelPortDrawer';
-import { IpamModal } from './components/IpamModal';
-import { IpamSubnetModal } from './components/IpamSubnetModal';
-import { AlertsModal } from './components/AlertsModal';
+const PatchPanelModal = lazy(() => import('./components/PatchPanelModal').then(m => ({ default: m.PatchPanelModal })));
+const PatchPanelPortDrawer = lazy(() => import('./components/PatchPanelPortDrawer').then(m => ({ default: m.PatchPanelPortDrawer })));
+const IpamModal = lazy(() => import('./components/IpamModal').then(m => ({ default: m.IpamModal })));
+const IpamSubnetModal = lazy(() => import('./components/IpamSubnetModal').then(m => ({ default: m.IpamSubnetModal })));
+const AlertsModal = lazy(() => import('./components/AlertsModal').then(m => ({ default: m.AlertsModal })));
 import { runNetworkAudit } from './utils/networkAudit';
 import { downloadCsv } from './utils/exportUtils';
-import { Server, Plus, HardDrive, RefreshCw, Layers, Cable, Globe, MapPin, Activity, Wrench, BookOpen, Factory, BookMarked, AlertTriangle, Download, Search } from 'lucide-react';
+import { Server, Plus, HardDrive, Layers, Cable, AlertTriangle, Download, Search } from 'lucide-react';
 import { EmptyState } from './components/EmptyState';
 import { SkeletonCard } from './components/Skeleton';
 
@@ -57,10 +57,10 @@ const ConfigDriftRadarModal = lazy(() => import('./components/ConfigDriftRadarMo
 const FleetGitBackupModal = lazy(() => import('./components/FleetGitBackupModal').then(m => ({ default: m.FleetGitBackupModal })));
 const FleetTelemetryModal = lazy(() => import('./components/FleetTelemetryModal').then(m => ({ default: m.FleetTelemetryModal })));
 const IpamScannerModal = lazy(() => import('./components/IpamScannerModal').then(m => ({ default: m.IpamScannerModal })));
-import LoginModal from './components/LoginModal';
-import UsersModal from './components/UsersModal';
+const LoginModal = lazy(() => import('./components/LoginModal'));
+const UsersModal = lazy(() => import('./components/UsersModal'));
 import { useToast } from './context/ToastContext';
-import { CommandPalette } from './components/CommandPalette';
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
 import { useAuth } from './context/AuthContext';
 
 export default function App() {
@@ -1388,6 +1388,8 @@ export default function App() {
       </main>
 
       {/* Switch Modals & Drawers */}
+      <Suspense fallback={null}>
+      {isSwitchModalOpen && (
       <SwitchModal
         isOpen={isSwitchModalOpen}
         onClose={() => {
@@ -1398,14 +1400,18 @@ export default function App() {
         onSave={handleSaveSwitch}
         theme={theme}
       />
+      )}
 
+      {isTemplatesModalOpen && (
       <SwitchTemplatesModal
         isOpen={isTemplatesModalOpen}
         onClose={() => setIsTemplatesModalOpen(false)}
         onSelectTemplate={handleSelectTemplateFromCatalog}
         theme={theme}
       />
+      )}
 
+      {isVlanModalOpen && (
       <VlanModal
         isOpen={isVlanModalOpen}
         onClose={() => setIsVlanModalOpen(false)}
@@ -1413,7 +1419,9 @@ export default function App() {
         onVlansUpdated={fetchData}
         theme={theme}
       />
+      )}
 
+      {drawerOpen && (
       <PortDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
@@ -1427,7 +1435,9 @@ export default function App() {
         onSave={handleSavePorts}
         theme={theme}
       />
+      )}
 
+      {isConfigModalOpen && (
       <ConfigModal
         isOpen={isConfigModalOpen}
         onClose={() => setIsConfigModalOpen(false)}
@@ -1439,14 +1449,18 @@ export default function App() {
         }}
         theme={theme}
       />
+      )}
 
+      {isBackupModalOpen && (
       <ConfigBackupModal
         isOpen={isBackupModalOpen}
         onClose={() => setIsBackupModalOpen(false)}
         switchData={backupSwitch || activeSwitch}
         theme={theme}
       />
+      )}
 
+      {isImportModalOpen && (
       <ImportConfigModal
         isOpen={isImportModalOpen}
         onClose={() => setIsImportModalOpen(false)}
@@ -1463,8 +1477,10 @@ export default function App() {
         }}
         theme={theme}
       />
+      )}
 
       {/* Patch Panel Modals & Drawers */}
+      {isPatchPanelModalOpen && (
       <PatchPanelModal
         isOpen={isPatchPanelModalOpen}
         onClose={() => setIsPatchPanelModalOpen(false)}
@@ -1472,7 +1488,9 @@ export default function App() {
         onSave={handleSavePatchPanel}
         theme={theme}
       />
+      )}
 
+      {isPatchPortDrawerOpen && (
       <PatchPanelPortDrawer
         isOpen={isPatchPortDrawerOpen}
         onClose={() => setIsPatchPortDrawerOpen(false)}
@@ -1482,6 +1500,7 @@ export default function App() {
         onSave={handleSavePatchPort}
         theme={theme}
       />
+      )}
 
       <ReportModal
         isOpen={isReportModalOpen}
@@ -1496,6 +1515,7 @@ export default function App() {
       />
 
       {/* IPAM Modals */}
+      {isIpamModalOpen && (
       <IpamModal
         isOpen={isIpamModalOpen}
         onClose={() => setIsIpamModalOpen(false)}
@@ -1508,7 +1528,9 @@ export default function App() {
         onSave={handleSaveIpAllocation}
         theme={theme}
       />
+      )}
 
+      {isSubnetModalOpen && (
       <IpamSubnetModal
         isOpen={isSubnetModalOpen}
         onClose={() => setIsSubnetModalOpen(false)}
@@ -1516,6 +1538,7 @@ export default function App() {
         onSave={handleSaveSubnet}
         theme={theme}
       />
+      )}
 
       {/* Network Audit Modal */}
       <NetworkAuditModal
@@ -1591,6 +1614,7 @@ export default function App() {
       />
 
       {/* Real-time Alerts & Syslog Event Modal */}
+      {isAlertsModalOpen && (
       <AlertsModal
         isOpen={isAlertsModalOpen}
         onClose={() => setIsAlertsModalOpen(false)}
@@ -1608,14 +1632,17 @@ export default function App() {
         switches={switches}
         theme={theme}
       />
+      )}
 
       {/* Interactive Web-SSH Terminal Modal */}
+      {isWebSshOpen && (
       <WebSshModal
         isOpen={isWebSshOpen}
         onClose={() => setIsWebSshOpen(false)}
         switchData={webSshSwitch}
         theme={theme}
       />
+      )}
 
       {/* Zero-Touch WebSerial (USB/COM) Console Modal */}
       <WebSerialModal
@@ -1642,16 +1669,20 @@ export default function App() {
       />
 
       {/* RBAC Login Modal */}
+      {isLoginModalOpen && (
       <LoginModal
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
       />
+      )}
 
       {/* RBAC Users Management Modal */}
+      {isUsersModalOpen && (
       <UsersModal
         isOpen={isUsersModalOpen}
         onClose={() => setIsUsersModalOpen(false)}
       />
+      )}
 
       {/* Active Directory Integration Modal */}
       <Suspense fallback={null}>
@@ -1746,7 +1777,11 @@ export default function App() {
         />
       </Suspense>
 
+      </Suspense>
+
       {/* Global Command Palette (Ctrl+K / Cmd+K) */}
+      <Suspense fallback={null}>
+      {isCommandPaletteOpen && (
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
@@ -1782,6 +1817,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
         theme={theme}
       />
-    </div>
+)}
+      </Suspense>
+</div>
   );
 }

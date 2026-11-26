@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Upload, Check, AlertCircle, FileCode, Sparkles } from 'lucide-react';
+import { X, Check, AlertCircle, FileCode, Sparkles } from 'lucide-react';
 
 export function ImportConfigModal({ isOpen, onClose, onImport, theme = 'dark' }) {
   if (!isOpen) return null;

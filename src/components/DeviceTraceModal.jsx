@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Search, X, Activity, Server, Shield, Layers, CornerDownRight, 
-  ExternalLink, CheckCircle2, XCircle, ArrowRight, Zap, RefreshCw,
-  MapPin, Hash, Laptop, Wifi, Printer, Video, Phone, Cable, Wrench
-} from 'lucide-react';
+import { Search, X, Activity, Server, Layers, ExternalLink, CheckCircle2, XCircle, Zap, RefreshCw, MapPin, Hash, Laptop, Wifi, Printer, Video, Phone, Cable } from 'lucide-react';
 import { api } from '../api';
 import { VirtualTdrTester } from './VirtualTdrTester';
 
