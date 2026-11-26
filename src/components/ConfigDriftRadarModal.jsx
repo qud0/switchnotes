@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   ShieldAlert,
   ShieldCheck,
@@ -32,6 +33,7 @@ export function ConfigDriftRadarModal({
   onReloadData,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   const toast = useToast();
   const isLight = theme === 'light';
 
@@ -139,11 +141,11 @@ export function ConfigDriftRadarModal({
 
   const handleRollbackSingle = async (item) => {
     if (!item.isRollbackSafe) {
-      if (!window.confirm(`ВНИМАНИЕ! Guardrails обнаружили риск: ${item.guardrailReason}\n\nВы действительно хотите форсировать откат?`)) {
+      if (!(await confirm({ title: 'Внимание', message: `ВНИМАНИЕ! Guardrails обнаружили риск: ${item.guardrailReason}\n\nВы действительно хотите форсировать откат?`, confirmText: 'Продолжить', variant: 'warning' }))) {
         return;
       }
     } else {
-      if (!window.confirm(`Вы уверены, что хотите выполнить безопасный откат (${item.rollbackCommandsCount} команд) на ${item.switchName}? IP управления (${item.ip}) защищен Guardrails.`)) {
+      if (!(await confirm({ title: 'Внимание', message: `Вы уверены, что хотите выполнить безопасный откат (${item.rollbackCommandsCount} команд) на ${item.switchName}? IP управления (${item.ip}) защищен Guardrails.`, confirmText: 'Продолжить', variant: 'warning' }))) {
         return;
       }
     }
@@ -171,7 +173,7 @@ export function ConfigDriftRadarModal({
       return;
     }
 
-    if (!window.confirm(`Запустить безопасный откат сразу на ${safeTargets.length} коммутаторах?\n\nВсе команды проверены Guardrails и не затронут адреса управления.`)) {
+    if (!(await confirm({ title: 'Внимание', message: `Запустить безопасный откат сразу на ${safeTargets.length} коммутаторах?\n\nВсе команды проверены Guardrails и не затронут адреса управления.`, confirmText: 'Продолжить', variant: 'warning' }))) {
       return;
     }
 

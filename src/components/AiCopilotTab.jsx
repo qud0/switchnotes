@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from '../context/ToastContext';
 import { 
   Bot, Sparkles, AlertTriangle, CheckCircle2, ShieldAlert, 
   Send, RefreshCw, Zap, Wrench, Copy, Check, Terminal, HelpCircle
@@ -10,6 +11,7 @@ export default function AiCopilotTab({
   port,
   theme = 'dark'
 }) {
+  const toast = useToast();
   const [loading, setLoading] = useState(true);
   const [diagnosis, setDiagnosis] = useState(null);
   const [chatQuery, setChatQuery] = useState('');
@@ -86,7 +88,7 @@ export default function AiCopilotTab({
       setFixApplied(true);
       setTimeout(() => setFixApplied(false), 4000);
     } catch (err) {
-      alert(`Ошибка применения исправления: ${err.message}`);
+      toast.error(`Ошибка применения исправления: ${err.message}`);
     }
   };
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Layers, MapPin, FileText } from 'lucide-react';
+import { useConfirm } from '../context/ConfirmContext';
+import { X, Check, Layers, MapPin, FileText, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 
 export function PatchPanelModal({
@@ -9,6 +10,7 @@ export function PatchPanelModal({
   onSave,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   const toast = useToast();
   if (!isOpen) return null;
 
@@ -17,6 +19,7 @@ export function PatchPanelModal({
   const [location, setLocation] = useState('');
   const [notes, setNotes] = useState('');
   const [portCount, setPortCount] = useState(24);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (panelData) {
@@ -34,31 +37,37 @@ export function PatchPanelModal({
     }
   }, [panelData]);
 
-  const handleSafeClose = () => {
+  const handleSafeClose = async () => {
     const isDirty =
       name !== (panelData?.name || '') ||
       location !== (panelData?.location || '') ||
       notes !== (panelData?.notes || '');
     if (isDirty) {
-      if (!window.confirm('В форме есть несохраненные данные. Закрыть окно без сохранения?')) return;
+      if (!(await confirm({ title: 'Несохраненные изменения', message: 'В форме есть несохраненные данные. Закрыть окно без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
     }
     onClose();
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSaving) return;
     if (!name.trim()) {
       toast.warning('Укажите название патч-панели');
       return;
     }
 
-    onSave({
-      name: name.trim(),
-      model: model.trim(),
-      location: location.trim(),
-      notes: notes.trim(),
-      portCount: parseInt(portCount) || 24
-    });
+    setIsSaving(true);
+    try {
+      await onSave({
+        name: name.trim(),
+        model: model.trim(),
+        location: location.trim(),
+        notes: notes.trim(),
+        portCount: parseInt(portCount) || 24
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const isLight = theme === 'light';
@@ -189,16 +198,18 @@ export function PatchPanelModal({
             <button
               type="button"
               onClick={handleSafeClose}
-              className="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+              disabled={isSaving}
+              className="whitespace-nowrap h-9 px-4 text-xs btn-secondary rounded-xl cursor-pointer"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer transition-colors"
+              disabled={isSaving}
+              className="whitespace-nowrap h-9 px-5 btn-primary rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
             >
-              <Check className="w-4 h-4" />
-              {panelData ? 'Сохранить изменения' : 'Создать патч-панель'}
+              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+              {isSaving ? 'Сохранение...' : panelData ? 'Сохранить изменения' : 'Создать патч-панель'}
             </button>
           </div>
         </form>

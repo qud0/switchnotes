@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useToast } from '../context/ToastContext';
 import {
   Shield,
   ShieldAlert,
@@ -25,6 +26,7 @@ import {
 import { api } from '../api';
 
 export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = 'dark' }) {
+  const toast = useToast();
   const isLight = theme === 'light';
 
   // Wizard state: 1 (Catalog) -> 2 (Preflight) -> 3 (Strategy) -> 4 (Execution)
@@ -175,7 +177,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
       setRolloutId(res.rolloutId);
       setStep(4);
     } catch (err) {
-      alert(`Ошибка запуска конвейера: ${err.message}`);
+      toast.error(`Ошибка запуска конвейера: ${err.message}`);
     } finally {
       setIsStartingRollout(false);
     }
@@ -189,7 +191,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
       const updated = await api.getFirmwareRolloutStatus(rolloutId);
       setRolloutState(updated);
     } catch (err) {
-      alert(`Ошибка остановки: ${err.message}`);
+      toast.error(`Ошибка остановки: ${err.message}`);
     } finally {
       setAbortLoading(false);
     }

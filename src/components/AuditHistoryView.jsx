@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   History,
   Camera,
@@ -25,6 +26,8 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
+import { EmptyState } from './EmptyState';
+import { SkeletonCard, SkeletonTable } from './Skeleton';
 
 export default function AuditHistoryView({
   switches = [],
@@ -32,6 +35,7 @@ export default function AuditHistoryView({
   onRestoreCompleted,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   const isLight = theme === 'light';
   const toast = useToast();
   const [activeTab, setActiveTab] = useState('snapshots'); // 'snapshots' | 'audit'
@@ -113,7 +117,7 @@ export default function AuditHistoryView({
   };
 
   const handleDeleteSnapshot = async (id, name) => {
-    if (!window.confirm(`Удалить снимок конфигурации «${name}»?`)) return;
+    if (!(await confirm({ title: 'Удаление', message: `Удалить снимок конфигурации «${name}»?`, confirmText: 'Удалить', variant: 'danger' }))) return;
     try {
       await api.deleteSnapshot(id);
       toast.success(`Снимок «${name}» удален`);
@@ -125,7 +129,7 @@ export default function AuditHistoryView({
   };
 
   const handleRestore = async (id, name) => {
-    if (!window.confirm(`ВНИМАНИЕ! Вы собираетесь откатить всю конфигурацию сети к контрольной точке «${name}». Текущие несохраненные параметры будут перезаписаны. Продолжить?`)) {
+    if (!(await confirm({ title: 'Откат конфигурации сети', message: `ВНИМАНИЕ! Вы собираетесь откатить всю конфигурацию сети к контрольной точке «${name}». Текущие несохраненные параметры будут перезаписаны. Продолжить?`, confirmText: 'Выполнить откат', variant: 'warning' }))) {
       return;
     }
     try {
@@ -156,7 +160,7 @@ export default function AuditHistoryView({
   };
 
   const handleClearAudit = async () => {
-    if (!window.confirm('Очистить весь журнал действий аудита? Это действие необратимо.')) return;
+    if (!(await confirm({ title: 'Очистка журнала', message: 'Очистить весь журнал действий аудита? Это действие необратимо.', confirmText: 'Очистить', variant: 'danger' }))) return;
     try {
       await api.clearAuditLog();
       toast.success('Журнал аудита успешно очищен');
@@ -344,25 +348,24 @@ export default function AuditHistoryView({
             </button>
           </div>
 
-          {snapshots.length === 0 ? (
-            <div className={`p-12 text-center rounded-2xl border border-dashed ${
-              isLight ? 'border-slate-300 bg-slate-50/50' : 'border-slate-800 bg-slate-900/40'
-            }`}>
-              <Camera className="w-10 h-10 text-slate-400 mx-auto mb-3 opacity-60" />
-              <h3 className="text-sm font-semibold text-ink-secondary">
-                Контрольных точек пока нет
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto mb-4">
-                Создайте снимок текущей конфигурации для возможности безопасного отката или сравнения портов в будущем.
-              </p>
-              <button
-                onClick={() => setIsCreateModalOpen(true)}
-                className="h-9 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Создать первый снимок
-              </button>
+          {loadingSnapshots ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <SkeletonCard lines={3} />
+              <SkeletonCard lines={3} />
+              <SkeletonCard lines={3} />
             </div>
+          ) : snapshots.length === 0 ? (
+            <EmptyState
+              theme={theme}
+              icon={Camera}
+              title="Контрольных точек пока нет"
+              description="Создайте снимок текущей конфигурации для возможности безопасного отката или сравнения портов в будущем."
+              action={{
+                label: 'Создать первый снимок',
+                icon: Plus,
+                onClick: () => setIsCreateModalOpen(true),
+              }}
+            />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {snapshots.map((snap) => (
@@ -507,15 +510,21 @@ export default function AuditHistoryView({
           </div>
 
           {/* Feed List */}
+          {loadingAudit ? (
+            <SkeletonTable rows={6} cols={4} />
+          ) : filteredAuditLogs.length === 0 ? (
+            <EmptyState
+              compact
+              theme={theme}
+              icon={Search}
+              title="Событий аудита не найдено"
+              description="Попробуйте изменить фильтр сущности или поисковый запрос"
+            />
+          ) : (
           <div className={`rounded-2xl border divide-y overflow-hidden ${
             isLight ? 'bg-white border-slate-200 divide-slate-100' : 'bg-slate-900 border-slate-800 divide-slate-800/60'
           }`}>
-            {filteredAuditLogs.length === 0 ? (
-              <div className="p-12 text-center text-xs text-slate-400">
-                Событий аудита по заданному фильтру не найдено
-              </div>
-            ) : (
-              filteredAuditLogs.map((item) => (
+            {filteredAuditLogs.map((item) => (
                 <div key={item.id} className="p-3.5 sm:px-5 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700">
@@ -545,9 +554,9 @@ export default function AuditHistoryView({
                     </div>
                   </div>
                 </div>
-              ))
-            )}
+              ))}
           </div>
+          )}
         </div>
       )}
 

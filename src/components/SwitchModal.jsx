@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import { X, Server, Check, Tag, LayoutGrid, Palette, Sliders, Layers, Activity, ShieldCheck, Sparkles } from 'lucide-react';
 import { SWITCH_TEMPLATES } from '../data/switchTemplates';
 import { SwitchTemplatesModal } from './SwitchTemplatesModal';
@@ -70,6 +71,7 @@ const LAYOUT_OPTIONS = [
 ];
 
 export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark' }) {
+  const confirm = useConfirm();
   if (!isOpen) return null;
 
   const isEditing = Boolean(switchData?.id);
@@ -235,10 +237,10 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
     ? SWITCH_TEMPLATES.filter(t => t.vendor.toLowerCase() === formData.vendor.toLowerCase())
     : (VENDOR_MODELS[formData.vendor] || []);
 
-  const handleSafeClose = () => {
+  const handleSafeClose = async () => {
     const isDirty = formData.name !== (switchData?.name || '') || formData.ip !== (switchData?.ip || '');
     if (isDirty) {
-      if (!window.confirm('В форме есть несохраненные данные. Закрыть окно без сохранения?')) return;
+      if (!(await confirm({ title: 'Несохраненные изменения', message: 'В форме есть несохраненные данные. Закрыть окно без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
     }
     onClose();
   };

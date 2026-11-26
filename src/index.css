@@ -191,12 +191,14 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-default);
     color: var(--text-primary);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
 
   .ui-card-subtle {
     background-color: var(--bg-surface-subtle);
     border: 1px solid var(--border-default);
     color: var(--text-primary);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
 
   .ui-modal {
@@ -375,7 +377,54 @@
 }
 
 .animate-pop-in {
-  animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Dropdown & Popover enter animation */
+@keyframes dropdownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdownIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toast slide-in animation */
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateX(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Skeleton shimmer animation */
+@keyframes skeletonPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: var(--bg-surface-hover);
+  animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 
 /* Light & Dark Theme Custom Scrollbars */

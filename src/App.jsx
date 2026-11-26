@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
+import { useConfirm } from './context/ConfirmContext';
 import { useEventPulse } from './hooks/useEventPulse';
 import { api } from './api';
 import { Header } from './components/Header';
@@ -22,6 +23,7 @@ import { runNetworkAudit } from './utils/networkAudit';
 import { downloadCsv } from './utils/exportUtils';
 import { Server, Plus, HardDrive, RefreshCw, Layers, Cable, Globe, MapPin, Activity, Wrench, BookOpen, Factory, BookMarked, AlertTriangle, Download, Search } from 'lucide-react';
 import { EmptyState } from './components/EmptyState';
+import { SkeletonCard } from './components/Skeleton';
 
 // Code-splitting for heavy tab views:
 const RackView = lazy(() => import('./components/RackView').then(m => ({ default: m.RackView })));
@@ -62,6 +64,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { useAuth } from './context/AuthContext';
 
 export default function App() {
+  const confirm = useConfirm();
   const { canEdit, isAdmin, role } = useAuth();
   const toast = useToast();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -695,7 +698,7 @@ export default function App() {
 
   const handleDeleteSwitch = async (id) => {
     const sw = switches.find(s => s.id === id);
-    if (!window.confirm(`Вы действительно хотите удалить коммутатор "${sw?.name || id}"?`)) return;
+    if (!(await confirm({ title: 'Удаление', message: `Вы действительно хотите удалить коммутатор "${sw?.name || id}"?`, confirmText: 'Удалить', variant: 'danger' }))) return;
 
     try {
       await api.deleteSwitch(id);
@@ -781,7 +784,7 @@ export default function App() {
 
   const handleDeletePatchPanel = async (id) => {
     const pp = patchPanels.find(p => p.id === id);
-    if (!window.confirm(`Удалить патч-панель "${pp?.name || id}"?`)) return;
+    if (!(await confirm({ title: 'Удаление', message: `Удалить патч-панель "${pp?.name || id}"?`, confirmText: 'Удалить', variant: 'danger' }))) return;
 
     try {
       await api.deletePatchPanel(id);
@@ -1204,10 +1207,7 @@ export default function App() {
               </div>
 
               {loading ? (
-                <div className="p-8 text-center text-slate-400 flex flex-col items-center gap-2">
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                  <span className="text-xs">Загрузка данных...</span>
-                </div>
+                <div className="space-y-3"><SkeletonCard lines={2} /><SkeletonCard lines={2} /></div>
               ) : filteredPatchPanels.length === 0 ? (
                 <EmptyState
                   compact
@@ -1289,10 +1289,7 @@ export default function App() {
               </div>
 
               {loading ? (
-                <div className="p-8 text-center text-slate-400 flex flex-col items-center gap-2">
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                  <span className="text-xs">Загрузка данных...</span>
-                </div>
+                <div className="space-y-3"><SkeletonCard lines={2} /><SkeletonCard lines={2} /></div>
               ) : filteredSwitches.length === 0 ? (
                 <EmptyState
                   compact

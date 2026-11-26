@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useToast } from '../context/ToastContext';
 import {
   X,
   Radio,
@@ -29,6 +30,7 @@ export function NetworkDiscoveryModal({
   onAddIpToIpam,
   theme = 'dark'
 }) {
+  const toast = useToast();
   if (!isOpen) return null;
 
   const isLight = theme === 'light';
@@ -149,7 +151,7 @@ export function NetworkDiscoveryModal({
       setAddedSwitchIds(prev => new Set([...prev, device.id]));
       if (onReloadSwitches) onReloadSwitches();
     } catch (err) {
-      alert(`Ошибка добавления коммутатора ${device.ip}: ${err.message}`);
+      toast.error(`Ошибка добавления коммутатора ${device.ip}: ${err.message}`);
     }
   };
 

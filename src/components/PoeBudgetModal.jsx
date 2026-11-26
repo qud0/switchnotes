@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useToast } from '../context/ToastContext';
 import {
   X,
   Zap,
@@ -37,6 +38,7 @@ export function PoeBudgetModal({
   onUpdateSwitch,
   theme = 'dark'
 }) {
+  const toast = useToast();
   if (!isOpen) return null;
 
   const isLight = theme === 'light';
@@ -271,7 +273,7 @@ export function PoeBudgetModal({
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 2500);
     } catch (err) {
-      alert(`Ошибка сохранения: ${err.message}`);
+      toast.error(`Ошибка сохранения: ${err.message}`);
     } finally {
       setIsSaving(false);
     }

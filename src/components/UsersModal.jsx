@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
+import { SkeletonTable } from './Skeleton';
+import { EmptyState } from './EmptyState';
 import { api } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { 
@@ -25,6 +28,7 @@ const ROLE_INFO = {
 };
 
 export default function UsersModal({ isOpen, onClose }) {
+  const confirm = useConfirm();
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -138,7 +142,7 @@ export default function UsersModal({ isOpen, onClose }) {
   };
 
   const handleDeleteUser = async (u) => {
-    if (!window.confirm(`Вы действительно хотите удалить пользователя "${u.username}" (${u.name})?`)) {
+    if (!(await confirm({ title: 'Удаление', message: `Вы действительно хотите удалить пользователя "${u.username}" (${u.name})?`, confirmText: 'Удалить', variant: 'danger' }))) {
       return;
     }
     setError('');
@@ -450,6 +454,16 @@ export default function UsersModal({ isOpen, onClose }) {
 
         {/* Таблица пользователей */}
         <div className="px-6 pb-6 overflow-x-auto">
+          {loading && users.length === 0 ? (
+            <SkeletonTable rows={4} cols={5} />
+          ) : users.length === 0 ? (
+            <EmptyState
+              compact
+              icon={Users}
+              title="Пользователей пока нет"
+              description="Добавьте учётные записи для разграничения доступа"
+            />
+          ) : (
           <div className="rounded-xl border border-slate-800 overflow-hidden">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-800/80 text-xs text-slate-400 border-b border-slate-800">
@@ -529,6 +543,7 @@ export default function UsersModal({ isOpen, onClose }) {
               </tbody>
             </table>
           </div>
+          )}
         </div>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   Cpu,
   Server,
@@ -56,6 +57,7 @@ export function ServersView({
   onSelectSwitch,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   const isLight = theme === 'light';
   const toast = useToast();
 
@@ -311,7 +313,7 @@ export function ServersView({
   };
 
   const handleDeleteServer = async (srv) => {
-    if (!window.confirm(`Удалить сервер "${srv.name}" (${srv.hostname || srv.ip})? Это также удалит связанные виртуальные машины.`)) {
+    if (!(await confirm({ title: 'Удаление', message: `Удалить сервер "${srv.name}" (${srv.hostname || srv.ip})? Это также удалит связанные виртуальные машины.`, confirmText: 'Удалить', variant: 'danger' }))) {
       return;
     }
     try {
@@ -337,7 +339,7 @@ export function ServersView({
   };
 
   const handleDeleteVm = async (srv, vm) => {
-    if (!window.confirm(`Удалить виртуальную машину [${vm.vmid}] "${vm.name}" с узла "${srv.name}"?`)) {
+    if (!(await confirm({ title: 'Удаление', message: `Удалить виртуальную машину [${vm.vmid}] "${vm.name}" с узла "${srv.name}"?`, confirmText: 'Удалить', variant: 'danger' }))) {
       return;
     }
     try {

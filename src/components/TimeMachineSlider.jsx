@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
+import { useToast } from '../context/ToastContext';
 import { 
   History, RotateCcw, Play, ChevronLeft, ChevronRight, 
   Check, AlertTriangle, Clock, User, ArrowRight, X, Sparkles
@@ -13,6 +15,8 @@ export default function TimeMachineSlider({
   onRollbackComplete,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
+  const toast = useToast();
   const [timeline, setTimeline] = useState([]);
   const [selectedIndex, setSelectedIndex] = useState(0); // 0 is live
   const [loading, setLoading] = useState(true);
@@ -85,7 +89,7 @@ export default function TimeMachineSlider({
     const chk = activeCheckpointData.checkpoint;
     if (chk.isLive) return;
 
-    if (!window.confirm(`Вы уверены, что хотите откатить конфигурацию коммутатора к точке «${chk.label}»?`)) {
+    if (!(await confirm({ title: 'Внимание', message: `Вы уверены, что хотите откатить конфигурацию коммутатора к точке «${chk.label}»?`, confirmText: 'Продолжить', variant: 'warning' }))) {
       return;
     }
 
@@ -97,7 +101,7 @@ export default function TimeMachineSlider({
       }
       setSelectedIndex(0);
     } catch (err) {
-      alert(`Ошибка отката: ${err.message}`);
+      toast.error(`Ошибка отката: ${err.message}`);
     } finally {
       setRollbackLoading(false);
     }

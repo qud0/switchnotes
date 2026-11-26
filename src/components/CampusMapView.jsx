@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   Factory,
   Building,
@@ -66,6 +67,7 @@ export default function CampusMapView({
   onNavigateToFloorPlan,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   const isLight = theme === 'light';
   const toast = useToast();
   const containerRef = useRef(null);
@@ -321,7 +323,7 @@ export default function CampusMapView({
   };
 
   const handleDeleteBuilding = async (id) => {
-    if (!window.confirm('Удалить здание с карты завода?')) return;
+    if (!(await confirm({ title: 'Удаление', message: 'Удалить здание с карты завода?', confirmText: 'Удалить', variant: 'danger' }))) return;
     try {
       await api.deleteBuilding(id);
       setSelectedBuildingId(null);

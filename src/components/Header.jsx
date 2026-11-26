@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   Server,
   Cpu,
@@ -86,6 +87,7 @@ export function Header({
   onOpenLoginModal,
   onOpenAdModal
 }) {
+  const confirm = useConfirm();
   const fileInputRef = useRef(null);
   const searchInputRef = useRef(null);
   const tabsContainerRef = useRef(null);
@@ -259,7 +261,7 @@ export function Header({
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (!window.confirm(`Восстановить базу? Это заменит текущие данные (${parsed.switches?.length || 0} коммутаторов).`)) {
+      if (!(await confirm({ title: 'Внимание', message: `Восстановить базу? Это заменит текущие данные (${parsed.switches?.length || 0} коммутаторов).`, confirmText: 'Продолжить', variant: 'warning' }))) {
         return;
       }
       await api.restoreBackup(parsed);

@@ -1,13 +1,15 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import { 
   BookOpen, Plus, Search, Pin, Trash2, Edit3, X, Check,
-  Tag, Calendar, Sparkles, FileText, Code, CheckSquare
+  Tag, Calendar, Sparkles, FileText, Code, CheckSquare, Loader2
 } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { EmptyState } from './EmptyState';
 
 export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' }) {
+  const confirm = useConfirm();
   const isLight = theme === 'light';
   const toast = useToast();
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,6 +37,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
   const [formColor, setFormColor] = useState('#3b82f6');
   const [formPinned, setFormPinned] = useState(false);
   const [formContent, setFormContent] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   const categories = useMemo(() => {
     const set = new Set(['СКС', 'VLAN', 'MikroTik', 'SNR', 'Ubiquiti', 'Регламент']);
@@ -86,7 +89,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
 
   const handleSaveNote = async (e) => {
     e.preventDefault();
-    if (!formTitle.trim()) return;
+    if (isSaving || !formTitle.trim()) return;
 
     const payload = {
       title: formTitle.trim(),
@@ -96,6 +99,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
       content: formContent.trim()
     };
 
+    setIsSaving(true);
     try {
       if (editingNote) {
         await api.updateNote(editingNote.id, payload);
@@ -107,11 +111,13 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
       onReloadNotes();
     } catch (err) {
       toast.error(`Ошибка сохранения заметки: ${err.message}`);
+    } finally {
+      setIsSaving(false);
     }
   };
 
   const handleDeleteNote = async (id, title) => {
-    if (!window.confirm(`Удалить заметку "${title}"?`)) return;
+    if (!(await confirm({ title: 'Удаление', message: `Удалить заметку "${title}"?`, confirmText: 'Удалить', variant: 'danger' }))) return;
     try {
       await api.deleteNote(id);
       toast.success(`Заметка «${title}» удалена`);
@@ -218,7 +224,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
               action={{
                 label: 'Создать заметку',
                 icon: Plus,
-                onClick: handleOpenAddModal
+                onClick: handleOpenNewNote
               }}
             />
           </div>
@@ -300,10 +306,10 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
       {isModalOpen && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn"
-          onClick={(e) => {
+          onClick={async (e) => {
             if (e.target === e.currentTarget) {
               if (formTitle.trim() || formContent.trim()) {
-                if (!window.confirm('В заметке есть несохраненный текст. Закрыть без сохранения?')) return;
+                if (!(await confirm({ title: 'Несохраненные изменения', message: 'В заметке есть несохраненный текст. Закрыть без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
               }
               setIsModalOpen(false);
             }
@@ -320,9 +326,9 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
               </h2>
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   if (formTitle.trim() || formContent.trim()) {
-                    if (!window.confirm('В заметке есть несохраненный текст. Закрыть без сохранения?')) return;
+                    if (!(await confirm({ title: 'Несохраненные изменения', message: 'В заметке есть несохраненный текст. Закрыть без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
                   }
                   setIsModalOpen(false);
                 }}
@@ -435,18 +441,18 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className={`h-9 px-4 rounded-xl font-medium cursor-pointer ${
-                    isLight ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'btn-secondary'
-                  }`}
+                  disabled={isSaving}
+                  className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs cursor-pointer"
                 >
                   Отмена
                 </button>
                 <button
                   type="submit"
-                  className="h-9 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
+                  disabled={isSaving}
+                  className="whitespace-nowrap h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
                 >
-                  <Check className="w-4 h-4" />
-                  <span>Сохранить</span>
+                  {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                  <span>{isSaving ? 'Сохранение...' : 'Сохранить'}</span>
                 </button>
               </div>
             </form>

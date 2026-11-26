@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Globe, Sparkles, MapPin, HardDrive, Shield } from 'lucide-react';
+import { X, Check, Globe, Sparkles, MapPin, HardDrive, Shield, Loader2 } from 'lucide-react';
 import { findNextFreeIp } from '../utils/ipamUtils';
 import { useToast } from '../context/ToastContext';
 
@@ -38,6 +38,8 @@ export function IpamModal({
   const [location, setLocation] = useState('');
   const [connectedTo, setConnectedTo] = useState('');
   const [description, setDescription] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const [ipError, setIpError] = useState('');
 
   useEffect(() => {
     if (allocationData) {
@@ -98,24 +100,31 @@ export function IpamModal({
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSaving) return;
     if (!ip.trim()) {
+      setIpError('Укажите IP-адрес');
       toast.warning('Укажите IP-адрес');
       return;
     }
-
-    onSave({
-      ip: ip.trim(),
-      vlanId: parseInt(vlanId, 10),
-      hostname: hostname.trim(),
-      mac: mac.trim(),
-      type,
-      status,
-      location: location.trim(),
-      connectedTo: connectedTo.trim(),
-      description: description.trim()
-    });
+    setIpError('');
+    setIsSaving(true);
+    try {
+      await onSave({
+        ip: ip.trim(),
+        vlanId: parseInt(vlanId, 10),
+        hostname: hostname.trim(),
+        mac: mac.trim(),
+        type,
+        status,
+        location: location.trim(),
+        connectedTo: connectedTo.trim(),
+        description: description.trim()
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const isLight = theme === 'light';
@@ -330,16 +339,18 @@ export function IpamModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+              disabled={isSaving}
+              className="whitespace-nowrap h-9 px-4 text-xs btn-secondary rounded-xl cursor-pointer"
             >
               Отмена
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer transition-colors"
+              disabled={isSaving}
+              className="whitespace-nowrap h-9 px-5 btn-primary rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
             >
-              <Check className="w-4 h-4" />
-              {allocationData ? 'Сохранить изменения' : 'Выделить IP-адрес'}
+              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+              {isSaving ? 'Сохранение...' : allocationData ? 'Сохранить изменения' : 'Выделить IP-адрес'}
             </button>
           </div>
         </form>

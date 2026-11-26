@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import { X, Plus, Trash2, Edit2, Check, Tag } from 'lucide-react';
 import { api } from '../api';
 
@@ -18,6 +19,7 @@ const PRESET_COLORS = [
 ];
 
 export function VlanModal({ isOpen, onClose, vlans, onVlansUpdated, theme = 'dark' }) {
+  const confirm = useConfirm();
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState({ id: '', name: '', color: '#3b82f6', description: '', subnet: '', gateway: '' });
   const [error, setError] = useState('');
@@ -87,7 +89,7 @@ export function VlanModal({ isOpen, onClose, vlans, onVlansUpdated, theme = 'dar
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm(`Вы уверены, что хотите удалить VLAN ${id}?`)) return;
+    if (!(await confirm({ title: 'Удаление', message: `Вы уверены, что хотите удалить VLAN ${id}?`, confirmText: 'Удалить', variant: 'danger' }))) return;
     try {
       setLoading(true);
       await api.deleteVlan(id);

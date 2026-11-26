@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import { X, Check, Layers, Zap, Info, Link as LinkIcon, Unlink, AlertTriangle, Power, PowerOff, RefreshCw } from 'lucide-react';
 import { checkVlanMismatch } from '../utils/vlanMismatch';
 import { VirtualTdrTester } from './VirtualTdrTester';
@@ -22,6 +23,7 @@ export function PortDrawer({
   onSave,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   if (!isOpen || targetPorts.length === 0) return null;
 
   const isBatch = targetPorts.length > 1;
@@ -99,7 +101,7 @@ export function PortDrawer({
     }
   }, [targetPorts, singlePort]);
 
-  const handleSafeClose = () => {
+  const handleSafeClose = async () => {
     if (singlePort) {
       const isDirty =
         mode !== (singlePort.mode || 'access') ||
@@ -109,7 +111,7 @@ export function PortDrawer({
         speed !== (singlePort.speed || '1G') ||
         poe !== Boolean(singlePort.poe);
       if (isDirty) {
-        if (!window.confirm('В настройках порта есть несохраненные изменения. Закрыть без сохранения?')) return;
+        if (!(await confirm({ title: 'Несохраненные изменения', message: 'В настройках порта есть несохраненные изменения. Закрыть без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
       }
     }
     onClose();

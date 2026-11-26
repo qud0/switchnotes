@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
+import { useToast } from '../context/ToastContext';
 import {
   X,
   Radar,
@@ -31,6 +33,8 @@ export function IpamScannerModal({
   onRefreshIpam,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
+  const toast = useToast();
   const isLight = theme === 'light';
 
   const [subnet, setSubnet] = useState(initialSubnet);
@@ -166,19 +170,19 @@ export function IpamScannerModal({
       }));
 
     if (itemsToImport.length === 0) {
-      alert('Среди выбранных хостов нет записей, готовых для импорта в IPAM');
+      toast.warning('Среди выбранных хостов нет записей, готовых для импорта в IPAM');
       return;
     }
 
     setImporting(true);
     try {
       const res = await api.batchImportDiscoveredHosts(itemsToImport, { updateExisting: true });
-      alert(`Успешно импортировано: ${res.created} новых, обновлено: ${res.updated}`);
+      toast.success(`Успешно импортировано: ${res.created} новых, обновлено: ${res.updated}`);
       if (onRefreshIpam) onRefreshIpam();
       // Remove imported from selection
       setSelectedIps(new Set());
     } catch (err) {
-      alert(`Ошибка импорта: ${err.message}`);
+      toast.error(`Ошибка импорта: ${err.message}`);
     } finally {
       setImporting(false);
     }
@@ -192,22 +196,22 @@ export function IpamScannerModal({
       .map(h => h.ipamEntry.id);
 
     if (zombieIds.length === 0) {
-      alert('Среди выбранных записей нет зомби-записей из IPAM для освобождения');
+      toast.warning('Среди выбранных записей нет зомби-записей из IPAM для освобождения');
       return;
     }
 
-    if (!confirm(`Вы действительно хотите удалить ${zombieIds.length} зомби-записей и освободить эти IP в IPAM?`)) {
+    if (!(await confirm({ title: 'Удаление', message: `Вы действительно хотите удалить ${zombieIds.length} зомби-записей и освободить эти IP в IPAM?`, confirmText: 'Удалить', variant: 'danger' }))) {
       return;
     }
 
     setReleasing(true);
     try {
       const res = await api.batchReleaseZombieIps(zombieIds);
-      alert(`Освобождено IP-адресов: ${res.released}`);
+      toast.success(`Освобождено IP-адресов: ${res.released}`);
       if (onRefreshIpam) onRefreshIpam();
       setSelectedIps(new Set());
     } catch (err) {
-      alert(`Ошибка освобождения IP: ${err.message}`);
+      toast.error(`Ошибка освобождения IP: ${err.message}`);
     } finally {
       setReleasing(false);
     }

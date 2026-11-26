@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   X,
   Terminal,
@@ -46,6 +47,7 @@ export function ConfigBackupModal({
   switchData,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   if (!isOpen || !switchData) return null;
 
   const isLight = theme === 'light';
@@ -200,7 +202,7 @@ export function ConfigBackupModal({
   };
 
   const handleReconcileAccept = async () => {
-    if (!window.confirm('Утвердить текущую работающую конфигурацию коммутатора как новый эталон (Golden Baseline)?')) {
+    if (!(await confirm({ title: 'Подтвердите действие', message: 'Утвердить текущую работающую конфигурацию коммутатора как новый эталон (Golden Baseline)?', confirmText: 'Подтвердить', variant: 'info' }))) {
       return;
     }
     setIsAcceptingDrift(true);
@@ -236,7 +238,7 @@ export function ConfigBackupModal({
       .map(l => l.trim())
       .filter(l => l && !l.startsWith('!') && !l.startsWith('#'));
 
-    if (!window.confirm(`Вы уверены, что хотите выполнить безопасный откат (${commands.length} команд) на ${switchData.name}? Guardrails заблокируют любые попытки удалить IP-адрес управления (${switchData.ip}).`)) {
+    if (!(await confirm({ title: 'Безопасный откат', message: `Вы уверены, что хотите выполнить безопасный откат (${commands.length} команд) на ${switchData.name}? Guardrails заблокируют любые попытки удалить IP-адрес управления (${switchData.ip}).`, confirmText: 'Выполнить откат', variant: 'warning' }))) {
       return;
     }
 
@@ -268,7 +270,7 @@ export function ConfigBackupModal({
 
   const handleApplyRollback = async () => {
     if (!rollbackResult || !rollbackResult.script) return;
-    if (!window.confirm(`Вы уверены, что хотите применить откат конфигурации (${rollbackResult.rollbackCommandsCount} команд) на ${switchData.name} по SSH?`)) {
+    if (!(await confirm({ title: 'Внимание', message: `Вы уверены, что хотите применить откат конфигурации (${rollbackResult.rollbackCommandsCount} команд) на ${switchData.name} по SSH?`, confirmText: 'Продолжить', variant: 'warning' }))) {
       return;
     }
     setIsApplyingRollback(true);
@@ -357,7 +359,7 @@ export function ConfigBackupModal({
 
   // Delete Backup
   const handleDeleteBackup = async (bId) => {
-    if (!window.confirm('Удалить эту ревизию конфигурации?')) return;
+    if (!(await confirm({ title: 'Удаление', message: 'Удалить эту ревизию конфигурации?', confirmText: 'Удалить', variant: 'danger' }))) return;
     try {
       await api.deleteBackup(bId);
       toast.success('Ревизия конфигурации удалена');

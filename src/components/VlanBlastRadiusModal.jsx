@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   X,
   ShieldAlert,
@@ -32,6 +33,7 @@ export default function VlanBlastRadiusModal({
   initialPortId = '',
   onDataChanged
 }) {
+  const confirm = useConfirm();
   if (!isOpen) return null;
 
   const isLight = theme === 'light';
@@ -123,7 +125,7 @@ export default function VlanBlastRadiusModal({
     if (!currentSwitch || !currentPort) return;
 
     if (simulationResult?.riskLevel === 'CRITICAL' && !force) {
-      if (!window.confirm('ВНИМАНИЕ! Симулятор зафиксировал КРИТИЧЕСКИЙ РИСК изоляции сети или потери управления.\nВы уверены, что хотите принудительно применить это изменение?')) {
+      if (!(await confirm({ title: 'Внимание', message: 'ВНИМАНИЕ! Симулятор зафиксировал КРИТИЧЕСКИЙ РИСК изоляции сети или потери управления.\nВы уверены, что хотите принудительно применить это изменение?', confirmText: 'Продолжить', variant: 'warning' }))) {
         return;
       }
     }

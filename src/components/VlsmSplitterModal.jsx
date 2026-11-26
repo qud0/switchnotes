@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   X,
   Scissors,
@@ -55,6 +56,7 @@ export function VlsmSplitterModal({
   onVlanCreated,
   theme = 'dark'
 }) {
+  const confirm = useConfirm();
   if (!isOpen) return null;
 
   const isLight = theme === 'light';
@@ -205,7 +207,7 @@ export function VlsmSplitterModal({
 
   // Batch create all blocks as VLANs
   const handleBatchCreateVlans = async () => {
-    if (!window.confirm(`Вы уверены, что хотите создать ${blocks.length} VLAN в базе данных для всех нарезанных подсетей?`)) {
+    if (!(await confirm({ title: 'Подтвердите действие', message: `Вы уверены, что хотите создать ${blocks.length} VLAN в базе данных для всех нарезанных подсетей?`, confirmText: 'Подтвердить', variant: 'info' }))) {
       return;
     }
 
