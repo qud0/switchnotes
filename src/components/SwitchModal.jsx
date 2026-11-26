@@ -287,6 +287,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
           </div>
           <button
             onClick={handleSafeClose}
+            aria-label="Закрыть"
             className="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />

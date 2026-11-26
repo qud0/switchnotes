@@ -34,3 +34,8 @@ Thumbs.db
 
 # Rust shutdown timer artifacts
 shutdown_timer/
+
+# Playwright
+test-results/
+playwright-report/
+

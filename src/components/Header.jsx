@@ -536,6 +536,7 @@ export function Header({
                 ? 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
                 : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
             }`}
+            data-testid="alerts-btn"
             title={unreadAlertsCount > 0 ? `Журнал алертов: ${unreadAlertsCount} неквитированных инцидентов` : 'Журнал алертов и мониторинга сети'}
           >
             <Bell className={`w-3.5 h-3.5 shrink-0 ${unreadAlertsCount > 0 ? 'text-rose-500 animate-bounce' : 'text-slate-400'}`} />
@@ -576,6 +577,7 @@ export function Header({
                   ? 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
                   : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
               }`}
+              data-testid="tools-menu-btn"
               title="Сетевые инструменты, аудит и траблшутер"
             >
               <Wrench className={`w-3.5 h-3.5 shrink-0 ${toolsMenuOpen ? 'text-white' : 'text-amber-500'}`} />
@@ -979,6 +981,7 @@ export function Header({
             className={`h-9 px-2.5 sm:px-3 rounded-xl text-xs shadow-xs flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
               canEdit ? 'btn-primary' : 'btn-secondary opacity-60'
             }`}
+            data-testid="add-switch-btn"
             title={canEdit ? 'Добавить новый коммутатор' : 'Только для инженера/администратора'}
           >
             <Plus className="w-4 h-4 shrink-0" />
@@ -999,6 +1002,7 @@ export function Header({
                   ? isLight ? 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700' : 'bg-blue-950/40 hover:bg-blue-900/50 border-blue-800/80 text-blue-300'
                   : isLight ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700' : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300'
               }`}
+              data-testid="user-menu-btn"
               title={`Текущий пользователь: ${user ? user.username : 'Гость'}`}
             >
               <User className="w-3.5 h-3.5 shrink-0" />
