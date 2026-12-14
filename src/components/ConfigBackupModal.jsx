@@ -57,6 +57,7 @@ export function ConfigBackupModal({
   const [cliHistory, setCliHistory] = useState([]);
   const [cliOutput, setCliOutput] = useState('');
   const [cliOutputSuccess, setCliOutputSuccess] = useState(true);
+  const [commitConfirmed, setCommitConfirmed] = useState(true);
 
   // Scheduler State
   const [scheduleSettings, setScheduleSettings] = useState(null);
@@ -246,7 +247,9 @@ export function ConfigBackupModal({
         port: sshPort,
         username: sshUser,
         password: sshPassword,
-        command: rollbackResult.script
+        command: rollbackResult.script,
+        commitConfirmed: true,
+        rollbackMinutes: 3
       });
       setRollbackSuccessMsg(`Откат успешно применен на коммутатор! Ответ устройства:\n${res.stdout || res.output || 'Команды успешно выполнены'}`);
       loadBackups();
@@ -426,10 +429,15 @@ export function ConfigBackupModal({
         host: sshHost,
         port: parseInt(sshPort) || 22,
         username: sshUser,
-        password: sshPassword
+        password: sshPassword,
+        commitConfirmed,
+        rollbackMinutes: 3
       });
 
-      setCliOutput(res.output || res.stdout || 'Команда выполнена успешно.');
+      const confirmNote = res.commitConfirmed
+        ? (res.confirmed ? '\n[Commit Confirmed: связь подтверждена, автооткат снят]' : '\n[Commit Confirmed: связь потеряна, активирован автооткат!]')
+        : '';
+      setCliOutput((res.output || res.stdout || 'Команда выполнена успешно.') + confirmNote);
       setCliOutputSuccess(res.success);
       setCliHistory(prev => [
         {
@@ -1491,17 +1499,26 @@ export function ConfigBackupModal({
               </div>
 
               {/* Command Input Form */}
-              <form onSubmit={handleExecuteCli} className="flex gap-2 shrink-0">
-                <div className="relative flex-1">
+              <form onSubmit={handleExecuteCli} className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="relative flex-1 min-w-[260px]">
                   <span className="absolute left-3 top-2.5 font-mono text-slate-500 font-bold text-xs select-none">
                     $
                   </span>
                   <input type="text" value={cliCommand} onChange={(e) => setCliCommand(e.target.value)} placeholder={ switchData.vendor === 'MikroTik' ? 'Введите команду (например: /interface vlan print или /system reboot)' : 'Введите команду (например: show running-config interface gigabitethernet 1/0/1)' } className={`w-full h-9 pl-7 pr-3 rounded-xl border font-mono text-xs transition-all ui-input`} />
                 </div>
+                <label className="flex items-center gap-1.5 px-2.5 h-9 rounded-xl border border-slate-700/60 bg-slate-900/40 text-xs text-slate-300 cursor-pointer select-none whitespace-nowrap" title="Перед выполнением ставит таймер автоотката (3 мин) и снимает его только если свитч отвечает после команды">
+                  <input
+                    type="checkbox"
+                    checked={commitConfirmed}
+                    onChange={(e) => setCommitConfirmed(e.target.checked)}
+                    className="rounded border-slate-600 text-blue-500 focus:ring-blue-500"
+                  />
+                  <span>Commit Confirmed (3м)</span>
+                </label>
                 <button
                   type="submit"
                   disabled={cliRunning || !cliCommand.trim()}
-                  className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-all shrink-0"
+                  className="h-9 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-all shrink-0 whitespace-nowrap"
                 >
                   {cliRunning ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                   <span>{cliRunning ? 'Выполняется...' : 'Отправить'}</span>

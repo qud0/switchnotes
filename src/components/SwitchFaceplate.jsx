@@ -764,6 +764,18 @@ export function SwitchFaceplate({
                 {telemetry.uptime && (
                   <span className="font-mono text-[11px] opacity-90">• Uptime: {telemetry.uptime}</span>
                 )}
+                {telemetry.stp && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border ${
+                      telemetry.stp.isRootBridge
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-slate-500/15 text-slate-300 border-slate-500/30'
+                    }`}
+                    title={`STP Root Bridge: ${telemetry.stp.designatedRootMac} (prio ${telemetry.stp.designatedRootPriority}), TCN: ${telemetry.stp.topChanges || 0}`}
+                  >
+                    {telemetry.stp.isRootBridge ? 'STP ROOT BRIDGE' : `STP Root: ${telemetry.stp.designatedRootMac}`}
+                  </span>
+                )}
               </div>
 
               {telemetry.metrics && (

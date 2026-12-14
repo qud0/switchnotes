@@ -59,6 +59,11 @@ import {
 } from './aiCopilotService.js';
 import { IpamScannerService } from './ipamScannerService.js';
 import { generatePrometheusMetrics } from './prometheusExporter.js';
+import {
+  executeWithCommitConfirmed,
+  generateRollbackArmCommand,
+  generateRollbackCancelCommand
+} from './commitConfirmedService.js';
 
 const ipamScannerService = new IpamScannerService(storage);
 
@@ -798,7 +803,7 @@ app.post('/api/switches/:id/execute-cli', requireRole('admin'), async (req, res)
     const sw = storage.getSwitchById(req.params.id);
     if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
 
-    const { command, host, port, username, password, timeout } = req.body;
+    const { command, host, port, username, password, timeout, commitConfirmed = false, rollbackMinutes = 3 } = req.body;
     const targetHost = host || sw.ip;
     if (!targetHost) {
       return res.status(400).json({ error: 'У коммутатора не указан IP-адрес' });
@@ -808,15 +813,23 @@ app.post('/api/switches/:id/execute-cli', requireRole('admin'), async (req, res)
     }
 
     try {
-      const result = await executeSshCommand({
-        host: targetHost,
-        port: port || 22,
-        username: username || 'admin',
-        password: password || '',
-        vendor: sw.vendor,
-        command,
-        timeout: timeout || 15000
-      });
+      const result = commitConfirmed
+        ? await executeWithCommitConfirmed({
+            switchItem: sw,
+            command,
+            sshParams: { host: targetHost, port: port || 22, username: username || 'admin', password: password || '', timeout: timeout || 15000 },
+            rollbackMinutes,
+            storage
+          })
+        : await executeSshCommand({
+            host: targetHost,
+            port: port || 22,
+            username: username || 'admin',
+            password: password || '',
+            vendor: sw.vendor,
+            command,
+            timeout: timeout || 15000
+          });
       res.json(result);
     } catch (sshErr) {
       // Имитация ответа для оффлайн/тестового режима без физического SSH
@@ -834,6 +847,10 @@ app.post('/api/switches/:id/execute-cli', requireRole('admin'), async (req, res)
         exitCode: 0,
         output: mockOutput,
         simulated: true,
+        commitConfirmed: Boolean(commitConfirmed),
+        confirmed: Boolean(commitConfirmed),
+        armCommand: commitConfirmed ? generateRollbackArmCommand(sw.vendor, rollbackMinutes) : undefined,
+        cancelCommand: commitConfirmed ? generateRollbackCancelCommand(sw.vendor) : undefined,
         note: `Коммутатор по адресу ${targetHost} недоступен по SSH (${sshErr.message}), сформирован локальный отчет.`
       });
     }
@@ -1598,6 +1615,15 @@ app.get('/api/monitoring/events', (req, res) => {
   }
 });
 
+// Active Root Cause Correlations
+app.get('/api/monitoring/root-causes', (req, res) => {
+  try {
+    res.json({ rootCauses: snmpMonitorDaemon.getActiveRootCauses() });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Real-time alerts list
 app.get('/api/monitoring/alerts', (req, res) => {
   try {
@@ -2345,7 +2371,9 @@ app.post('/api/switches/:id/ports/provision-apply', requireRole('admin'), async 
       applyToSwitch = false, 
       applyToDb = true, 
       portUpdate = {},
-      credentials = {} 
+      credentials = {},
+      commitConfirmed = false,
+      rollbackMinutes = 3
     } = req.body;
 
     let sshResult = null;
@@ -2357,15 +2385,23 @@ app.post('/api/switches/:id/ports/provision-apply', requireRole('admin'), async 
       const sshPass = credentials.password || '';
 
       try {
-        sshResult = await executeSshCommand({
-          host: sshHost,
-          port: sshPort,
-          username: sshUser,
-          password: sshPass,
-          vendor: sw.vendor,
-          command: script,
-          timeout: 8000
-        });
+        sshResult = commitConfirmed
+          ? await executeWithCommitConfirmed({
+              switchItem: sw,
+              command: script,
+              sshParams: { host: sshHost, port: sshPort, username: sshUser, password: sshPass, timeout: 8000 },
+              rollbackMinutes,
+              storage
+            })
+          : await executeSshCommand({
+              host: sshHost,
+              port: sshPort,
+              username: sshUser,
+              password: sshPass,
+              vendor: sw.vendor,
+              command: script,
+              timeout: 8000
+            });
       } catch (sshErr) {
         sshResult = { success: false, error: sshErr.message };
       }

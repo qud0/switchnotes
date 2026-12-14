@@ -91,6 +91,39 @@ export function parseSyslogMessage(raw, remoteIp = '0.0.0.0') {
     };
   }
 
+  // %STP-5-ROOT_CHANGE / %SPANTREE-5-ROOTCHANGE / %MSTP-5-TOPOLOGY_CHANGE
+  const snrStpRootMatch = body.match(/%(?:STP|MSTP|SPANTREE)-[0-7]-(?:ROOT_?CHANGE|NEW_?ROOT)[^:]*:\s*(.*)/i);
+  if (snrStpRootMatch) {
+    return {
+      vendor: 'snr',
+      type: 'stp_root_change',
+      severity: 'critical',
+      title: `Смена STP Root Bridge (SNR)`,
+      desc: snrStpRootMatch[1].trim(),
+      remoteIp,
+      raw: cleanStr,
+      timestamp: new Date().toISOString()
+    };
+  }
+
+  const snrStpTcnMatch = body.match(/%(?:STP|MSTP|SPANTREE)-[0-7]-TOPOLOGY_?CHANGE[^:]*:\s*(?:.*?(?:port|interface)\s+([A-Za-z]+(?:\d+\/\d+\/(\d+)|\d+\/(\d+)|(\d+))))?/i);
+  if (snrStpTcnMatch) {
+    const fullPortName = snrStpTcnMatch[1] || null;
+    const portNum = Number.parseInt(snrStpTcnMatch[2] || snrStpTcnMatch[3] || snrStpTcnMatch[4], 10) || null;
+    return {
+      vendor: 'snr',
+      type: 'stp_change',
+      severity: 'warning',
+      title: fullPortName ? `STP Topology Change: ${fullPortName}` : `STP Topology Change (SNR)`,
+      portName: fullPortName,
+      portNum,
+      desc: body,
+      remoteIp,
+      raw: cleanStr,
+      timestamp: new Date().toISOString()
+    };
+  }
+
   // =========================================================================
   // 2. MikroTik RouterOS Patterns
   // =========================================================================
@@ -111,6 +144,21 @@ export function parseSyslogMessage(raw, remoteIp = '0.0.0.0') {
       portName,
       portNum,
       state,
+      remoteIp,
+      raw: cleanStr,
+      timestamp: new Date().toISOString()
+    };
+  }
+
+  // stp,info/warning root bridge changed
+  const mtStpRootMatch = body.match(/stp,(?:info|warning).*root\s+(?:bridge\s+)?changed(.*)/i);
+  if (mtStpRootMatch) {
+    return {
+      vendor: 'mikrotik',
+      type: 'stp_root_change',
+      severity: 'critical',
+      title: `Смена STP Root Bridge (MikroTik)`,
+      desc: body,
       remoteIp,
       raw: cleanStr,
       timestamp: new Date().toISOString()

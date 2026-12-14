@@ -11,6 +11,7 @@ import http from 'http';
 import https from 'https';
 import dgram from 'dgram';
 import { pollSwitchTelemetry, calculateUtilizationPct, generateFallbackTelemetry } from './snmpPoller.js';
+import { correlateOutages } from './rootCauseCorrelator.js';
 
 async function mapConcurrent(items, limit, fn) {
   const results = [];
@@ -41,6 +42,10 @@ class SnmpMonitorDaemon {
     this.previousSwitchOnline = new Map();
     // switchId -> latest full telemetry snapshot
     this.latestTelemetryMap = new Map();
+    // switchId -> { designatedRootMac, designatedRootPriority, topChanges, isRootBridge }
+    this.previousStpState = new Map();
+    // Active correlated root-cause outages
+    this.activeRootCauses = [];
   }
 
   init(storage) {
@@ -77,6 +82,7 @@ class SnmpMonitorDaemon {
     if (!this.storage) return;
     const switches = this.storage.getSwitches() || [];
     const notifSettings = this.storage.getNotificationSettings();
+    const newlyDownSwitches = [];
 
     await mapConcurrent(switches, 6, async (sw) => {
       try {
@@ -90,15 +96,7 @@ class SnmpMonitorDaemon {
 
         if (prevOnline !== undefined) {
           if (prevOnline === true && !isOnline && notifSettings.alertOnSwitchDown !== false) {
-            const alert = this.storage.addAlert({
-              level: 'critical',
-              type: 'switch_down',
-              switchId: sw.id,
-              title: `АВАРИЯ: Коммутатор ${sw.name} недоступен`,
-              message: `Коммутатор ${sw.name} (${sw.ip || 'DHCP'}) перестал отвечать на сетевой опрос и ICMP Ping!`,
-              timestamp: new Date().toISOString()
-            });
-            this.sendNotification(alert, notifSettings);
+            newlyDownSwitches.push(sw);
           } else if (prevOnline === false && isOnline && notifSettings.alertOnSwitchDown !== false) {
             const alert = this.storage.addAlert({
               level: 'info',
@@ -112,6 +110,39 @@ class SnmpMonitorDaemon {
           }
         }
         this.previousSwitchOnline.set(sw.id, isOnline);
+
+        if (isOnline && telemetry && telemetry.stp) {
+          const prevStp = this.previousStpState.get(sw.id);
+          const curStp = telemetry.stp;
+          if (prevStp) {
+            if (prevStp.designatedRootMac && curStp.designatedRootMac && prevStp.designatedRootMac !== curStp.designatedRootMac) {
+              const alert = this.storage.addAlert({
+                level: 'critical',
+                type: 'stp_root_change',
+                switchId: sw.id,
+                switchName: sw.name,
+                title: `Смена STP Root Bridge: ${sw.name}`,
+                message: `Root Bridge изменился с ${prevStp.designatedRootMac} на ${curStp.designatedRootMac} (prio ${curStp.designatedRootPriority}). Возможен перехват корня.`,
+                timestamp: new Date().toISOString()
+              });
+              this.sendNotification(alert, notifSettings);
+            }
+            const tcnDelta = (curStp.topChanges || 0) - (prevStp.topChanges || 0);
+            if (tcnDelta >= 3) {
+              const alert = this.storage.addAlert({
+                level: 'warning',
+                type: 'stp_tcn_storm',
+                switchId: sw.id,
+                switchName: sw.name,
+                title: `STP TCN-шторм: ${sw.name}`,
+                message: `Зафиксировано +${tcnDelta} изменений топологии STP за один цикл опроса.`,
+                timestamp: new Date().toISOString()
+              });
+              this.sendNotification(alert, notifSettings);
+            }
+          }
+          this.previousStpState.set(sw.id, { ...curStp });
+        }
 
         if (!isOnline || !telemetry || !telemetry.ports) return;
 
@@ -195,6 +226,43 @@ class SnmpMonitorDaemon {
         // Ошибка опроса конкретного свитча не должна прерывать цикл
       }
     });
+
+    // Root Cause Correlation for offline switches
+    const correlation = correlateOutages(switches, this.previousSwitchOnline, this.latestTelemetryMap, newlyDownSwitches);
+    this.activeRootCauses = correlation.rootCauses;
+
+    if (notifSettings.alertOnSwitchDown !== false) {
+      for (const rc of correlation.rootCauses) {
+        const alert = this.storage.addAlert({
+          level: 'critical',
+          type: 'root_cause_outage',
+          switchId: rc.switchId,
+          switchName: rc.switchName,
+          affectedSwitchIds: rc.affectedSwitchIds,
+          title: `ROOT CAUSE: Упал ${rc.switchName} (отрезано узлов: ${rc.affectedCount})`,
+          message: `Первопричина: ${rc.switchName} (${rc.switchIp || 'DHCP'}). Подавлены каскадные алерты для: ${rc.affectedSwitchNames.join(', ')}.`,
+          timestamp: new Date().toISOString()
+        });
+        this.sendNotification(alert, notifSettings);
+      }
+
+      for (const sw of newlyDownSwitches) {
+        if (!correlation.standaloneDownIds.has(sw.id)) continue;
+        const alert = this.storage.addAlert({
+          level: 'critical',
+          type: 'switch_down',
+          switchId: sw.id,
+          title: `АВАРИЯ: Коммутатор ${sw.name} недоступен`,
+          message: `Коммутатор ${sw.name} (${sw.ip || 'DHCP'}) перестал отвечать на сетевой опрос и ICMP Ping!`,
+          timestamp: new Date().toISOString()
+        });
+        this.sendNotification(alert, notifSettings);
+      }
+    }
+  }
+
+  getActiveRootCauses() {
+    return this.activeRootCauses || [];
   }
 
   /**

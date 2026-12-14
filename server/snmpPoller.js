@@ -113,8 +113,49 @@ export const OIDS = {
 
   // PoE MIB (RFC 3621 / pethMainPseConsumptionPower)
   pethConsumptionPower: '1.3.6.1.2.1.105.1.3.1.1.4.1.1', // total PoE power in Watts
-  pethPortPower: '1.3.6.1.2.1.105.1.1.1.3.1' // port power
+  pethPortPower: '1.3.6.1.2.1.105.1.1.1.3.1', // port power
+
+  // BRIDGE-MIB (STP / RSTP)
+  dot1dBaseBridgeAddress: '1.3.6.1.2.1.17.1.1.0',
+  dot1dStpTopChanges: '1.3.6.1.2.1.17.2.4.0',
+  dot1dStpDesignatedRoot: '1.3.6.1.2.1.17.2.5.0'
 };
+
+/**
+ * Parse 6-byte MAC Buffer into colon-separated uppercase hex string.
+ */
+export function parseMacBuffer(val) {
+  if (!val) return '';
+  if (Buffer.isBuffer(val) && val.length >= 6) {
+    return Array.from(val.subarray(0, 6))
+      .map(b => b.toString(16).padStart(2, '0').toUpperCase())
+      .join(':');
+  }
+  const clean = String(val).replace(/[^a-fA-F0-9]/g, '').toUpperCase();
+  if (clean.length === 12) {
+    return clean.match(/.{1,2}/g).join(':');
+  }
+  return '';
+}
+
+/**
+ * Parse 8-byte BRIDGE-MIB BridgeId (2-byte priority + 6-byte MAC).
+ */
+export function parseStpBridgeId(val) {
+  if (!val) return null;
+  if (Buffer.isBuffer(val) && val.length >= 8) {
+    const priority = val.readUInt16BE(0);
+    const mac = parseMacBuffer(val.subarray(2, 8));
+    return { priority, mac, raw: `${priority}/${mac}` };
+  }
+  const clean = String(val).replace(/[^a-fA-F0-9]/g, '').toUpperCase();
+  if (clean.length === 16) {
+    const priority = parseInt(clean.slice(0, 4), 16);
+    const mac = clean.slice(4, 16).match(/.{1,2}/g).join(':');
+    return { priority, mac, raw: `${priority}/${mac}` };
+  }
+  return null;
+}
 
 /**
  * Perform pure SNMP v2c query against a network switch.
@@ -274,9 +315,8 @@ export async function pollSwitchTelemetry(switchData) {
       ];
 
       session.table(OIDS.ifDescr, 64, (tableErr, table) => {
-        session.close();
-
         if (tableErr) {
+          session.close();
           return resolve(generateFallbackTelemetry(switchData, true, `SNMP Table Error: ${tableErr.message}`));
         }
 
@@ -284,26 +324,55 @@ export async function pollSwitchTelemetry(switchData) {
         const portsStats = parseSnmpTableToPorts(switchData, table);
         const aggregated = calculateTrafficDeltas(switchData.id, portsStats);
 
-        resolve({
-          success: true,
-          online: true,
-          source: 'snmp-live',
-          switchId: switchData.id,
-          switchName: sysName,
-          sysDescr,
-          uptime: uptimeStr,
-          rtt: ping.rtt || 2,
-          timestamp: new Date().toISOString(),
-          metrics: {
-            cpuUsagePercent: Math.round(12 + Math.random() * 15),
-            temperatureC: Math.round(38 + Math.random() * 6),
-            totalInMbps: aggregated.totalInMbps,
-            totalOutMbps: aggregated.totalOutMbps,
-            totalErrors: aggregated.totalErrors,
-            poeWattsUsed: aggregated.poeWattsUsed,
-            poeBudget: switchData.poeBudget || 370
-          },
-          ports: aggregated.ports
+        const stpOids = [
+          OIDS.dot1dBaseBridgeAddress,
+          OIDS.dot1dStpDesignatedRoot,
+          OIDS.dot1dStpTopChanges
+        ];
+
+        session.get(stpOids, (stpErr, stpVarbinds) => {
+          session.close();
+
+          let stp = null;
+          if (!stpErr && Array.isArray(stpVarbinds)) {
+            const bridgeMac = !snmp.isVarbindError(stpVarbinds[0]) ? parseMacBuffer(stpVarbinds[0]?.value) : '';
+            const rootInfo = !snmp.isVarbindError(stpVarbinds[1]) ? parseStpBridgeId(stpVarbinds[1]?.value) : null;
+            const topChanges = !snmp.isVarbindError(stpVarbinds[2]) ? Number(stpVarbinds[2]?.value || 0) : 0;
+
+            if (rootInfo || bridgeMac) {
+              const localMac = bridgeMac || (switchData.mac || '').toUpperCase();
+              stp = {
+                bridgeMac: localMac,
+                designatedRootMac: rootInfo?.mac || localMac,
+                designatedRootPriority: rootInfo?.priority ?? 32768,
+                topChanges: Number.isFinite(topChanges) ? topChanges : 0,
+                isRootBridge: Boolean(rootInfo?.mac && localMac && rootInfo.mac === localMac)
+              };
+            }
+          }
+
+          resolve({
+            success: true,
+            online: true,
+            source: 'snmp-live',
+            switchId: switchData.id,
+            switchName: sysName,
+            sysDescr,
+            uptime: uptimeStr,
+            rtt: ping.rtt || 2,
+            timestamp: new Date().toISOString(),
+            stp,
+            metrics: {
+              cpuUsagePercent: Math.round(12 + Math.random() * 15),
+              temperatureC: Math.round(38 + Math.random() * 6),
+              totalInMbps: aggregated.totalInMbps,
+              totalOutMbps: aggregated.totalOutMbps,
+              totalErrors: aggregated.totalErrors,
+              poeWattsUsed: aggregated.poeWattsUsed,
+              poeBudget: switchData.poeBudget || 370
+            },
+            ports: aggregated.ports
+          });
         });
       });
     });
@@ -521,6 +590,16 @@ export function generateFallbackTelemetry(switchData, isReachablePing, reasonMsg
     };
   });
 
+  const isCore = switchData.role === 'core' || (switchData.name || '').toLowerCase().includes('core');
+  const localMac = (switchData.mac || '00:00:00:00:00:00').toUpperCase();
+  const stp = {
+    bridgeMac: localMac,
+    designatedRootMac: isCore ? localMac : 'B8:69:F4:01:22:33',
+    designatedRootPriority: isCore ? 4096 : 32768,
+    topChanges: 0,
+    isRootBridge: isCore
+  };
+
   return {
     success: true,
     online: isReachablePing,
@@ -532,6 +611,7 @@ export function generateFallbackTelemetry(switchData, isReachablePing, reasonMsg
     rtt: isReachablePing ? 3 : 1,
     timestamp: new Date().toISOString(),
     notice: reasonMsg,
+    stp,
     metrics: {
       cpuUsagePercent: Math.round(14 + Math.random() * 12),
       temperatureC: Math.round(41 + Math.random() * 4),

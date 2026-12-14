@@ -791,6 +791,9 @@ export function AlertsModal({
                       <option value="link_down">Линк DOWN (Critical)</option>
                       <option value="link_up">Линк UP (Info)</option>
                       <option value="loop_detect">STP Loop Detect (Critical)</option>
+                      <option value="stp_root_change">Смена STP Root Bridge (Critical)</option>
+                      <option value="stp_tcn_storm">STP TCN-шторм (Warning)</option>
+                      <option value="root_cause_outage">Root Cause Outage (Critical)</option>
                     </select>
                   </div>
                 </div>
