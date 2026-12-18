@@ -1,8 +1,10 @@
 import React from 'react';
 import { Server, MapPin, Zap, Link as LinkIcon, AlertTriangle, Terminal, Wrench, ShieldAlert } from 'lucide-react';
 import { checkVlanMismatch } from '../utils/vlanMismatch';
+import { getSwitchMiniImage } from '../utils/switchImages';
 
 export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect, onOpenWebSsh, onOpenTroubleshoot, onOpenPoeModal, onOpenBlastRadiusModal, theme = 'dark' }) {
+  const miniImage = getSwitchMiniImage(switchItem);
   const ports = switchItem.ports || [];
   const accessCount = ports.filter(p => p.mode === 'access').length;
   const trunkCount = ports.filter(p => p.mode === 'trunk').length;
@@ -164,6 +166,18 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
         <div className="flex items-center gap-1.5 mt-2.5 text-xs text-slate-500 truncate">
           <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span className="truncate">{switchItem.location}</span>
+        </div>
+      )}
+
+      {/* Mini faceplate preview */}
+      {miniImage && (
+        <div className="mt-2.5">
+          <img
+            src={miniImage}
+            alt={`${switchItem.vendor || ''} ${switchItem.model || switchItem.name}`.trim()}
+            loading="lazy"
+            className="h-9 w-auto max-w-full object-contain rounded-[4px] drop-shadow-xs select-none"
+          />
         </div>
       )}
 

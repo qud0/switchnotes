@@ -9,6 +9,7 @@ import { SnmpSyncModal } from './SnmpSyncModal';
 import DockableConsole from './DockableConsole';
 import TimeMachineSlider from './TimeMachineSlider';
 import { checkVlanMismatch } from '../utils/vlanMismatch';
+import { getSwitchMiniImage } from '../utils/switchImages';
 import {
   Server,
   Shield,
@@ -527,13 +528,27 @@ export function SwitchFaceplate({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Switch Info */}
           <div className="flex items-start gap-4">
-            <div className={`p-3 rounded-xl border shrink-0 ${
-              isLight
-                ? 'bg-blue-50 border-blue-200 text-blue-600'
-                : 'bg-linear-to-br from-blue-600/20 to-purple-600/20 border-blue-500/30 text-blue-400'
-            }`}>
-              <Server className="w-7 h-7" />
-            </div>
+            {getSwitchMiniImage(switchData) ? (
+              <div className={`px-2 py-1.5 rounded-lg border shrink-0 flex items-center justify-center ${
+                isLight
+                  ? 'bg-slate-50 border-slate-200'
+                  : 'bg-slate-900/70 border-slate-700/70'
+              }`}>
+                <img
+                  src={getSwitchMiniImage(switchData)}
+                  alt={`${switchData.vendor || ''} ${switchData.model || switchData.name}`.trim()}
+                  className="h-10 w-auto max-w-[205px] object-contain rounded-[3px] select-none"
+                />
+              </div>
+            ) : (
+              <div className={`p-3 rounded-xl border shrink-0 ${
+                isLight
+                  ? 'bg-blue-50 border-blue-200 text-blue-600'
+                  : 'bg-linear-to-br from-blue-600/20 to-purple-600/20 border-blue-500/30 text-blue-400'
+              }`}>
+                <Server className="w-7 h-7" />
+              </div>
+            )}
             <div>
               <div className="flex items-center gap-3 flex-wrap">
                 <h1 className="text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
