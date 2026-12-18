@@ -464,29 +464,15 @@ export function PortItem({
             )}
           </div>
         ) : (
-          /* RJ-45 UniFi-style Recessed Graphite Jack with 8 Muted Metallic Pins */
+          /* RJ-45 UniFi-style Recessed Graphite Jack — pixel-exact SVG (integer grid, no duplicate gradient IDs) */
           <div
-            className={`w-10 h-8 rounded-[3px] border flex flex-col items-center justify-between px-1 pt-0 pb-[2px] relative transition-colors shadow-inner ${
-              isTrunk && !isClassic
-                ? (faceplateTheme === 'neon'
-                    ? 'trunk-stripes-neon'
-                    : isLight && faceplateTheme !== 'noc'
-                    ? 'trunk-stripes-light'
-                    : 'trunk-stripes')
-                : ''
-            }`}
+            className="relative w-10 h-8 shrink-0 rounded-[3px] border overflow-hidden"
             style={{
-              background: isDisabled
-                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
-                : isClassic
-                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
-                : faceplateTheme === 'noc'
+              background: faceplateTheme === 'noc'
                 ? 'linear-gradient(180deg, #0b1120 0%, #040712 100%)'
                 : faceplateTheme === 'neon'
                 ? 'linear-gradient(180deg, #0f1f3d 0%, #070f22 100%)'
-                : faceplateTheme === 'vendor'
-                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
-                : `linear-gradient(180deg, #1e293b 0%, ${accentColor}30 100%)`,
+                : 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
               borderColor: isDisabled
                 ? '#334155'
                 : isClassic
@@ -494,45 +480,51 @@ export function PortItem({
                 : faceplateTheme === 'noc'
                 ? '#1e293b'
                 : faceplateTheme === 'neon'
-                ? '#06b6d499'
+                ? '#06b6d4'
                 : faceplateTheme === 'vendor'
                 ? '#475569'
-                : `${accentColor}88`
+                : accentColor
             }}
           >
-            {/* Top Latch Cutout (Recessed Tab Slot) */}
-            <div className="w-3.5 h-1 rounded-b-[2px] bg-[#020617] shrink-0" />
-
-            {/* 8 Muted Metallic Gold Contact Pins */}
-            <div className="w-full flex justify-between px-0.5">
-              {[...Array(8)].map((_, i) => (
-                <div
+            <svg
+              width="40"
+              height="32"
+              viewBox="0 0 40 32"
+              xmlns="http://www.w3.org/2000/svg"
+              className="block w-full h-full"
+              aria-hidden="true"
+            >
+              {/* Top latch cutout (centered: 13 + 14 + 13 = 40) */}
+              <path d="M13 0 H27 V4 Q27 5 26 5 H14 Q13 5 13 4 Z" fill="#020617" />
+              {/* 8 evenly-spaced contact pins (width=2, gap=2, x=5..33, centered: 5+30+5=40) */}
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <rect
                   key={i}
-                  className="w-[2px] h-2 rounded-[1px]"
-                  style={{
-                    backgroundColor: (isDisabled || isInactive) ? '#64748b' : '#c7a455',
-                    opacity: (isDisabled || isInactive) ? 0.55 : 0.95,
-                    boxShadow: !isClassic && !isDisabled && isLinkUp ? '0 0 2px rgba(199,164,85,0.5)' : 'none'
-                  }}
+                  x={5 + i * 4}
+                  y={11}
+                  width={2}
+                  height={9}
+                  shapeRendering="crispEdges"
+                  fill={(isDisabled || isInactive) ? '#64748b' : '#c7a455'}
+                  fillOpacity={(isDisabled || isInactive) ? 0.55 : 0.95}
                 />
               ))}
-            </div>
-
-            {/* Bottom Stepped Connector Lip */}
-            <div
-              className={`w-4 h-[3px] rounded-t-[2px] shrink-0 ${
-                faceplateTheme === 'neon'
-                  ? 'bg-cyan-500/40'
-                  : 'bg-[#334155]'
-              }`}
-              style={{
-                backgroundColor: faceplateTheme === 'vendor' && isLinkUp ? `${accentColor}99` : undefined
-              }}
-            />
+              {/* Bottom stepped lip (centered: 12 + 16 + 12 = 40) */}
+              <path
+                d="M12 32 V28 Q12 27 13 27 H27 Q28 27 28 28 V32 Z"
+                fill={
+                  faceplateTheme === 'neon'
+                    ? 'rgba(6,182,212,0.4)'
+                    : faceplateTheme === 'vendor' && isLinkUp
+                    ? accentColor
+                    : '#334155'
+                }
+              />
+            </svg>
 
             {/* RJ-45 Disabled (Shutdown) Overlay */}
             {isDisabled && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-[3px] z-10">
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 z-10">
                 <span className={`text-[9.5px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
                   OFF
                 </span>
