@@ -195,7 +195,7 @@ export function ConfigDriftRadarModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-md animate-fade-in select-none">
       <div
         className={`w-full max-w-6xl max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden transition-all ${
           isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
@@ -206,7 +206,7 @@ export function ConfigDriftRadarModal({
           isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-600 flex items-center justify-center text-slate-900 dark:text-white shadow-md shrink-0">
               <ShieldAlert className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -360,7 +360,7 @@ export function ConfigDriftRadarModal({
             <button
               onClick={handleScanAll}
               disabled={isScanningAll}
-              className="h-8 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer transition-all text-xs"
+              className="h-8 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold flex items-center gap-1.5 shadow-md cursor-pointer transition-all text-xs"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isScanningAll ? 'animate-spin' : ''}`} />
               <span>{isScanningAll ? 'Сканирование сети...' : 'Сканировать всю сеть'}</span>
@@ -371,7 +371,7 @@ export function ConfigDriftRadarModal({
               <button
                 onClick={handleBatchRollback}
                 disabled={isRollingBackAll}
-                className="h-8 px-3 rounded-xl bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 disabled:opacity-50 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer transition-all text-xs"
+                className="h-8 px-3 rounded-xl bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 disabled:opacity-50 text-slate-900 dark:text-white font-semibold flex items-center gap-1.5 shadow-md cursor-pointer transition-all text-xs"
                 title="Откатить все свитчи с безопасными Guardrails командами в 1 клик"
               >
                 <RotateCcw className={`w-3.5 h-3.5 ${isRollingBackAll ? 'animate-spin' : ''}`} />
@@ -392,7 +392,7 @@ export function ConfigDriftRadarModal({
             <div className={`p-12 text-center rounded-2xl border flex flex-col items-center gap-3 ${
               isLight ? 'bg-emerald-50/50 border-emerald-200' : 'bg-emerald-950/15 border-emerald-500/30'
             }`}>
-              <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/20">
+              <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <h4 className="text-base font-bold text-ink">
@@ -438,7 +438,7 @@ export function ConfigDriftRadarModal({
                           <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20 font-semibold">
                             {item.ip}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                             {item.vendor} {item.model}
                           </span>
                         </div>
@@ -497,9 +497,9 @@ export function ConfigDriftRadarModal({
 
                   {/* Expanded Body: Diff & Rollback Script */}
                   {isExpanded && (
-                    <div className="border-t border-slate-800 p-3 bg-slate-950/90 space-y-3">
+                    <div className="border-t border-slate-200 dark:border-slate-800 p-3 bg-slate-50 dark:bg-slate-950/90 space-y-3">
                       {/* Inner Tabs Switcher */}
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => setActiveTabBySwitch(prev => ({ ...prev, [item.switchId]: 'diff' }))}
@@ -542,7 +542,7 @@ export function ConfigDriftRadarModal({
                             <span className="text-amber-400 font-bold">⭐ Golden Baseline (Эталон)</span>
                             <span className="text-rose-400 font-bold">⚡ Running-Config на свитче (Дрифт)</span>
                           </div>
-                          <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-800 bg-slate-900/90 p-2 font-mono text-[11px] leading-relaxed select-text space-y-0.5">
+                          <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-2 font-mono text-[11px] leading-relaxed select-text space-y-0.5">
                             {(item.diffRows || []).filter(r => r.type !== 'unchanged').slice(0, 100).map((row, idx) => (
                               <div
                                 key={idx}
@@ -565,7 +565,7 @@ export function ConfigDriftRadarModal({
                       {/* Tab 2: Rollback Script Preview */}
                       {activeTab === 'rollback' && (
                         <div className="space-y-2">
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300 flex items-center justify-between">
+                          <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300 flex items-center justify-between">
                             <span className="flex items-center gap-1.5 text-emerald-400">
                               <ShieldCheck className="w-4 h-4" />
                               <span>Guardrails гарантируют: IP ({item.ip}) и default-gateway не будут затронуты.</span>

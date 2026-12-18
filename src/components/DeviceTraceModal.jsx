@@ -84,16 +84,16 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900/60">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white tracking-wide flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
                 Live-диагностика и сквозной поиск
                 <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
                   5-Point Trace
@@ -106,14 +106,14 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Search Bar & Quick Badges */}
-        <div className="p-6 border-b border-slate-800 bg-slate-900/40">
+        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
             className="flex items-center gap-3"
@@ -125,14 +125,14 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Введите IP (192.168.10.x), MAC, розетку (Р-1.1), кабинет (201) или имя устройства..."
-                className="w-full pl-11 pr-4 h-11 bg-slate-950/80 border border-slate-700/80 rounded-xl text-white placeholder:text-ink-placeholder text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="w-full pl-11 pr-4 h-11 bg-slate-50 dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white placeholder:text-ink-placeholder text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                 autoFocus
               />
             </div>
             <button
               type="submit"
               disabled={loading || !query.trim()}
-              className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all shrink-0"
+              className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-sm flex items-center gap-2 shadow-lg transition-all shrink-0"
             >
               {loading ? (
                 <RefreshCw className="w-4 h-4 animate-spin" />
@@ -177,15 +177,15 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
             <div className="space-y-6">
               {/* Live Ping Banner */}
               {result.target?.ip && (
-                <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300">
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300">
                       <Zap className="w-4 h-4 text-amber-400" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-slate-400">Live Ping:</span>
-                        <span className="text-sm font-mono font-medium text-white">{result.target.ip}</span>
+                        <span className="text-sm font-mono font-medium text-slate-900 dark:text-white">{result.target.ip}</span>
                         {pingLoading ? (
                           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">
                             <RefreshCw className="w-3 h-3 animate-spin" />
@@ -214,7 +214,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   <button
                     onClick={() => triggerPing(result.target.ip)}
                     disabled={pingLoading}
-                    className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs font-medium flex items-center gap-2 transition-colors border border-slate-700"
+                    className="whitespace-nowrap h-9 px-4 rounded-xl btn-secondary text-xs font-medium flex items-center gap-2 transition-colors border border-slate-300 dark:border-slate-700"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${pingLoading ? 'animate-spin' : ''}`} />
                     <span>Повторить пинг</span>
@@ -231,24 +231,24 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
 
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-3 relative">
                   {/* Tier 1: Target Device */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">1. Устройство</span>
                         {getDeviceIcon(result.target?.type)}
                       </div>
-                      <div className="text-sm font-semibold text-white truncate" title={result.target?.hostname || 'Не указано'}>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white truncate" title={result.target?.hostname || 'Не указано'}>
                         {result.target?.hostname || 'Хост'}
                       </div>
                       <div className="mt-2 space-y-1 text-xs">
                         <div className="flex justify-between text-slate-400">
                           <span>IP:</span>
-                          <span className="font-mono text-slate-200">{result.target?.ip || 'DHCP'}</span>
+                          <span className="font-mono text-slate-800 dark:text-slate-200">{result.target?.ip || 'DHCP'}</span>
                         </div>
                         {result.target?.mac && (
                           <div className="flex justify-between text-slate-400">
                             <span>MAC:</span>
-                            <span className="font-mono text-slate-300 text-[11px]">{result.target.mac}</span>
+                            <span className="font-mono text-slate-700 dark:text-slate-300 text-[11px]">{result.target.mac}</span>
                           </div>
                         )}
                         {result.target?.vlanId && (
@@ -262,13 +262,13 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   </div>
 
                   {/* Tier 2: Wall Outlet */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">2. Розетка</span>
                         <MapPin className="w-4 h-4 text-amber-400" />
                       </div>
-                      <div className="text-sm font-semibold text-white">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white">
                         {result.wallOutlet?.socket || 'Розетка б/н'}
                       </div>
                       <div className="mt-2 space-y-1 text-xs">
@@ -277,7 +277,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                         </div>
                         <div className="flex justify-between text-slate-400">
                           <span>Кабель:</span>
-                          <span className="text-slate-200">{result.wallOutlet?.cableType || 'UTP'}</span>
+                          <span className="text-slate-800 dark:text-slate-200">{result.wallOutlet?.cableType || 'UTP'}</span>
                         </div>
                         <div className="flex justify-between text-slate-400">
                           <span>Длина:</span>
@@ -297,13 +297,13 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   </div>
 
                   {/* Tier 3: Patch Panel */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">3. Патч-панель</span>
                         <Hash className="w-4 h-4 text-blue-400" />
                       </div>
-                      <div className="text-sm font-semibold text-white truncate" title={result.patchPanel?.name}>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white truncate" title={result.patchPanel?.name}>
                         {result.patchPanel?.name || 'Патч-панель'}
                       </div>
                       <div className="mt-2 space-y-1 text-xs">
@@ -318,7 +318,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                               className="w-2.5 h-2.5 rounded-full inline-block border border-white/20"
                               style={{ backgroundColor: result.patchPanel?.patchCordColor || '#3b82f6' }}
                             />
-                            <span className="text-slate-200">{result.patchPanel?.patchCordLength || '1м'}</span>
+                            <span className="text-slate-800 dark:text-slate-200">{result.patchPanel?.patchCordLength || '1м'}</span>
                           </div>
                         </div>
                       </div>
@@ -326,13 +326,13 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   </div>
 
                   {/* Tier 4: Access Switch */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-400">4. Коммутатор</span>
                         <Layers className="w-4 h-4 text-indigo-400" />
                       </div>
-                      <div className="text-sm font-semibold text-white truncate" title={result.switch?.name}>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white truncate" title={result.switch?.name}>
                         {result.switch?.name || 'Коммутатор'}
                       </div>
                       <div className="mt-2 space-y-1 text-xs">
@@ -342,7 +342,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                         </div>
                         <div className="flex justify-between text-slate-400">
                           <span>Режим:</span>
-                          <span className="text-slate-200 uppercase font-mono">{result.switch?.mode || 'access'}</span>
+                          <span className="text-slate-800 dark:text-slate-200 uppercase font-mono">{result.switch?.mode || 'access'}</span>
                         </div>
                         <div className="flex justify-between text-slate-400">
                           <span>VLAN (PVID):</span>
@@ -368,13 +368,13 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                   </div>
 
                   {/* Tier 5: Uplink to Core */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">5. Core Uplink</span>
                         <Server className="w-4 h-4 text-emerald-400" />
                       </div>
-                      <div className="text-sm font-semibold text-white truncate">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                         {result.uplink?.peerSwitchName || 'Ядро сети'}
                       </div>
                       <div className="mt-2 space-y-1 text-xs">
@@ -386,12 +386,12 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                         ) : (
                           <div className="flex justify-between text-slate-400">
                             <span>Линк:</span>
-                            <span className="font-mono text-slate-300">10G Fiber</span>
+                            <span className="font-mono text-slate-700 dark:text-slate-300">10G Fiber</span>
                           </div>
                         )}
                         <div className="flex justify-between text-slate-400">
                           <span>Магистраль:</span>
-                          <span className="text-slate-300 font-mono text-[11px] truncate">{result.uplink?.localPortName || 'SFP+ 1'}</span>
+                          <span className="text-slate-700 dark:text-slate-300 font-mono text-[11px] truncate">{result.uplink?.localPortName || 'SFP+ 1'}</span>
                         </div>
                         <div className="flex justify-between text-slate-400">
                           <span>Тегирование:</span>
@@ -403,10 +403,10 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
                 </div>
 
                 {/* Cable Length & Total Trace Summary Card */}
-                <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
                   <div className="flex items-center gap-2">
                     <Cable className="w-4 h-4 text-amber-400" />
-                    <span className="text-slate-300">
+                    <span className="text-slate-700 dark:text-slate-300">
                       Суммарная длина физической кабельной трассы:
                     </span>
                     <span className="text-sm font-bold text-amber-400">
@@ -436,7 +436,7 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
           {!result && !loading && !error && (
             <div className="py-12 text-center text-slate-500">
               <Activity className="w-12 h-12 mx-auto mb-3 opacity-30 text-blue-400" />
-              <p className="text-sm font-medium text-slate-300">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Введите идентификатор устройства или выберите из быстрых подсказок выше
               </p>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -447,9 +447,9 @@ export default function DeviceTraceModal({ isOpen, onClose, onSelectSwitch, onSe
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-slate-800 bg-slate-900/60 flex items-center justify-between">
+        <div className="px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between">
           <span className="text-xs text-slate-400">
-            Горячая клавиша: <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px]">Ctrl+F</kbd>
+            Горячая клавиша: <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px]">Ctrl+F</kbd>
           </span>
           <button
             onClick={onClose}

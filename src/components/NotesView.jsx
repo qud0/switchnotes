@@ -156,7 +156,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
 
           <button
             onClick={handleOpenNewNote}
-            className="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-blue-500/20 transition-all shrink-0 cursor-pointer"
+            className="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg transition-all shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Новая заметка</span>
@@ -233,7 +233,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                 isLight ? 'bg-white hover:border-slate-300' : 'bg-slate-900/90 hover:border-slate-700'
               } ${
                 note.pinned
-                  ? isLight ? 'border-purple-400 ring-1 ring-purple-300 shadow-purple-500/5' : 'border-purple-500/40 ring-1 ring-purple-500/20'
+                  ? isLight ? 'border-purple-400 ring-1 ring-purple-300' : 'border-purple-500/40 ring-1 ring-purple-500/20'
                   : isLight ? 'border-slate-200' : 'border-slate-800'
               }`}
             >
@@ -446,7 +446,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="whitespace-nowrap h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
+                  className="whitespace-nowrap h-9 px-5 rounded-xl btn-primary text-xs flex items-center gap-1.5 shadow-md cursor-pointer"
                 >
                   {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                   <span>{isSaving ? 'Сохранение...' : 'Сохранить'}</span>

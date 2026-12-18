@@ -166,10 +166,12 @@ export function ConfigTemplateModal({
 
   const isLight = theme === 'light';
 
+  const getVlanNum = (v) => Number(v?.id ?? v?.vlanId);
+
   // State
   const [selectedTemplateId, setSelectedTemplateId] = useState(BUILTIN_TEMPLATES[0].id);
   const [selectedSwitchId, setSelectedSwitchId] = useState(() => switches[0]?.id || '');
-  const [selectedVlanId, setSelectedVlanId] = useState(() => vlans[0]?.vlanId || 10);
+  const [selectedVlanId, setSelectedVlanId] = useState(() => (vlans[0] ? getVlanNum(vlans[0]) : 10));
 
   // Template editor
   const [templateList, setTemplateList] = useState(() => {
@@ -203,7 +205,10 @@ export function ConfigTemplateModal({
   }, [switches, selectedSwitchId]);
 
   const activeVlan = useMemo(() => {
-    return vlans.find(v => Number(v.vlanId) === Number(selectedVlanId)) || vlans[0] || { vlanId: 10, name: 'Default-VLAN' };
+    const found = vlans.find(v => getVlanNum(v) === Number(selectedVlanId)) || vlans[0];
+    if (!found) return { id: 10, vlanId: 10, name: 'Default-VLAN' };
+    const num = getVlanNum(found);
+    return { ...found, id: num, vlanId: num };
   }, [vlans, selectedVlanId]);
 
   // Variables Map
@@ -268,9 +273,9 @@ export function ConfigTemplateModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-      <div className={`w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
-        isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
+    <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+      <div className={`w-full max-w-6xl max-h-[92vh] flex flex-col rounded-md border shadow-md overflow-hidden ${
+        isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
         {/* Header */}
         <div className={`p-4 sm:p-5 border-b flex items-center justify-between shrink-0 ${
@@ -295,7 +300,9 @@ export function ConfigTemplateModal({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className={`w-8 h-8 rounded-sm flex items-center justify-center transition-colors cursor-pointer ${
+              isLight ? 'text-slate-500 hover:text-slate-900 hover:bg-slate-200' : 'text-slate-400 hover:text-white hover:bg-slate-800'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -307,12 +314,14 @@ export function ConfigTemplateModal({
         }`}>
           <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-1.5 text-xs">
-              <Server className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-slate-400 font-semibold">Коммутатор:</span>
+              <Server className={`w-3.5 h-3.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`} />
+              <span className={`font-semibold ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Коммутатор:</span>
               <select
                 value={selectedSwitchId}
                 onChange={(e) => setSelectedSwitchId(e.target.value)}
-                className="h-9 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs outline-none focus:border-purple-500 cursor-pointer"
+                className={`h-9 px-2.5 rounded-sm border font-mono text-xs outline-none focus:border-blue-500 cursor-pointer ${
+                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
+                }`}
               >
                 {switches.map(s => (
                   <option key={s.id} value={s.id}>
@@ -323,18 +332,23 @@ export function ConfigTemplateModal({
             </div>
 
             <div className="flex items-center gap-1.5 text-xs">
-              <Layers className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-slate-400 font-semibold">Целевой VLAN:</span>
+              <Layers className={`w-3.5 h-3.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`} />
+              <span className={`font-semibold ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Целевой VLAN:</span>
               <select
                 value={selectedVlanId}
                 onChange={(e) => setSelectedVlanId(Number(e.target.value))}
-                className="h-9 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs outline-none focus:border-purple-500 cursor-pointer"
+                className={`h-9 px-2.5 rounded-sm border font-mono text-xs outline-none focus:border-blue-500 cursor-pointer ${
+                  isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-700 text-white'
+                }`}
               >
-                {vlans.map(v => (
-                  <option key={v.id} value={v.vlanId}>
-                    VLAN {v.vlanId} — {v.name}
-                  </option>
-                ))}
+                {vlans.map(v => {
+                  const num = getVlanNum(v);
+                  return (
+                    <option key={num} value={num}>
+                      VLAN {num} — {v.name}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           </div>
@@ -358,11 +372,15 @@ export function ConfigTemplateModal({
         </div>
 
         {/* Main Body: 2 Columns */}
-        <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+        <div className={`flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x ${
+          isLight ? 'divide-slate-200' : 'divide-slate-800'
+        }`}>
           {/* Column 1: Template Selection & Variable Inspector (4 cols) */}
           <div className="lg:col-span-4 p-4 overflow-y-auto space-y-4">
             <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className={`text-xs font-bold uppercase tracking-wider block mb-2 ${
+                isLight ? 'text-slate-500' : 'text-slate-400'
+              }`}>
                 Библиотека шаблонов:
               </span>
               <div className="space-y-1.5">
@@ -373,28 +391,28 @@ export function ConfigTemplateModal({
                       key={tmpl.id}
                       type="button"
                       onClick={() => handleSelectTemplate(tmpl)}
-                      className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                      className={`w-full text-left p-3 rounded-sm border transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-purple-600/15 border-purple-500/50 shadow-xs'
-                          : 'bg-slate-950/60 border-slate-800/80 hover:bg-slate-900'
+                          ? (isLight ? 'bg-blue-50 border-blue-400' : 'bg-purple-600/15 border-purple-500/50')
+                          : (isLight ? 'bg-slate-50 border-slate-200 hover:bg-slate-100' : 'bg-slate-950/60 border-slate-800/80 hover:bg-slate-900')
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded border ${
+                        <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-xs border ${
                           tmpl.vendor === 'Cisco'
-                            ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                            ? (isLight ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-blue-500/10 text-blue-400 border-blue-500/20')
                             : tmpl.vendor === 'MikroTik'
-                              ? 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                              ? (isLight ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-rose-500/10 text-rose-400 border-rose-500/20')
                               : tmpl.vendor === 'Huawei'
-                                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                                : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                                ? (isLight ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-amber-500/10 text-amber-400 border-amber-500/20')
+                                : (isLight ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20')
                         }`}>
                           {tmpl.vendor}
                         </span>
-                        {isSelected && <Sparkles className="w-3.5 h-3.5 text-purple-400" />}
+                        {isSelected && <Sparkles className={`w-3.5 h-3.5 ${isLight ? 'text-blue-600' : 'text-purple-400'}`} />}
                       </div>
-                      <h4 className="text-xs font-bold text-white line-clamp-1">{tmpl.name}</h4>
-                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">
+                      <h4 className={`text-xs font-bold line-clamp-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>{tmpl.name}</h4>
+                      <p className={`text-[11px] line-clamp-2 mt-0.5 leading-relaxed ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                         {tmpl.description}
                       </p>
                     </button>
@@ -404,15 +422,22 @@ export function ConfigTemplateModal({
             </div>
 
             {/* Variable Tags Drawer */}
-            <div className="pt-2 border-t border-slate-800">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+            <div className={`pt-2 border-t ${isLight ? 'border-slate-200' : 'border-slate-800'}`}>
+              <span className={`text-xs font-bold uppercase tracking-wider block mb-2 ${
+                isLight ? 'text-slate-500' : 'text-slate-400'
+              }`}>
                 Доступные переменные шаблона:
               </span>
               <div className="space-y-1 font-mono text-[11px]">
                 {Object.entries(variables).slice(0, 9).map(([key, val]) => (
-                  <div key={key} className="p-1.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
-                    <span className="text-purple-400 font-bold">{'{{' + key + '}}'}</span>
-                    <span className="text-slate-300 font-normal truncate max-w-[140px]">{String(val)}</span>
+                  <div
+                    key={key}
+                    className={`p-1.5 rounded-sm border flex items-center justify-between gap-2 ${
+                      isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
+                    }`}
+                  >
+                    <span className={`font-bold ${isLight ? 'text-purple-700' : 'text-purple-400'}`}>{'{{' + key + '}}'}</span>
+                    <span className={`font-normal truncate max-w-[140px] ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>{String(val)}</span>
                   </div>
                 ))}
               </div>
@@ -423,31 +448,37 @@ export function ConfigTemplateModal({
           <div className="lg:col-span-8 flex flex-col h-full overflow-hidden">
             {/* Split Top/Bottom: Editable Source vs Rendered Result */}
             <div className="flex-1 flex flex-col p-4 overflow-hidden space-y-3">
-              <div className="flex items-center justify-between shrink-0">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center justify-between gap-2 shrink-0">
+                <span className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
+                  isLight ? 'text-slate-600' : 'text-slate-400'
+                }`}>
+                  <Terminal className={`w-3.5 h-3.5 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
                   Результат генерации CLI (Готово к отправке на свитч):
                 </span>
-                <span className="text-[11px] text-emerald-400 font-mono">
-                  ● Подставлены данные {variables.hostname}
+                <span className={`text-[11px] font-mono truncate ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
+                  ● {variables.hostname}
                 </span>
               </div>
 
-              {/* Rendered Preview Console */}
-              <div className="flex-1 rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-emerald-400 overflow-y-auto leading-relaxed shadow-inner">
+              {/* Rendered Preview Console (intentionally dark terminal look) */}
+              <div className={`flex-1 rounded-sm border p-4 font-mono text-xs overflow-y-auto leading-relaxed ${
+                isLight ? 'bg-[#0f172a] border-slate-300 text-emerald-300' : 'bg-slate-950 border-slate-800 text-emerald-400'
+              }`}>
                 <pre className="whitespace-pre-wrap">{renderedConfig}</pre>
               </div>
 
               {/* Collapsible raw template editor */}
-              <div className="shrink-0 space-y-1.5 pt-2 border-t border-slate-800">
-                <span className="text-[11px] text-slate-500 font-semibold block">
+              <div className={`shrink-0 space-y-1.5 pt-2 border-t ${isLight ? 'border-slate-200' : 'border-slate-800'}`}>
+                <span className={`text-[11px] font-semibold block ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                   Исходный код шаблона (поддерживает редактирование):
                 </span>
                 <textarea
                   value={currentTemplateText}
                   onChange={(e) => setCurrentTemplateText(e.target.value)}
                   rows={4}
-                  className="w-full p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-slate-300 font-mono text-xs focus:border-purple-500 outline-none resize-none"
+                  className={`w-full p-2.5 rounded-sm border font-mono text-xs focus:border-blue-500 outline-none resize-none ${
+                    isLight ? 'bg-slate-50 border-slate-300 text-slate-900' : 'bg-slate-950/70 border-slate-800 text-slate-300'
+                  }`}
                 />
               </div>
             </div>
@@ -465,7 +496,9 @@ export function ConfigTemplateModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer"
+            className={`h-9 px-5 rounded-sm border text-xs font-semibold cursor-pointer ${
+              isLight ? 'bg-white border-slate-300 hover:bg-slate-100 text-slate-700' : 'border-slate-700 hover:bg-slate-800 text-slate-300'
+            }`}
           >
             Закрыть
           </button>

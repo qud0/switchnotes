@@ -301,7 +301,7 @@ export function BatchPortActionBar({
           <button
             type="button"
             onClick={onOpenProfileModal}
-            className="h-8 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+            className="h-8 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Профиль...</span>

@@ -44,14 +44,10 @@ export default function LoginModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style={{ backgroundColor: 'var(--bg-backdrop)' }}>
-      <div className="relative w-full max-w-md rounded-2xl ui-modal shadow-2xl p-6 max-h-[95vh] overflow-y-auto animate-pop-in">
-        {/* Декоративное свечение */}
-        <div className="absolute -top-16 -right-16 w-36 h-36 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-36 h-36 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="relative w-full max-w-md rounded-md ui-modal shadow-md p-6 max-h-[95vh] overflow-y-auto animate-pop-in">
         <div className="flex items-center justify-between pb-4 border-b border-edge">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-accent-tint text-accent-text border border-accent-border">
+            <div className="p-2 rounded-sm bg-accent-tint text-accent-text border border-accent-border">
               <Shield className="w-5 h-5" />
             </div>
             <div>
@@ -86,7 +82,7 @@ export default function LoginModal({ isOpen, onClose }) {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="admin / engineer / viewer"
+                placeholder="admin / engineer / operator / viewer"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl ui-input text-sm"
                 autoFocus
               />
@@ -112,7 +108,7 @@ export default function LoginModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="whitespace-nowrap w-full mt-2 py-2.5 px-4 rounded-xl btn-primary text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20"
+            className="whitespace-nowrap w-full mt-2 py-2.5 px-4 rounded-xl btn-primary text-sm flex items-center justify-center gap-2 shadow-md"
           >
             <LogIn className="w-4 h-4" />
             {loading ? 'Вход в систему...' : 'Войти'}
@@ -124,31 +120,40 @@ export default function LoginModal({ isOpen, onClose }) {
           <p className="text-xs text-ink-muted mb-3 text-center">
             Быстрый вход под стандартными учетными записями:
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => handleQuickLogin('admin')}
-              className="p-2.5 rounded-xl text-left transition group border"
+              className="p-2.5 rounded-sm text-left transition border cursor-pointer"
               style={{ backgroundColor: 'var(--danger-tint)', borderColor: 'var(--danger-border)' }}
             >
-              <div className="text-xs font-bold" style={{ color: 'var(--danger-text)' }}>Администратор</div>
-              <div className="text-[10px] text-ink-muted mt-0.5">admin / admin123</div>
+              <div className="text-xs font-bold" style={{ color: 'var(--danger-text)' }}>Admin</div>
+              <div className="text-[10px] font-mono tabular-nums text-ink-muted mt-0.5">admin / admin123</div>
             </button>
             <button
               type="button"
               onClick={() => handleQuickLogin('engineer')}
-              className="p-2.5 rounded-xl bg-accent-tint border border-accent-border text-left transition group hover:brightness-95"
+              className="p-2.5 rounded-sm bg-accent-tint border border-accent-border text-left transition hover:brightness-95 cursor-pointer"
             >
-              <div className="text-xs font-bold text-accent-text">Инженер</div>
-              <div className="text-[10px] text-ink-muted mt-0.5">engineer / engineer123</div>
+              <div className="text-xs font-bold text-accent-text">Engineer / NetOps</div>
+              <div className="text-[10px] font-mono tabular-nums text-ink-muted mt-0.5">engineer / engineer123</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('operator')}
+              className="p-2.5 rounded-sm text-left transition border cursor-pointer"
+              style={{ backgroundColor: 'var(--info-tint)', borderColor: 'var(--info-border)' }}
+            >
+              <div className="text-xs font-bold" style={{ color: 'var(--info-text)' }}>Operator / Helpdesk</div>
+              <div className="text-[10px] font-mono tabular-nums text-ink-muted mt-0.5">operator / operator123</div>
             </button>
             <button
               type="button"
               onClick={() => handleQuickLogin('viewer')}
-              className="whitespace-nowrap p-2.5 rounded-xl btn-secondary text-left"
+              className="whitespace-nowrap p-2.5 rounded-sm btn-secondary text-left cursor-pointer"
             >
-              <div className="text-xs font-bold text-ink">Наблюдатель</div>
-              <div className="text-[10px] text-ink-muted mt-0.5">viewer / viewer123</div>
+              <div className="text-xs font-bold text-ink">Auditor / Read-Only</div>
+              <div className="text-[10px] font-mono tabular-nums text-ink-muted mt-0.5">viewer / viewer123</div>
             </button>
           </div>
         </div>

@@ -170,7 +170,7 @@ export default function CheatSheetView({ theme = 'dark' }) {
         isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
       }`}>
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-linear-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-md shadow-amber-500/20 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-linear-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-md shrink-0">
             <BookOpen className="w-6 h-6" />
           </div>
           <div>

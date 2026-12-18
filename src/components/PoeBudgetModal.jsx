@@ -261,7 +261,7 @@ export function PoeBudgetModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
       <div className={`w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -313,7 +313,7 @@ export function PoeBudgetModal({
           </div>
 
           {/* Sub-tabs */}
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
             {[
               { id: 'ports', label: 'Порты коммутатора', icon: Sliders },
               { id: 'planner', label: 'Планировщик нагрузки (+)', icon: Plus },
@@ -352,12 +352,12 @@ export function PoeBudgetModal({
                 : 'bg-slate-900/60 border-slate-800'
           }`}>
             <span className="text-[11px] text-slate-500 block mb-0.5">Потребление PoE</span>
-            <div className="text-xl font-bold font-mono text-white flex items-baseline gap-1.5">
+            <div className="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-baseline gap-1.5">
               <span>{summary.totalWatts} Вт</span>
               <span className="text-xs text-slate-400 font-normal">/ {psuBudget} Вт</span>
             </div>
             {/* Progress bar */}
-            <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
               <div
                 className={`h-full transition-all duration-500 ${
                   summary.isOverload ? 'bg-rose-500' : summary.isWarning ? 'bg-amber-500' : 'bg-emerald-500'
@@ -368,18 +368,18 @@ export function PoeBudgetModal({
           </div>
 
           {/* Card 2: Headroom */}
-          <div className="p-3 rounded-xl border bg-slate-900/60 border-slate-800">
+          <div className="p-3 rounded-xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
             <span className="text-[11px] text-slate-500 block mb-0.5">Свободный запас БП</span>
             <div className="text-xl font-bold font-mono text-emerald-400">
               {summary.remainingWatts} Вт
             </div>
             <span className="text-[10px] text-slate-400">
-              Загрузка блока: <strong className="text-white">{summary.percent}%</strong>
+              Загрузка блока: <strong className="text-slate-900 dark:text-white">{summary.percent}%</strong>
             </span>
           </div>
 
           {/* Card 3: Active PoE Ports */}
-          <div className="p-3 rounded-xl border bg-slate-900/60 border-slate-800">
+          <div className="p-3 rounded-xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
             <span className="text-[11px] text-slate-500 block mb-0.5">Активные PoE порты</span>
             <div className="text-xl font-bold font-mono text-amber-400 flex items-center gap-1.5">
               <Zap className="w-4 h-4 fill-amber-400/30" />
@@ -420,7 +420,7 @@ export function PoeBudgetModal({
             </div>
             <div className="flex items-center gap-1.5 text-[10px]">
               <span>Лимит БП:</span>
-              <input type="number" min="50" max="2000" step="10" value={psuBudget} onChange={(e) => setPsuBudget(Math.max(10, parseInt(e.target.value) || 0))} className="ui-input w-16 h-5 px-1 rounded font-mono text-center font-bold text-white text-[10px]" />
+              <input type="number" min="50" max="2000" step="10" value={psuBudget} onChange={(e) => setPsuBudget(Math.max(10, parseInt(e.target.value) || 0))} className="ui-input w-16 h-5 px-1 rounded font-mono text-center font-bold text-slate-900 dark:text-white text-[10px]" />
               <span>Вт</span>
             </div>
           </div>
@@ -440,7 +440,7 @@ export function PoeBudgetModal({
                 </span>
               </div>
 
-              <div className="rounded-xl border border-slate-800 overflow-hidden">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <table className="w-full text-xs text-left">
                   <thead className={`text-[11px] font-semibold border-b ${
                     isLight ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -455,7 +455,7 @@ export function PoeBudgetModal({
                       <th className="py-2.5 px-3 w-40 text-right">Быстрый шаблон</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                     {portsState.map((port, idx) => (
                       <tr
                         key={port.number}
@@ -466,7 +466,7 @@ export function PoeBudgetModal({
                         }`}
                       >
                         {/* Port Number */}
-                        <td className="py-2 px-3 font-bold text-white">
+                        <td className="py-2 px-3 font-bold text-slate-900 dark:text-white">
                           #{port.number}
                         </td>
 
@@ -541,7 +541,7 @@ export function PoeBudgetModal({
                                   type="button"
                                   onClick={() => handleApplyPreset(idx, preset)}
                                   title={`${preset.name} (${preset.watts}W)`}
-                                  className="w-6 h-6 rounded bg-slate-800 hover:bg-amber-600 hover:text-white text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
                                 >
                                   <PresetIcon className="w-3 h-3" />
                                 </button>
@@ -565,7 +565,7 @@ export function PoeBudgetModal({
               }`}>
                 <div className="flex items-center gap-2">
                   <Plus className="w-4 h-4 text-amber-400" />
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Калькулятор расширения парка оборудования («Что если?»)
                   </h3>
                 </div>
@@ -582,8 +582,8 @@ export function PoeBudgetModal({
                   ].map(item => {
                     const ItemIcon = item.icon;
                     return (
-                      <div key={item.key} className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                        <div className="flex items-center gap-2 text-xs text-slate-300 font-semibold">
+                      <div key={item.key} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 font-semibold">
                           <ItemIcon className="w-3.5 h-3.5 text-amber-400" />
                           <span>{item.label}</span>
                         </div>
@@ -595,7 +595,7 @@ export function PoeBudgetModal({
                           >
                             -
                           </button>
-                          <input type="number" min="0" max="48" value={plannerLoads[item.key]} onChange={(e) => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, parseInt(e.target.value) || 0) }))} className="ui-input w-16 h-7 text-center font-bold font-mono text-white rounded text-xs" />
+                          <input type="number" min="0" max="48" value={plannerLoads[item.key]} onChange={(e) => setPlannerLoads(prev => ({ ...prev, [item.key]: Math.max(0, parseInt(e.target.value) || 0) }))} className="ui-input w-16 h-7 text-center font-bold font-mono text-slate-900 dark:text-white rounded text-xs" />
                           <button
                             type="button"
                             onClick={() => setPlannerLoads(prev => ({ ...prev, [item.key]: prev[item.key] + 1 }))}
@@ -617,7 +617,7 @@ export function PoeBudgetModal({
                 }`}>
                   <div className="space-y-1">
                     <span className="text-xs text-slate-400 font-medium">Прогноз суммарной нагрузки:</span>
-                    <div className="text-lg font-bold font-mono text-white">
+                    <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
                       {summary.projectedTotalWatts} Вт ({summary.projectedPercent}% от БП {psuBudget} Вт)
                     </div>
                     <span className="text-[11px] text-slate-400">
@@ -646,10 +646,10 @@ export function PoeBudgetModal({
           {/* TAB 3: UPS & LOAD SHEDDING */}
           {activeTab === 'ups-shedding' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
                 <div className="flex items-center gap-2">
                   <BatteryCharging className="w-4 h-4 text-emerald-400" />
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Интеллектуальный сброс нагрузки при аварии питания (UPS Load-Shedding)
                   </h3>
                 </div>
@@ -660,19 +660,19 @@ export function PoeBudgetModal({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-mono text-xs">
                   <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
                     <span className="text-rose-400 block mb-1 font-bold">1. Critical (СКУД, Серверы)</span>
-                    <span className="text-lg font-bold text-white">{summary.criticalWatts} Вт</span>
+                    <span className="text-lg font-bold text-slate-900 dark:text-white">{summary.criticalWatts} Вт</span>
                     <p className="text-[10px] text-slate-400 font-sans mt-1">Никогда не отключаются</p>
                   </div>
 
                   <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
                     <span className="text-amber-400 block mb-1 font-bold">2. High (CCTV, Wi-Fi)</span>
-                    <span className="text-lg font-bold text-white">{summary.highWatts} Вт</span>
+                    <span className="text-lg font-bold text-slate-900 dark:text-white">{summary.highWatts} Вт</span>
                     <p className="text-[10px] text-slate-400 font-sans mt-1">Работают до разряда 20%</p>
                   </div>
 
                   <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20">
                     <span className="text-blue-400 block mb-1 font-bold">3. Low (IP-телефоны)</span>
-                    <span className="text-lg font-bold text-white">{summary.lowWatts} Вт</span>
+                    <span className="text-lg font-bold text-slate-900 dark:text-white">{summary.lowWatts} Вт</span>
                     <p className="text-[10px] text-slate-400 font-sans mt-1">Отключаются сразу при аварии</p>
                   </div>
                 </div>
@@ -689,23 +689,23 @@ export function PoeBudgetModal({
           {activeTab === 'enterprise' && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900">
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                   <span className="text-xs text-slate-400 block mb-1">Суммарный PoE бюджет предприятия</span>
-                  <div className="text-2xl font-bold font-mono text-white">{enterpriseSummary.grandBudget} Вт</div>
+                  <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white">{enterpriseSummary.grandBudget} Вт</div>
                 </div>
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900">
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                   <span className="text-xs text-slate-400 block mb-1">Фактическое потребление сети</span>
                   <div className="text-2xl font-bold font-mono text-amber-400">{enterpriseSummary.grandUsed} Вт ({enterpriseSummary.percent}%)</div>
                 </div>
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900">
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                   <span className="text-xs text-slate-400 block mb-1">Всего активных PoE устройств</span>
                   <div className="text-2xl font-bold font-mono text-emerald-400">{enterpriseSummary.grandPoePorts} шт.</div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 overflow-hidden text-xs">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden text-xs">
                 <table className="w-full text-left font-sans">
-                  <thead className="bg-slate-950 text-slate-400 text-[11px] font-semibold border-b border-slate-800">
+                  <thead className="bg-slate-50 dark:bg-slate-950 text-slate-400 text-[11px] font-semibold border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="py-2.5 px-3">Коммутатор</th>
                       <th className="py-2.5 px-3">Локация / Стойка</th>
@@ -715,14 +715,14 @@ export function PoeBudgetModal({
                       <th className="py-2.5 px-3 text-right">Действие</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                     {switches.map(sw => {
                       const budget = sw.poeBudget || (sw.poe ? 370 : 0);
                       const used = (sw.ports || []).reduce((acc, p) => acc + (p.poe ? (p.poeWatts ? Number(p.poeWatts) : 12) : 0), 0);
                       const pct = budget > 0 ? Math.round((used / budget) * 100) : 0;
                       return (
                         <tr key={sw.id} className="hover:bg-slate-900/60 transition-colors">
-                          <td className="py-2 px-3 font-bold text-white font-sans">{sw.name}</td>
+                          <td className="py-2 px-3 font-bold text-slate-900 dark:text-white font-sans">{sw.name}</td>
                           <td className="py-2 px-3 text-slate-400 font-sans">{sw.location || 'Стойка'}</td>
                           <td className="py-2 px-3">{budget} W</td>
                           <td className="py-2 px-3 text-amber-400">{used.toFixed(1)} W</td>
@@ -740,7 +740,7 @@ export function PoeBudgetModal({
                                 handleSwitchChange(sw.id);
                                 setActiveTab('ports');
                               }}
-                              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-amber-600 hover:text-white text-slate-300 text-[11px] transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white text-slate-300 text-[11px] transition-colors cursor-pointer"
                             >
                               Настроить
                             </button>
@@ -777,7 +777,7 @@ export function PoeBudgetModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer"
+              className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
             >
               Закрыть
             </button>
@@ -785,7 +785,7 @@ export function PoeBudgetModal({
               type="button"
               onClick={handleSaveToDatabase}
               disabled={isSaving}
-              className="h-9 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-amber-600/20 cursor-pointer disabled:opacity-50"
+              className="h-9 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-50"
             >
               {isSaving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
               <span>Сохранить в базу</span>

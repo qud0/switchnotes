@@ -249,7 +249,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm animate-fade-in">
       <div
         className={`w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl shadow-2xl border overflow-hidden transition-all ${
           isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
@@ -262,7 +262,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-cyan-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-sky-400 flex items-center justify-center text-slate-900 dark:text-white shadow-md">
               <Zap className="w-5 h-5" />
             </div>
             <div>
@@ -455,7 +455,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                           <th className="py-2.5 px-3">Статус</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/40">
+                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800/40">
                         {filteredPorts.map((p) => {
                           const key = `${p.switchId}:${p.portId}`;
                           const isSelected = selectedPortKey === key;
@@ -474,7 +474,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                               }`}
                             >
                               <td className="py-2.5 px-3">
-                                <div className="font-semibold text-slate-200">{p.switchName}</div>
+                                <div className="font-semibold text-slate-800 dark:text-slate-200">{p.switchName}</div>
                                 <div className="text-[10px] text-slate-400 font-mono">{p.portName}</div>
                               </td>
                               <td className="py-2.5 px-3 font-mono font-bold text-sky-400">
@@ -517,7 +517,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                     <div className={`p-4 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/50 border-slate-700/60'}`}>
                       <div className="flex items-center justify-between mb-3">
                         <div>
-                          <div className="text-xs font-bold text-slate-200">
+                          <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
                             {portAnalysis.switchName} — {portAnalysis.portName}
                           </div>
                           <div className="text-[10px] text-slate-400 font-mono">
@@ -530,10 +530,10 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                       {renderSparkline(portAnalysis.history)}
 
                       {/* Small telemetry metrics */}
-                      <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-700/50 text-[11px]">
+                      <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-300 dark:border-slate-700/50 text-[11px]">
                         <div>
                           <span className="text-slate-400 block text-[10px]">Tx Power</span>
-                          <span className="font-mono font-bold text-slate-200">
+                          <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                             {portAnalysis.current.txDbm} dBm
                           </span>
                         </div>
@@ -549,7 +549,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                         </div>
                         <div>
                           <span className="text-slate-400 block text-[10px]">Температура</span>
-                          <span className="font-mono font-bold text-slate-200">
+                          <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                             {portAnalysis.current.temperatureC} °C
                           </span>
                         </div>
@@ -566,7 +566,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                         {renderClassificationBadge(portAnalysis.rootCause?.classification)}
                       </div>
 
-                      <div className="text-xs font-semibold text-slate-200 mb-1">
+                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">
                         {portAnalysis.rootCause?.diagnosis}
                       </div>
 
@@ -574,7 +574,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                         {portAnalysis.rootCause?.recommendation}
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-700/50">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-300 dark:border-slate-700/50">
                         <span>Точность классификации:</span>
                         <span className="text-cyan-400 font-bold">
                           {Math.round((portAnalysis.rootCause?.confidence || 0.9) * 100)}%
@@ -585,7 +585,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                 )}
 
                 {!portAnalysisLoading && !portAnalysis && (
-                  <div className="p-8 text-center text-xs text-slate-500 border rounded-xl border-dashed border-slate-800">
+                  <div className="p-8 text-center text-xs text-slate-500 border rounded-xl border-dashed border-slate-200 dark:border-slate-800">
                     Выберите оптический порт из списка слева для просмотра графика затухания и рекомендаций AI.
                   </div>
                 )}
@@ -600,7 +600,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
               </div>
 
               {spans.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-400 border rounded-xl border-slate-800">
+                <div className="p-8 text-center text-xs text-slate-400 border rounded-xl border-slate-200 dark:border-slate-800">
                   Оптических межкоммутаторных соединений не обнаружено.
                 </div>
               ) : (
@@ -619,7 +619,7 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <div className="text-xs font-bold text-slate-200">
+                          <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
                             {span.switchA?.name} ↔ {span.switchB?.name}
                           </div>
                           {isAsym ? (
@@ -634,12 +634,12 @@ export function OpticsHealthModal({ isOpen, onClose, theme = 'dark' }) {
                         </div>
 
                         {/* Bidirectional visualizer */}
-                        <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800 text-xs font-mono flex flex-col gap-2">
-                          <div className="flex items-center justify-between text-slate-300">
+                        <div className="p-3 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono flex flex-col gap-2">
+                          <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                             <span className="text-slate-400">{span.portA?.name} (A) → {span.portB?.name} (B):</span>
                             <span className="font-bold text-sky-400">{span.forwardLossDb} dB затухание</span>
                           </div>
-                          <div className="flex items-center justify-between text-slate-300">
+                          <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                             <span className="text-slate-400">{span.portB?.name} (B) → {span.portA?.name} (A):</span>
                             <span className="font-bold text-sky-400">{span.reverseLossDb} dB затухание</span>
                           </div>

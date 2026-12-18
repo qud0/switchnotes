@@ -435,7 +435,7 @@ export default function CampusMapView({
         isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
       }`}>
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-linear-to-tr from-amber-600 to-red-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-tr from-amber-600 to-red-600 flex items-center justify-center text-white shadow-md shrink-0">
             <Factory className="w-5 h-5" />
           </div>
           <div>
@@ -523,7 +523,7 @@ export default function CampusMapView({
 
           <button
             onClick={handleOpenAddModal}
-            className="h-9 px-3.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all shadow-md shadow-amber-600/20 cursor-pointer shrink-0"
+            className="h-9 px-3.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all shadow-md cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Добавить корпус</span>
@@ -783,7 +783,7 @@ export default function CampusMapView({
                     ? 'bg-white/95 border-slate-300 hover:border-amber-500'
                     : 'bg-slate-900/95 border-slate-700/80 hover:border-amber-400 backdrop-blur-md'
                 } ${
-                  isSelected && !isBeingDragged ? 'ring-4 ring-amber-400 shadow-amber-500/30' : ''
+                  isSelected && !isBeingDragged ? 'ring-4 ring-amber-400' : ''
                 } ${
                   isLinkingSource ? 'ring-4 ring-blue-500 animate-pulse' : ''
                 }`}
@@ -1099,7 +1099,7 @@ export default function CampusMapView({
 
       {/* Modal: Добавление / Редактирование корпуса завода */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
           <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto transition-all ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
@@ -1308,7 +1308,7 @@ export default function CampusMapView({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-medium cursor-pointer text-xs flex items-center gap-1.5 shadow-md shadow-amber-600/20"
+                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-medium cursor-pointer text-xs flex items-center gap-1.5 shadow-md"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Сохранение...' : (editingBuilding ? 'Сохранить изменения' : 'Добавить на карту')}</span>
@@ -1409,7 +1409,7 @@ export default function CampusMapView({
 
       {/* Optical Link Budget & Attenuation Modal */}
       {inspectedLinkBudget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
           <div className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>

@@ -697,7 +697,7 @@ export function CableJournalView({
 
               <button
                 onClick={handlePrintLabels}
-                className="h-9 px-4 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-md shadow-purple-500/20 transition-all cursor-pointer"
+                className="h-9 px-4 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Распечатать ({printableLines.length})</span>
@@ -965,7 +965,7 @@ export function CableJournalView({
 
               <button
                 onClick={handlePrintLabels}
-                className="h-8.5 px-4 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm shadow-purple-500/20"
+                className="h-8.5 px-4 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Распечатать лист</span>
@@ -1221,7 +1221,7 @@ export function CableJournalView({
                           <div className="font-bold text-ink truncate" title={p.socket}>
                             {p.socket || `P${p.number}`}
                           </div>
-                          <div className="text-[8px] text-slate-400 truncate" title={p.room}>
+                          <div className="text-[9.5px] text-slate-400 truncate" title={p.room}>
                             {p.room?.split(' ')[0] || ''}
                           </div>
                         </div>
@@ -1293,7 +1293,7 @@ function LineEditModal({ line, onClose, onSave, theme = 'dark' }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
       <div className={`w-full max-w-lg rounded-2xl border shadow-2xl transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>

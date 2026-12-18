@@ -391,14 +391,14 @@ export default function WebSerialModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className={`flex flex-col bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden transition-all duration-200 ${
+        className={`flex flex-col bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/80 rounded-xl shadow-2xl overflow-hidden transition-all duration-200 ${
           isFullscreen ? 'w-full h-full rounded-none' : 'w-full max-w-6xl h-[88vh]'
         }`}
       >
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 border-b border-slate-800 select-none">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 select-none">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
               <Cable className="w-4 h-4" />
@@ -429,13 +429,13 @@ export default function WebSerialModal({
           {/* Quick Toolbar */}
           <div className="flex items-center gap-2">
             {/* Baud Rate Selector */}
-            <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/70 rounded-lg px-2 py-1 text-xs">
+            <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/70 rounded-lg px-2 py-1 text-xs">
               <span className="text-slate-400">Baud:</span>
               <select
                 disabled={isConnected}
                 value={baudRate}
                 onChange={(e) => setBaudRate(Number(e.target.value))}
-                className="bg-transparent text-slate-200 font-mono focus:outline-none cursor-pointer disabled:opacity-50"
+                className="bg-transparent text-slate-800 dark:text-slate-200 font-mono focus:outline-none cursor-pointer disabled:opacity-50"
               >
                 <option value={9600}>9600 (SNR / Cisco)</option>
                 <option value={115200}>115200 (MikroTik)</option>
@@ -489,7 +489,7 @@ export default function WebSerialModal({
               ZTP Макрос
             </button>
 
-            <div className="h-4 w-px bg-slate-800 mx-1" />
+            <div className="h-4 w-px bg-slate-100 dark:bg-slate-800 mx-1" />
 
             {/* Clear Screen */}
             <button
@@ -568,7 +568,7 @@ export default function WebSerialModal({
 
             {/* Active Streaming Overlay / Bottom Bar */}
             {isStreaming && (
-              <div className="absolute bottom-2 left-4 right-4 bg-slate-900/95 border border-sky-500/40 rounded-lg p-3 shadow-xl backdrop-blur-md flex items-center justify-between gap-4 animate-in slide-in-from-bottom duration-200 z-10">
+              <div className="absolute bottom-2 left-4 right-4 bg-white dark:bg-slate-900/95 border border-sky-500/40 rounded-lg p-3 shadow-xl backdrop-blur-md flex items-center justify-between gap-4 animate-in slide-in-from-bottom duration-200 z-10">
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-center text-xs mb-1">
                     <span className="text-sky-300 font-semibold flex items-center gap-2">
@@ -579,7 +579,7 @@ export default function WebSerialModal({
                       {Math.round((streamProgress.current / (streamProgress.total || 1)) * 100)}%
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                     <div
                       className="bg-sky-500 h-2 rounded-full transition-all duration-75"
                       style={{
@@ -603,8 +603,8 @@ export default function WebSerialModal({
 
           {/* Right/Side Collapsible ZTP Drawer */}
           {showZtpPanel && (
-            <div className="w-80 sm:w-96 bg-slate-950 border-l border-slate-800 flex flex-col overflow-y-auto p-4 z-20">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+            <div className="w-80 sm:w-96 bg-slate-50 dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-y-auto p-4 z-20">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 mb-4">
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-amber-400" />
                   <h3 className="text-sm font-semibold text-slate-100">
@@ -621,7 +621,7 @@ export default function WebSerialModal({
 
               {/* Vendor Selector */}
               <div className="mb-4">
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Вендор оборудования:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -653,13 +653,13 @@ export default function WebSerialModal({
               {/* Switch Auto-fill dropdown */}
               {switches && switches.length > 0 && (
                 <div className="mb-4">
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                     Подставить из базы SwitchBook:
                   </label>
                   <select
                     value={selectedSwitchId}
                     onChange={handleSelectSwitch}
-                    className="w-full bg-slate-900 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                   >
                     <option value="">-- Новый коммутатор (вручную) --</option>
                     {switches.map((sw) => (
@@ -681,7 +681,7 @@ export default function WebSerialModal({
                     type="text"
                     value={ztpForm.hostname}
                     onChange={(e) => setZtpForm({ ...ztpForm, hostname: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
                     placeholder="SW-CORE-01"
                   />
                 </div>
@@ -695,7 +695,7 @@ export default function WebSerialModal({
                       type="text"
                       value={ztpForm.ip}
                       onChange={(e) => setZtpForm({ ...ztpForm, ip: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
                       placeholder="192.168.1.10"
                     />
                   </div>
@@ -707,7 +707,7 @@ export default function WebSerialModal({
                       type="text"
                       value={ztpForm.mask}
                       onChange={(e) => setZtpForm({ ...ztpForm, mask: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
                       placeholder="255.255.255.0"
                     />
                   </div>
@@ -722,7 +722,7 @@ export default function WebSerialModal({
                       type="text"
                       value={ztpForm.gateway}
                       onChange={(e) => setZtpForm({ ...ztpForm, gateway: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
                       placeholder="192.168.1.1"
                     />
                   </div>
@@ -734,7 +734,7 @@ export default function WebSerialModal({
                       type="number"
                       value={ztpForm.vlanId}
                       onChange={(e) => setZtpForm({ ...ztpForm, vlanId: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 font-mono"
                       placeholder="1"
                     />
                   </div>
@@ -749,7 +749,7 @@ export default function WebSerialModal({
                       type="text"
                       value={ztpForm.adminUser}
                       onChange={(e) => setZtpForm({ ...ztpForm, adminUser: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                     />
                   </div>
                   <div>
@@ -760,7 +760,7 @@ export default function WebSerialModal({
                       type="password"
                       value={ztpForm.adminPassword}
                       onChange={(e) => setZtpForm({ ...ztpForm, adminPassword: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                       placeholder="••••••••"
                     />
                   </div>
@@ -785,11 +785,11 @@ export default function WebSerialModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-2 mt-auto pt-3 border-t border-slate-800">
+              <div className="space-y-2 mt-auto pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={handleOpenPreview}
-                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 text-xs font-medium transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-750 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-medium transition-all cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5 text-slate-400" />
                   Предпросмотр команд
@@ -799,7 +799,7 @@ export default function WebSerialModal({
                   type="button"
                   onClick={handleStartStreaming}
                   disabled={!isConnected || isStreaming}
-                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium shadow-md shadow-sky-900/30 transition-all disabled:opacity-50 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium shadow-md transition-all disabled:opacity-50 cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Залить в свитч (Inject)
@@ -823,9 +823,9 @@ export default function WebSerialModal({
 
       {/* Preview and Edit Configuration Modal */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <FileCode className="w-4 h-4 text-sky-400" />
                 <h3 className="text-sm font-semibold text-slate-100">
@@ -847,12 +847,12 @@ export default function WebSerialModal({
               <textarea
                 value={previewConfig}
                 onChange={(e) => setPreviewConfig(e.target.value)}
-                className="flex-1 w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-lg border border-slate-800 focus:outline-none focus:border-sky-500 resize-none h-72"
+                className="flex-1 w-full bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-mono text-xs p-3 rounded-lg border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-sky-500 resize-none h-72"
                 spellCheck={false}
               />
             </div>
 
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-950 border-t border-slate-800">
+            <div className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(previewConfig);

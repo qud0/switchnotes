@@ -142,7 +142,7 @@ export default function VlanBlastRadiusModal({
   const hasPeerLink = Boolean(currentPort?.linkedSwitchId);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className={`w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -275,7 +275,7 @@ export default function VlanBlastRadiusModal({
                 type="checkbox"
                 checked={syncPeerPort}
                 onChange={(e) => setSyncPeerPort(e.target.checked)}
-                className="rounded border-slate-700 text-blue-600 focus:ring-0 cursor-pointer"
+                className="rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-0 cursor-pointer"
               />
               <span>Синхронизировать встречный порт (Dual-Ended Sync)</span>
             </label>
@@ -443,7 +443,7 @@ export default function VlanBlastRadiusModal({
                   <h4 className="font-bold text-slate-400 uppercase text-[10px]">Разорванные межкоммутаторные связи:</h4>
                   <div className="space-y-1 font-mono text-[11px]">
                     {simulationResult.brokenLinks.map((l, i) => (
-                      <div key={i} className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
+                      <div key={i} className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                         <span className="text-rose-400">{l.fromSwitch} ({l.fromPort})</span>
                         <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
                         <span className="text-slate-400">{l.toSwitch} ({l.toPort})</span>
@@ -477,8 +477,8 @@ export default function VlanBlastRadiusModal({
                 ) : (
                   <div className="space-y-1 font-mono text-[11px]">
                     {simulationResult.affectedServers.map((s, i) => (
-                      <div key={i} className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
-                        <span className="text-white font-bold">{s.name} ({s.ip})</span>
+                      <div key={i} className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span className="text-slate-900 dark:text-white font-bold">{s.name} ({s.ip})</span>
                         <span className="text-slate-400">Порт {s.port}</span>
                         <span className="text-amber-400">VLAN {s.vlan}</span>
                       </div>
@@ -495,8 +495,8 @@ export default function VlanBlastRadiusModal({
                 ) : (
                   <div className="space-y-1 font-mono text-[11px]">
                     {simulationResult.affectedIpamHosts.map((h, i) => (
-                      <div key={i} className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
-                        <span className="text-white">{h.hostname || h.ip}</span>
+                      <div key={i} className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span className="text-slate-900 dark:text-white">{h.hostname || h.ip}</span>
                         <span className="text-slate-400">{h.ip}</span>
                         <span className="text-amber-400">VLAN {h.vlan}</span>
                       </div>
@@ -512,7 +512,7 @@ export default function VlanBlastRadiusModal({
               {/* Target Switch Script */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold font-mono text-slate-300">
+                  <span className="text-xs font-bold font-mono text-slate-700 dark:text-slate-300">
                     CLI для {currentSwitch?.name} ({simulationResult?.cliScript?.vendor || currentSwitch?.vendor})
                   </span>
                   <button
@@ -554,15 +554,15 @@ export default function VlanBlastRadiusModal({
               type="checkbox"
               checked={applyToHardware}
               onChange={(e) => setApplyToHardware(e.target.checked)}
-              className="rounded border-slate-700 text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-0 cursor-pointer"
             />
-            <span className="text-slate-300">Применить также по SSH на физическом коммутаторе</span>
+            <span className="text-slate-700 dark:text-slate-300">Применить также по SSH на физическом коммутаторе</span>
           </label>
 
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="h-8 px-3 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs text-slate-300 cursor-pointer transition-colors"
+              className="h-8 px-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 cursor-pointer transition-colors"
             >
               Закрыть
             </button>
@@ -572,8 +572,8 @@ export default function VlanBlastRadiusModal({
               disabled={isApplying || isSimulating}
               className={`h-8 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer ${
                 simulationResult?.riskLevel === 'CRITICAL'
-                  ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-500/20'
-                  : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-500/20'
+                  ? 'bg-rose-600 hover:bg-rose-500 text-white'
+                  : 'bg-blue-600 hover:bg-blue-500 text-white'
               }`}
             >
               {isApplying ? (

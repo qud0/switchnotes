@@ -62,7 +62,7 @@ export default function DockableConsole({
             onClick={() => { setActiveTab('pcap'); setIsMinimized(false); }}
             className={`px-3 py-1 rounded-lg font-sans text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               activeTab === 'pcap' && !isMinimized
-                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md shadow-blue-500/20')
+                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md')
                 : (isLight ? 'text-slate-600 hover:bg-slate-200/70' : 'text-slate-400 hover:bg-slate-800')
             }`}
           >
@@ -74,7 +74,7 @@ export default function DockableConsole({
             onClick={() => { setActiveTab('xray'); setIsMinimized(false); }}
             className={`px-3 py-1 rounded-lg font-sans text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               activeTab === 'xray' && !isMinimized
-                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md shadow-blue-500/20')
+                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md')
                 : (isLight ? 'text-slate-600 hover:bg-slate-200/70' : 'text-slate-400 hover:bg-slate-800')
             }`}
           >
@@ -86,7 +86,7 @@ export default function DockableConsole({
             onClick={() => { setActiveTab('ssh'); setIsMinimized(false); }}
             className={`px-3 py-1 rounded-lg font-sans text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               activeTab === 'ssh' && !isMinimized
-                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md shadow-blue-500/20')
+                ? (isLight ? 'bg-white text-blue-700 shadow-sm' : 'bg-blue-600 text-white shadow-md')
                 : (isLight ? 'text-slate-600 hover:bg-slate-200/70' : 'text-slate-400 hover:bg-slate-800')
             }`}
           >
@@ -98,7 +98,7 @@ export default function DockableConsole({
             onClick={() => { setActiveTab('copilot'); setIsMinimized(false); }}
             className={`px-3 py-1 rounded-lg font-sans text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               activeTab === 'copilot' && !isMinimized
-                ? (isLight ? 'bg-white text-purple-700 shadow-sm' : 'bg-purple-600 text-white shadow-md shadow-purple-500/20')
+                ? (isLight ? 'bg-white text-purple-700 shadow-sm' : 'bg-purple-600 text-white shadow-md')
                 : (isLight ? 'text-slate-600 hover:bg-slate-200/70' : 'text-slate-400 hover:bg-slate-800')
             }`}
           >

@@ -50,12 +50,12 @@ export function BlastRadiusModal({
     : `Группа портов (${ports.length} шт.)`;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
       <div className={`w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
         isCritical
-          ? 'border-rose-500/50 shadow-rose-950/50'
+          ? 'border-rose-500/50'
           : isHigh
-            ? 'border-amber-500/50 shadow-amber-950/50'
+            ? 'border-amber-500/50'
             : 'border-slate-700 shadow-black/60'
       } ${
         isLight ? 'bg-white text-slate-800' : 'bg-slate-900 text-slate-100'
@@ -86,7 +86,7 @@ export function BlastRadiusModal({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Предупреждение о последствиях (Blast Radius)
               </h2>
               <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border uppercase ${
@@ -100,7 +100,7 @@ export function BlastRadiusModal({
               </span>
             </div>
 
-            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+            <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
               {summaryMessage}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function BlastRadiusModal({
           }`}>
             <div className="flex items-center gap-2">
               <span className="text-slate-400">Коммутатор:</span>
-              <span className="font-bold text-white">{switchData.name}</span>
+              <span className="font-bold text-slate-900 dark:text-white">{switchData.name}</span>
               <span className="text-slate-500">({switchData.model || switchData.vendor})</span>
             </div>
             <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function BlastRadiusModal({
                 <Network className="w-3.5 h-3.5 text-blue-400" />
                 <span>Свитчи цепи</span>
               </div>
-              <div className="text-lg font-bold font-mono text-white">
+              <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
                 {downstreamSwitches.length}
               </div>
             </div>
@@ -153,7 +153,7 @@ export function BlastRadiusModal({
                 <Server className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Серверы / СХД</span>
               </div>
-              <div className="text-lg font-bold font-mono text-white">
+              <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
                 {totalServers + connectedDevices.filter(d => d.type === 'server').length}
               </div>
             </div>
@@ -165,7 +165,7 @@ export function BlastRadiusModal({
                 <Camera className="w-3.5 h-3.5 text-amber-400" />
                 <span>Камеры CCTV</span>
               </div>
-              <div className="text-lg font-bold font-mono text-white">
+              <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
                 {totalCctv + connectedDevices.filter(d => d.type === 'cctv').length}
               </div>
             </div>
@@ -177,7 +177,7 @@ export function BlastRadiusModal({
                 <Wifi className="w-3.5 h-3.5 text-purple-400" />
                 <span>Точки Wi-Fi</span>
               </div>
-              <div className="text-lg font-bold font-mono text-white">
+              <div className="text-lg font-bold font-mono text-slate-900 dark:text-white">
                 {totalAp + connectedDevices.filter(d => d.type === 'ap').length}
               </div>
             </div>
@@ -194,7 +194,7 @@ export function BlastRadiusModal({
               }`}>
                 {/* Source Port */}
                 <div className="flex items-center gap-2 text-xs font-mono">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   <span className="font-bold text-rose-400">{switchData.name}</span>
                   <span className="text-slate-400">[{portTitle}]</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
@@ -206,14 +206,14 @@ export function BlastRadiusModal({
                   {downstreamSwitches.map((ds, idx) => (
                     <div
                       key={ds.id}
-                      className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-xs"
+                      className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center font-bold">
                           {idx + 1}
                         </div>
                         <div>
-                          <div className="font-bold text-white flex items-center gap-1.5">
+                          <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                             <span>{ds.name}</span>
                             <span className="text-[10px] text-slate-400 font-normal font-mono">
                               ({ds.ip || ds.model})
@@ -255,13 +255,13 @@ export function BlastRadiusModal({
               <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                 Прямо подключенные серверы и узлы сети ({connectedDevices.length})
               </label>
-              <div className="divide-y divide-slate-800 border border-slate-800 rounded-xl overflow-hidden bg-slate-950/40">
+              <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/40">
                 {connectedDevices.map((dev, i) => (
                   <div key={i} className="p-2.5 px-3 flex items-center justify-between text-xs hover:bg-slate-900/60 transition-colors">
                     <div className="flex items-center gap-2.5">
                       <div className={`w-2 h-2 rounded-full ${dev.isCritical ? 'bg-rose-500' : 'bg-blue-400'}`} />
                       <div>
-                        <span className="font-bold text-white block">{dev.name}</span>
+                        <span className="font-bold text-slate-900 dark:text-white block">{dev.name}</span>
                         {dev.description && (
                           <span className="text-[11px] text-slate-400">{dev.description}</span>
                         )}
@@ -269,7 +269,7 @@ export function BlastRadiusModal({
                     </div>
 
                     <div className="flex items-center gap-2 font-mono text-[11px]">
-                      {dev.ip && <span className="text-slate-300">{dev.ip}</span>}
+                      {dev.ip && <span className="text-slate-700 dark:text-slate-300">{dev.ip}</span>}
                       {dev.isCritical && (
                         <span className="px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-400 border border-rose-500/30 text-[10px] font-sans font-semibold">
                           Critical
@@ -323,7 +323,7 @@ export function BlastRadiusModal({
                 className="mt-0.5 w-4 h-4 accent-rose-600 rounded cursor-pointer shrink-0"
               />
               <label htmlFor="blastRadiusConfirmCheck" className="text-xs leading-relaxed cursor-pointer select-none">
-                <span className="font-bold text-white block mb-0.5">
+                <span className="font-bold text-slate-900 dark:text-white block mb-0.5">
                   Я подтверждаю отключение и осознаю последствия
                 </span>
                 Я понимаю, что отключение данного порта разорвёт связь с указанными выше коммутаторами, сервисами и пользователями.
@@ -359,10 +359,10 @@ export function BlastRadiusModal({
               type="button"
               onClick={handleExecute}
               disabled={isExecuting || (requiresCheckbox && !isConfirmed)}
-              className={`px-5 py-2 rounded-xl text-white font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              className={`px-5 py-2 rounded-xl text-slate-900 dark:text-white font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                 isCritical
-                  ? 'bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-600/30'
-                  : 'bg-amber-600 hover:bg-amber-500 shadow-lg shadow-amber-600/30'
+                  ? 'bg-rose-600 hover:bg-rose-500 shadow-lg'
+                  : 'bg-amber-600 hover:bg-amber-500 shadow-lg'
               }`}
             >
               {isExecuting ? (

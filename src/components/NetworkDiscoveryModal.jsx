@@ -176,7 +176,7 @@ export function NetworkDiscoveryModal({
   }, [discoveredDevices, filterType]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
       <div className={`w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -215,7 +215,7 @@ export function NetworkDiscoveryModal({
         }`}>
           <div className="flex flex-col sm:flex-row items-end gap-3">
             <div className="flex-1 space-y-1.5 w-full">
-              <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
                 <span>Подсеть CIDR или IP-диапазон:</span>
                 <span className="text-[11px] text-slate-400 font-normal">Пример: 192.168.10.0/24</span>
               </label>
@@ -226,15 +226,15 @@ export function NetworkDiscoveryModal({
                   value={subnetInput}
                   onChange={(e) => setSubnetInput(e.target.value)}
                   placeholder="192.168.10.0/24"
-                  className="w-full h-9 pl-10 pr-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:border-blue-500 outline-none"
+                  className="w-full h-9 pl-10 pr-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-sm focus:border-blue-500 outline-none"
                 />
               </div>
             </div>
 
             {/* Scan Mode Toggle */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300 block">Режим:</label>
-              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-950 border border-slate-800 text-xs h-10">
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block">Режим:</label>
+              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs h-10">
                 <button
                   type="button"
                   onClick={() => setScanMode('auto')}
@@ -260,7 +260,7 @@ export function NetworkDiscoveryModal({
             <button
               onClick={handleStartScan}
               disabled={isScanning || !subnetInput.trim()}
-              className="h-10 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all shrink-0 cursor-pointer"
+              className="h-10 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-lg transition-all shrink-0 cursor-pointer"
             >
               {isScanning ? (
                 <>
@@ -285,7 +285,7 @@ export function NetworkDiscoveryModal({
                   key={v.id}
                   type="button"
                   onClick={() => setSubnetInput(v.subnet)}
-                  className="whitespace-nowrap h-6 px-2.5 rounded-lg btn-secondary font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
+                  className="whitespace-nowrap h-6 px-2.5 rounded-lg btn-secondary font-mono text-[11px] border border-slate-300 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.color || '#3b82f6' }} />
                   <span>{v.name} ({v.subnet})</span>
@@ -295,7 +295,7 @@ export function NetworkDiscoveryModal({
           )}
 
           {/* Options: Ports & SNMP */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs border-t border-slate-800/60">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs border-t border-slate-200 dark:border-slate-800/60">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-slate-400 font-medium">Проверять порты:</span>
               {[
@@ -304,7 +304,7 @@ export function NetworkDiscoveryModal({
                 { port: 443, label: 'HTTPS (443)' },
                 { port: 8291, label: 'MikroTik (8291)' }
               ].map(p => (
-                <label key={p.port} className="flex items-center gap-1 cursor-pointer text-slate-300">
+                <label key={p.port} className="flex items-center gap-1 cursor-pointer text-slate-700 dark:text-slate-300">
                   <input
                     type="checkbox"
                     checked={selectedPorts.includes(p.port)}
@@ -325,7 +325,7 @@ export function NetworkDiscoveryModal({
                 type="text"
                 value={snmpCommunity}
                 onChange={(e) => setSnmpCommunity(e.target.value)}
-                className="w-24 h-6 px-2 bg-slate-950 border border-slate-700 rounded text-white font-mono text-xs outline-none"
+                className="w-24 h-6 px-2 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-white font-mono text-xs outline-none"
               />
             </div>
           </div>
@@ -333,7 +333,7 @@ export function NetworkDiscoveryModal({
 
         {/* Scan Progress Bar */}
         {isScanning && (
-          <div className="w-full bg-slate-800 h-1 overflow-hidden">
+          <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 overflow-hidden">
             <div
               className="bg-blue-500 h-full transition-all duration-300"
               style={{ width: `${scanProgress}%` }}
@@ -352,9 +352,9 @@ export function NetworkDiscoveryModal({
 
           {/* Results Summary Bar */}
           {discoveredDevices.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-white">
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
                   Найдено устройств: {discoveredDevices.length}
                 </span>
                 <span className="text-xs text-slate-400">
@@ -364,7 +364,7 @@ export function NetworkDiscoveryModal({
 
               <div className="flex items-center gap-2">
                 {/* Filter buttons */}
-                <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-950 border border-slate-800 text-xs">
+                <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
                   <button
                     type="button"
                     onClick={() => setFilterType('all')}
@@ -398,10 +398,10 @@ export function NetworkDiscoveryModal({
           {/* Empty state */}
           {!isScanning && discoveredDevices.length === 0 && !scanError && (
             <div className="text-center py-12 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-500 mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 mx-auto">
                 <Radio className="w-6 h-6" />
               </div>
-              <h3 className="text-sm font-bold text-white">Сканирование ещё не запускалось</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Сканирование ещё не запускалось</h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                 Задайте CIDR диапазон сети и нажмите кнопку сканирования. Система опросит адреса по ICMP/ARP, определит вендора по MAC-адресу OUI и вычитает имя хоста по SNMP.
               </p>
@@ -410,7 +410,7 @@ export function NetworkDiscoveryModal({
 
           {/* Device List Table */}
           {filteredDevices.length > 0 && (
-            <div className="rounded-xl border border-slate-800 overflow-hidden">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
               <table className="w-full text-xs text-left">
                 <thead className={`text-[11px] font-semibold border-b ${
                   isLight ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -423,7 +423,7 @@ export function NetworkDiscoveryModal({
                     <th className="py-2.5 px-3 text-right">Действие</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                   {filteredDevices.map(dev => {
                     const isAdded = addedSwitchIds.has(dev.id);
                     const isInDb = dev.isAlreadyInDb || isAdded;
@@ -432,7 +432,7 @@ export function NetworkDiscoveryModal({
                     return (
                       <tr key={dev.id} className="hover:bg-slate-900/60 transition-colors">
                         {/* IP & Type */}
-                        <td className="py-2.5 px-3 font-bold text-white">
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
                           <div className="flex items-center gap-2">
                             <span>{dev.ip}</span>
                             {dev.deviceType === 'switch' && (
@@ -450,7 +450,7 @@ export function NetworkDiscoveryModal({
                         {/* Vendor & MAC */}
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-sans font-bold text-slate-200 block">{dev.vendor}</span>
+                            <span className="font-sans font-bold text-slate-800 dark:text-slate-200 block">{dev.vendor}</span>
                             {isSnr && (
                               <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-sans">
                                 НАГ
@@ -463,9 +463,9 @@ export function NetworkDiscoveryModal({
                         {/* Hostname, Model & Specs */}
                         <td className="py-2.5 px-3 font-sans">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-bold text-white">{dev.hostname}</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{dev.hostname}</span>
                             {dev.model && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-mono">
+                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">
                                 {dev.model}
                               </span>
                             )}
@@ -490,7 +490,7 @@ export function NetworkDiscoveryModal({
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
                             {(dev.openPorts || []).map(p => (
-                              <span key={p} className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
+                              <span key={p} className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                 :{p}
                               </span>
                             ))}
@@ -511,10 +511,10 @@ export function NetworkDiscoveryModal({
                             <button
                               type="button"
                               onClick={() => handleAddSwitch(dev)}
-                              className={`px-2.5 py-1 rounded-lg text-white font-semibold text-[11px] flex items-center gap-1 ml-auto cursor-pointer shadow-xs transition-colors ${
+                              className={`px-2.5 py-1 rounded-lg text-slate-900 dark:text-white font-semibold text-[11px] flex items-center gap-1 ml-auto cursor-pointer shadow-xs transition-colors ${
                                 isSnr 
-                                  ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20' 
-                                  : 'bg-blue-600 hover:bg-blue-500 shadow-blue-500/20'
+                                  ? 'bg-emerald-600 hover:bg-emerald-500' 
+                                  : 'bg-blue-600 hover:bg-blue-500'
                               }`}
                             >
                               <Plus className="w-3 h-3" />
@@ -542,7 +542,7 @@ export function NetworkDiscoveryModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer"
+            className="h-9 px-5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
           >
             Закрыть
           </button>

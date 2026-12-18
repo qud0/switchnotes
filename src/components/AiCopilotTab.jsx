@@ -226,7 +226,7 @@ export default function AiCopilotTab({
                 </button>
                 <button
                   onClick={() => handleApplyFix(diagnosis.remediationScript)}
-                  className="px-3 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 transition-all shadow-md shadow-blue-500/20"
+                  className="px-3 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 transition-all shadow-md"
                 >
                   <Zap className="w-3 h-3 text-amber-300" />
                   <span>{fixApplied ? 'Применено!' : 'Применить исправление'}</span>

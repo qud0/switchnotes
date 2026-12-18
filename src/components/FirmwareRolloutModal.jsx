@@ -176,7 +176,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div className={`w-full max-w-4xl rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -741,7 +741,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
               <button
                 onClick={handleRunPreflight}
                 disabled={preflightLoading || selectedSwitchIds.size === 0}
-                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-600/20 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 {preflightLoading ? <Activity className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
                 <span>Запустить Pre-Flight Аудит ({selectedSwitchIds.size})</span>
@@ -752,7 +752,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
               <button
                 onClick={() => setStep(3)}
                 disabled={preflightReport?.overallStatus === 'BLOCKED'}
-                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-600/20 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 <span>Настроить Canary-раскатку</span>
                 <ChevronRight className="w-4 h-4" />
@@ -763,7 +763,7 @@ export function FirmwareRolloutModal({ isOpen, onClose, switches = [], theme = '
               <button
                 onClick={handleStartRollout}
                 disabled={isStartingRollout || !canarySwitchId}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/25 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer"
               >
                 {isStartingRollout ? <Activity className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-white" />}
                 <span>Запустить конвейер обновления</span>

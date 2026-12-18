@@ -274,7 +274,7 @@ export default function WebSshModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
       <div className={`flex flex-col rounded-2xl border shadow-2xl overflow-hidden transition-all duration-200 ${
         isFullscreen
           ? 'fixed inset-2 z-50 w-[calc(100vw-16px)] h-[calc(100vh-16px)]'

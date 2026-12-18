@@ -101,7 +101,11 @@ export function PortTrafficHistory({
           type="button"
           onClick={fetchHistory}
           disabled={loading}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer"
+          className={`p-1 rounded-sm transition-colors cursor-pointer ${
+            isLight
+              ? 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+          }`}
           title="Обновить метрики"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -117,7 +121,7 @@ export function PortTrafficHistory({
             <ArrowDown className="w-3 h-3" />
             <span>Rx Вход</span>
           </div>
-          <div className="text-sm font-bold font-mono text-emerald-400">
+          <div className={`text-sm font-bold font-mono ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
             {latest.rxMbps?.toFixed ? latest.rxMbps.toFixed(1) : latest.rxMbps} <span className="text-[10px] text-slate-500">M</span>
           </div>
         </div>
@@ -125,11 +129,11 @@ export function PortTrafficHistory({
         <div className={`p-2 rounded-lg border ${
           isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
         }`}>
-          <div className="flex items-center gap-1 text-[10px] text-blue-400 font-semibold mb-0.5">
+          <div className={`flex items-center gap-1 text-[10px] font-semibold mb-0.5 ${isLight ? 'text-blue-600' : 'text-blue-400'}`}>
             <ArrowUp className="w-3 h-3" />
             <span>Tx Выход</span>
           </div>
-          <div className="text-sm font-bold font-mono text-blue-400">
+          <div className={`text-sm font-bold font-mono ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
             {latest.txMbps?.toFixed ? latest.txMbps.toFixed(1) : latest.txMbps} <span className="text-[10px] text-slate-500">M</span>
           </div>
         </div>
@@ -137,33 +141,35 @@ export function PortTrafficHistory({
         <div className={`p-2 rounded-lg border ${
           isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
         }`}>
-          <div className="text-[10px] text-slate-400 font-semibold mb-0.5">
+          <div className={`text-[10px] font-semibold mb-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
             Ошибки CRC
           </div>
-          <div className={`text-sm font-bold font-mono ${latest.inErrors > 0 ? 'text-rose-500' : 'text-slate-300'}`}>
+          <div className={`text-sm font-bold font-mono ${latest.inErrors > 0 ? 'text-rose-600' : (isLight ? 'text-slate-700' : 'text-slate-300')}`}>
             {latest.inErrors || 0} <span className="text-[10px] text-slate-500">err</span>
           </div>
         </div>
       </div>
 
       {/* SVG Chart */}
-      <div className="relative w-full rounded-lg overflow-hidden border border-slate-800/60 bg-slate-950/40 p-1">
+      <div className={`relative w-full rounded-sm overflow-hidden border p-1 ${
+        isLight ? 'border-slate-200 bg-white' : 'border-slate-800/60 bg-slate-950/40'
+      }`}>
         <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full h-24 overflow-visible">
           <defs>
             <linearGradient id="ptRxGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#10b981" stopOpacity={isLight ? '0.28' : '0.45'} />
               <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id="ptTxGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.35" />
+              <stop offset="0%" stopColor="#3b82f6" stopOpacity={isLight ? '0.22' : '0.35'} />
               <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
           {/* Grid lines */}
-          <line x1={padX} y1={padY} x2={chartW - padX} y2={padY} stroke="#334155" strokeDasharray="3 3" strokeOpacity="0.4" />
-          <line x1={padX} y1={chartH / 2} x2={chartW - padX} y2={chartH / 2} stroke="#334155" strokeDasharray="3 3" strokeOpacity="0.4" />
-          <line x1={padX} y1={chartH - padY} x2={chartW - padX} y2={chartH - padY} stroke="#334155" strokeOpacity="0.6" />
+          <line x1={padX} y1={padY} x2={chartW - padX} y2={padY} stroke={isLight ? '#cbd5e1' : '#334155'} strokeDasharray="3 3" strokeOpacity={isLight ? '0.8' : '0.4'} />
+          <line x1={padX} y1={chartH / 2} x2={chartW - padX} y2={chartH / 2} stroke={isLight ? '#cbd5e1' : '#334155'} strokeDasharray="3 3" strokeOpacity={isLight ? '0.8' : '0.4'} />
+          <line x1={padX} y1={chartH - padY} x2={chartW - padX} y2={chartH - padY} stroke={isLight ? '#94a3b8' : '#334155'} strokeOpacity={isLight ? '0.7' : '0.6'} />
 
           {/* Rx Area & Line */}
           <path d={rxArea} fill="url(#ptRxGrad)" />
@@ -174,12 +180,14 @@ export function PortTrafficHistory({
           <path d={txD} fill="none" stroke="#3b82f6" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="4 2" />
         </svg>
 
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 px-2 pt-1 border-t border-slate-800/40">
+        <div className={`flex items-center justify-between text-[10px] font-mono px-2 pt-1 border-t ${
+          isLight ? 'text-slate-500 border-slate-200' : 'text-slate-400 border-slate-800/40'
+        }`}>
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-emerald-400">
+            <span className={`flex items-center gap-1 ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
               <span className="w-2 h-0.5 bg-emerald-500 inline-block" /> Пик Rx: {peakRx} Мбит/с
             </span>
-            <span className="flex items-center gap-1 text-blue-400">
+            <span className={`flex items-center gap-1 ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
               <span className="w-2 h-0.5 bg-blue-500 inline-block" /> Пик Tx: {peakTx} Мбит/с
             </span>
           </div>

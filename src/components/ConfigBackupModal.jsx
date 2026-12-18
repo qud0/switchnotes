@@ -569,7 +569,7 @@ export function ConfigBackupModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
       <div className={`border rounded-2xl w-full max-w-6xl shadow-2xl flex flex-col h-[94vh] overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-700/80 text-slate-100'
       }`}>
@@ -790,7 +790,7 @@ export function ConfigBackupModal({
                     <button
                       type="submit"
                       disabled={fetchingSsh}
-                      className="w-full h-8 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+                      className="w-full h-8 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer"
                     >
                       {fetchingSsh ? (
                         <>
@@ -845,7 +845,7 @@ export function ConfigBackupModal({
                             isSelected
                               ? isLight
                                 ? 'bg-blue-50 border-blue-500 shadow-sm ring-1 ring-blue-500/40'
-                                : 'bg-slate-900 border-blue-500 shadow-md shadow-blue-500/10 ring-1 ring-blue-500/50'
+                                : 'bg-slate-900 border-blue-500 shadow-md ring-1 ring-blue-500/50'
                               : isLight
                               ? 'bg-white border-slate-200 hover:border-slate-300'
                               : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
@@ -908,17 +908,17 @@ export function ConfigBackupModal({
               </div>
 
               {/* Right Panel: Active Configuration Viewer */}
-              <div className="flex-1 overflow-hidden flex flex-col bg-slate-950 text-slate-100">
+              <div className="flex-1 overflow-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-100">
                 {activeBackup ? (
                   <>
                     {/* Viewer Header */}
-                    <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs shrink-0">
+                    <div className="px-4 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs shrink-0">
                       <div className="flex items-center gap-2">
                         <FileCode className="w-4 h-4 text-blue-400" />
-                        <span className="font-mono font-bold text-white">
+                        <span className="font-mono font-bold text-slate-900 dark:text-white">
                           Конфигурация от {new Date(activeBackup.timestamp).toLocaleString('ru-RU')}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg bg-slate-800 text-slate-400">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400">
                           {activeBackup.author}
                         </span>
                       </div>
@@ -927,7 +927,7 @@ export function ConfigBackupModal({
                         {/* Search input inside text */}
                         <div className="relative">
                           <Search className="w-3 h-3 text-slate-500 absolute left-2 top-1/2 -translate-y-1/2" />
-                          <input type="text" value={configSearch} onChange={(e) => setConfigSearch(e.target.value)} placeholder="Поиск по конфигу..." className="ui-input h-7 w-36 sm:w-48 pl-6 pr-2 rounded-lg text-xs font-mono text-white" />
+                          <input type="text" value={configSearch} onChange={(e) => setConfigSearch(e.target.value)} placeholder="Поиск по конфигу..." className="ui-input h-7 w-36 sm:w-48 pl-6 pr-2 rounded-lg text-xs font-mono text-slate-900 dark:text-white" />
                         </div>
 
                         {/* Copy Button */}
@@ -999,7 +999,7 @@ export function ConfigBackupModal({
 
           {/* TAB 2: VISUAL DIFF VIEWER */}
           {activeTab === 'diff' && (
-            <div className="flex-1 overflow-hidden flex flex-col bg-slate-950 text-slate-100">
+            <div className="flex-1 overflow-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-100">
               {/* Diff Controls Header */}
               <div className={`p-3 border-b flex flex-wrap items-center justify-between gap-3 text-xs shrink-0 ${
                 isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-200'
@@ -1054,7 +1054,7 @@ export function ConfigBackupModal({
                   )}
 
                   {/* View Mode Toggle: Side-by-Side vs Unified */}
-                  <div className="flex items-center p-0.5 rounded-lg border border-slate-700 bg-slate-950 ml-2">
+                  <div className="flex items-center p-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 ml-2">
                     <button
                       onClick={() => setDiffViewMode('side-by-side')}
                       className={`h-6 px-2 rounded text-[11px] font-medium cursor-pointer transition-colors ${
@@ -1077,7 +1077,7 @@ export function ConfigBackupModal({
                   {rollbackResult && !diffResult.isIdentical && (
                     <button
                       onClick={() => setShowRollbackModal(true)}
-                      className="h-7 px-2.5 rounded-lg bg-linear-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer ml-1 transition-all shrink-0"
+                      className="h-7 px-2.5 rounded-lg bg-linear-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-slate-900 dark:text-white text-xs font-semibold flex items-center gap-1.5 shadow-md cursor-pointer ml-1 transition-all shrink-0"
                       title="Сгенерировать команды отката к версии A"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -1093,7 +1093,7 @@ export function ConfigBackupModal({
                   <div className="flex items-center gap-2">
                     <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
                     <span>
-                      <strong className="text-white">Дрифт конфигурации:</strong> Последняя ревизия содержит 
+                      <strong className="text-slate-900 dark:text-white">Дрифт конфигурации:</strong> Последняя ревизия содержит 
                       <span className="text-emerald-400 font-mono font-bold"> +{configDrift.added}</span> и 
                       <span className="text-rose-400 font-mono font-bold"> -{configDrift.removed}</span> строк по сравнению с предыдущей.
                     </span>
@@ -1118,8 +1118,8 @@ export function ConfigBackupModal({
                   /* Side-by-Side View */
                   <div className="grid grid-cols-2 gap-2 min-w-[700px]">
                     {/* Left Pane (Base A) */}
-                    <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/80">
-                      <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400 font-bold flex items-center justify-between">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/80">
+                      <div className="px-3 py-1.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 font-bold flex items-center justify-between">
                         <span>Базовая версия (A)</span>
                         <span>{diffResult.stats.totalA} строк</span>
                       </div>
@@ -1148,8 +1148,8 @@ export function ConfigBackupModal({
                     </div>
 
                     {/* Right Pane (New B) */}
-                    <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/80">
-                      <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400 font-bold flex items-center justify-between">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/80">
+                      <div className="px-3 py-1.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 font-bold flex items-center justify-between">
                         <span>Новая версия (B)</span>
                         <span>{diffResult.stats.totalB} строк</span>
                       </div>
@@ -1179,7 +1179,7 @@ export function ConfigBackupModal({
                   </div>
                 ) : (
                   /* Unified View (Git Diff style) */
-                  <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/80 p-2 space-y-0.5">
+                  <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/80 p-2 space-y-0.5">
                     {diffResult.rows.map((row, idx) => {
                       const isAdded = row.type === 'added';
                       const isRemoved = row.type === 'removed';
@@ -1215,7 +1215,7 @@ export function ConfigBackupModal({
 
           {/* TAB: CONFIG DRIFT RADAR & 2-WAY SYNC */}
           {activeTab === 'drift' && (
-            <div className="flex-1 overflow-hidden flex flex-col bg-slate-950 text-slate-100">
+            <div className="flex-1 overflow-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-100">
               {/* Drift Top Action & Status Bar */}
               <div className={`p-3 border-b flex flex-wrap items-center justify-between gap-3 text-xs shrink-0 ${
                 isLight ? 'bg-slate-100 border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-200'
@@ -1262,7 +1262,7 @@ export function ConfigBackupModal({
                     type="button"
                     onClick={handleReconcileRollback}
                     disabled={isRollingBackDrift || (!activeDriftDiff || activeDriftDiff.isIdentical)}
-                    className="h-7 px-3 rounded-lg bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 disabled:opacity-40 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer transition-all"
+                    className="h-7 px-3 rounded-lg bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 disabled:opacity-40 text-slate-900 dark:text-white font-semibold flex items-center gap-1.5 shadow-md cursor-pointer transition-all"
                     title="Выполнить безопасный откат настроек свитча к эталону с защитой Guardrails"
                   >
                     <RotateCcw className={`w-3.5 h-3.5 ${isRollingBackDrift ? 'animate-spin' : ''}`} />
@@ -1277,7 +1277,7 @@ export function ConfigBackupModal({
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>
-                      <strong className="text-white">Обнаружен дрифт конфигурации:</strong> на коммутаторе имеются неавторизованные расхождения с эталоном.
+                      <strong className="text-slate-900 dark:text-white">Обнаружен дрифт конфигурации:</strong> на коммутаторе имеются неавторизованные расхождения с эталоном.
                       {activeDriftDiff && (
                         <> Добавлено: <span className="text-emerald-400 font-mono font-bold">+{activeDriftDiff.stats.added}</span>, Удалено: <span className="text-rose-400 font-mono font-bold">-{activeDriftDiff.stats.removed}</span> строк.</>
                       )}
@@ -1292,7 +1292,7 @@ export function ConfigBackupModal({
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>
-                      <strong className="text-white">Конфигурация синхронизирована:</strong> коммутатор полностью соответствует эталону (Golden Baseline).
+                      <strong className="text-slate-900 dark:text-white">Конфигурация синхронизирована:</strong> коммутатор полностью соответствует эталону (Golden Baseline).
                     </span>
                   </div>
                   <span className="text-[11px] font-mono text-slate-400">
@@ -1316,7 +1316,7 @@ export function ConfigBackupModal({
                       <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                         <CheckCircle2 className="w-6 h-6" />
                       </div>
-                      <h4 className="text-sm font-bold text-white">Полное соответствие эталону</h4>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">Полное соответствие эталону</h4>
                       <p className="text-xs text-slate-400 max-w-md">
                         Текущий running-config на коммутаторе <strong>{switchData.name}</strong> полностью идентичен утвержденному Golden Baseline. Несанкционированных изменений не зафиксировано.
                       </p>
@@ -1324,8 +1324,8 @@ export function ConfigBackupModal({
                   ) : (
                     <div className="grid grid-cols-2 gap-2 min-w-[700px]">
                       {/* Left Pane: Golden Baseline */}
-                      <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/80">
-                        <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-amber-400 font-bold flex items-center justify-between">
+                      <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/80">
+                        <div className="px-3 py-1.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] text-amber-400 font-bold flex items-center justify-between">
                           <span className="flex items-center gap-1">
                             <span>⭐ Эталон (Golden Baseline)</span>
                           </span>
@@ -1356,8 +1356,8 @@ export function ConfigBackupModal({
                       </div>
 
                       {/* Right Pane: Current Running Config */}
-                      <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/80">
-                        <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-emerald-400 font-bold flex items-center justify-between">
+                      <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950/80">
+                        <div className="px-3 py-1.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] text-emerald-400 font-bold flex items-center justify-between">
                           <span className="flex items-center gap-1">
                             <span>⚡ Текущий Running-Config ({switchData.ip})</span>
                           </span>
@@ -1390,10 +1390,10 @@ export function ConfigBackupModal({
                   )
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
+                    <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
                       <RefreshCw className="w-6 h-6" />
                     </div>
-                    <h4 className="text-sm font-bold text-white">Данные дрифта еще не загружены</h4>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">Данные дрифта еще не загружены</h4>
                     <p className="text-xs text-slate-400 max-w-sm">
                       Нажмите кнопку «Проверить дрифт», чтобы подключиться к оборудованию по SSH и построить интерактивное сравнение с эталоном.
                     </p>
@@ -1424,7 +1424,7 @@ export function ConfigBackupModal({
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-slate-500">Платформа:</span>
-                  <span className="font-mono font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200">
+                  <span className="font-mono font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                     {switchData.vendor} ({switchData.vendor === 'MikroTik' ? 'RouterOS CLI' : 'Cisco-like CLI'})
                   </span>
                 </div>
@@ -1438,28 +1438,28 @@ export function ConfigBackupModal({
                     <button
                       type="button"
                       onClick={() => setCliCommand('/interface print brief')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       /interface print
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('/interface ethernet print detail')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       /interface ethernet detail
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('/ip route print')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       /ip route print
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('/system resource print')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       /system resource print
                     </button>
@@ -1469,28 +1469,28 @@ export function ConfigBackupModal({
                     <button
                       type="button"
                       onClick={() => setCliCommand('show ip interface brief')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       show ip int brief
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('show vlan')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       show vlan
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('show mac-address-table')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       show mac-address-table
                     </button>
                     <button
                       type="button"
                       onClick={() => setCliCommand('show version')}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono"
                     >
                       show version
                     </button>
@@ -1506,7 +1506,7 @@ export function ConfigBackupModal({
                   </span>
                   <input type="text" value={cliCommand} onChange={(e) => setCliCommand(e.target.value)} placeholder={ switchData.vendor === 'MikroTik' ? 'Введите команду (например: /interface vlan print или /system reboot)' : 'Введите команду (например: show running-config interface gigabitethernet 1/0/1)' } className={`w-full h-9 pl-7 pr-3 rounded-xl border font-mono text-xs transition-all ui-input`} />
                 </div>
-                <label className="flex items-center gap-1.5 px-2.5 h-9 rounded-xl border border-slate-700/60 bg-slate-900/40 text-xs text-slate-300 cursor-pointer select-none whitespace-nowrap" title="Перед выполнением ставит таймер автоотката (3 мин) и снимает его только если свитч отвечает после команды">
+                <label className="flex items-center gap-1.5 px-2.5 h-9 rounded-xl border border-slate-300 dark:border-slate-700/60 bg-white dark:bg-slate-900/40 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none whitespace-nowrap" title="Перед выполнением ставит таймер автоотката (3 мин) и снимает его только если свитч отвечает после команды">
                   <input
                     type="checkbox"
                     checked={commitConfirmed}
@@ -1528,8 +1528,8 @@ export function ConfigBackupModal({
               {/* CLI Output Console & History */}
               <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-3 gap-4 min-h-0">
                 {/* Main Console Output */}
-                <div className="lg:col-span-2 flex flex-col border border-slate-800 rounded-xl overflow-hidden bg-slate-950">
-                  <div className="px-3 py-2 border-b border-slate-800 bg-slate-900/60 flex items-center justify-between text-xs text-slate-400">
+                <div className="lg:col-span-2 flex flex-col border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950">
+                  <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-400">
                     <span className="font-mono font-medium flex items-center gap-1.5">
                       <span className={`w-2 h-2 rounded-full ${cliOutputSuccess ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                       SSH Console Output
@@ -1547,7 +1547,7 @@ export function ConfigBackupModal({
                       </button>
                     )}
                   </div>
-                  <div className="flex-1 p-3 overflow-auto font-mono text-xs text-slate-200 whitespace-pre-wrap select-text bg-slate-950/90 leading-relaxed">
+                  <div className="flex-1 p-3 overflow-auto font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap select-text bg-slate-50 dark:bg-slate-950/90 leading-relaxed">
                     {cliOutput ? cliOutput : (
                       <span className="text-slate-600 italic">
                         Введите команду выше и нажмите "Отправить" для выполнения на коммутаторе.
@@ -1557,8 +1557,8 @@ export function ConfigBackupModal({
                 </div>
 
                 {/* History Sidebar */}
-                <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950 flex flex-col">
-                  <div className="px-3 py-2 border-b border-slate-800 bg-slate-900/60 text-xs font-semibold text-slate-300">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950 flex flex-col">
+                  <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs font-semibold text-slate-700 dark:text-slate-300">
                     История выполненных команд ({cliHistory.length})
                   </div>
                   <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
@@ -1575,7 +1575,7 @@ export function ConfigBackupModal({
                             setCliOutput(item.output);
                             setCliOutputSuccess(item.success);
                           }}
-                          className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800/60 text-xs cursor-pointer transition-colors"
+                          className="p-2 rounded-lg bg-white dark:bg-slate-900/80 hover:bg-slate-800 border border-slate-200 dark:border-slate-800/60 text-xs cursor-pointer transition-colors"
                         >
                           <div className="flex items-center justify-between text-[10px] text-slate-500 mb-0.5">
                             <span className={item.success ? 'text-emerald-400' : 'text-rose-400'}>
@@ -1583,7 +1583,7 @@ export function ConfigBackupModal({
                             </span>
                             <span>{item.time}</span>
                           </div>
-                          <div className="font-mono font-medium text-slate-300 truncate">
+                          <div className="font-mono font-medium text-slate-700 dark:text-slate-300 truncate">
                             {item.cmd}
                           </div>
                         </div>
@@ -1667,7 +1667,7 @@ export function ConfigBackupModal({
                         </div>
                         <div className="space-y-1">
                           {triggerResult.results?.map(res => (
-                            <div key={res.switchId} className="text-xs flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+                            <div key={res.switchId} className="text-xs flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
                               <span className="font-mono font-medium">{res.switchName}</span>
                               <div className="flex items-center gap-2">
                                 {res.success ? (
@@ -1817,7 +1817,7 @@ export function ConfigBackupModal({
                         isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/60 border-slate-800'
                       }`}>
                         <span className="text-[11px] text-slate-400 block font-medium">Каталог репозитория:</span>
-                        <span className="font-mono text-xs font-bold text-slate-200 truncate block mt-0.5">
+                        <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 truncate block mt-0.5">
                           {gitStatus?.repoPath || 'data/git-backups'}
                         </span>
                       </div>
@@ -1848,7 +1848,7 @@ export function ConfigBackupModal({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <ExternalLink className="w-4 h-4 text-purple-400" />
-                          <h4 className="text-xs font-bold text-slate-200">
+                          <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
                             Удаленный Git-репозиторий (Remote Origin)
                           </h4>
                         </div>
@@ -1864,7 +1864,7 @@ export function ConfigBackupModal({
                         <button
                           type="submit"
                           disabled={savingGitRemote}
-                          className="whitespace-nowrap h-9 px-3 rounded-lg border border-slate-700 btn-secondary text-xs font-medium cursor-pointer transition-colors shrink-0"
+                          className="whitespace-nowrap h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 btn-secondary text-xs font-medium cursor-pointer transition-colors shrink-0"
                         >
                           {savingGitRemote ? 'Сохранение...' : 'Задать Remote'}
                         </button>
@@ -1883,9 +1883,9 @@ export function ConfigBackupModal({
                     </div>
 
                     {/* Commit History Log */}
-                    <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950 flex flex-col">
-                      <div className="px-4 py-2.5 border-b border-slate-800 bg-slate-900/60 flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-300 flex items-center gap-2">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950 flex flex-col">
+                      <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                           <GitCommit className="w-4 h-4 text-indigo-400" />
                           <span>История коммитов (Git Log)</span>
                         </span>
@@ -1894,7 +1894,7 @@ export function ConfigBackupModal({
                         </span>
                       </div>
 
-                      <div className="divide-y divide-slate-800/80 max-h-72 overflow-y-auto">
+                      <div className="divide-y divide-slate-200 dark:divide-slate-800/80 max-h-72 overflow-y-auto">
                         {!gitStatus?.commits || gitStatus.commits.length === 0 ? (
                           <div className="p-6 text-center text-xs text-slate-500">
                             В репозитории пока нет коммитов. Нажмите «Синхронизировать все в Git».
@@ -1907,7 +1907,7 @@ export function ConfigBackupModal({
                                   <span className="font-mono font-bold text-indigo-400 bg-indigo-500/10 px-1.5 py-0.2 rounded-xs border border-indigo-500/20 text-[10px]">
                                     {c.shortHash}
                                   </span>
-                                  <span className="font-mono font-medium text-slate-200 truncate">
+                                  <span className="font-mono font-medium text-slate-800 dark:text-slate-200 truncate">
                                     {c.message}
                                   </span>
                                 </div>
@@ -1925,13 +1925,13 @@ export function ConfigBackupModal({
 
                     {/* Files inside repo */}
                     {gitStatus?.files && gitStatus.files.length > 0 && (
-                      <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950">
-                        <div className="px-4 py-2.5 border-b border-slate-800 bg-slate-900/60 text-xs font-bold text-slate-300">
+                      <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-950">
+                        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs font-bold text-slate-700 dark:text-slate-300">
                           Файлы в Git-репозитории ({gitStatus.files.length})
                         </div>
                         <div className="p-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                           {gitStatus.files.map(f => (
-                            <div key={f.path} className="p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 flex items-center justify-between text-slate-300">
+                            <div key={f.path} className="p-2 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-slate-700 dark:text-slate-300">
                               <span className="truncate text-blue-400">{f.path}</span>
                               <span className="text-[10px] text-slate-500 shrink-0 ml-2">
                                 {Math.round(f.sizeBytes / 1024 * 10) / 10} КБ
@@ -1950,7 +1950,7 @@ export function ConfigBackupModal({
 
         {/* ROLLBACK MODAL DRAWER */}
         {showRollbackModal && rollbackResult && (
-          <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
             <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-2xl flex flex-col overflow-hidden ${
               isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
             }`}>
@@ -2036,7 +2036,7 @@ export function ConfigBackupModal({
               )}
 
               {/* Script code preview */}
-              <div className="flex-1 overflow-auto p-4 bg-slate-950 font-mono text-xs text-slate-200 leading-relaxed max-h-80 select-text">
+              <div className="flex-1 overflow-auto p-4 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-800 dark:text-slate-200 leading-relaxed max-h-80 select-text">
                 <pre className="space-y-0.5">
                   {rollbackResult.script.split('\n').map((line, idx) => (
                     <div key={idx} className="flex hover:bg-slate-900 px-1 rounded-xs">
@@ -2057,22 +2057,22 @@ export function ConfigBackupModal({
               }`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs text-slate-400 font-medium">SSH доступ:</span>
-                  <input type="text" value={sshHost} onChange={(e) => setSshHost(e.target.value)} placeholder="Хост IP" className="ui-input h-9 w-28 px-2 rounded-lg text-xs font-mono text-white" />
-                  <input type="text" value={sshUser} onChange={(e) => setSshUser(e.target.value)} placeholder="Логин" className="ui-input h-9 w-20 px-2 rounded-lg text-xs font-mono text-white" />
-                  <input type="password" value={sshPassword} onChange={(e) => setSshPassword(e.target.value)} placeholder="Пароль" className="ui-input h-9 w-24 px-2 rounded-lg text-xs font-mono text-white" />
+                  <input type="text" value={sshHost} onChange={(e) => setSshHost(e.target.value)} placeholder="Хост IP" className="ui-input h-9 w-28 px-2 rounded-lg text-xs font-mono text-slate-900 dark:text-white" />
+                  <input type="text" value={sshUser} onChange={(e) => setSshUser(e.target.value)} placeholder="Логин" className="ui-input h-9 w-20 px-2 rounded-lg text-xs font-mono text-slate-900 dark:text-white" />
+                  <input type="password" value={sshPassword} onChange={(e) => setSshPassword(e.target.value)} placeholder="Пароль" className="ui-input h-9 w-24 px-2 rounded-lg text-xs font-mono text-slate-900 dark:text-white" />
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setShowRollbackModal(false)}
-                    className="h-9 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-medium cursor-pointer transition-colors"
+                    className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium cursor-pointer transition-colors"
                   >
                     Закрыть
                   </button>
                   <button
                     onClick={handleApplyRollback}
                     disabled={isApplyingRollback || !rollbackResult.rollbackCommandsCount}
-                    className="h-9 px-4 rounded-xl bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer transition-all disabled:opacity-50"
+                    className="h-9 px-4 rounded-xl bg-linear-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-slate-900 dark:text-white text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer transition-all disabled:opacity-50"
                   >
                     {isApplyingRollback ? (
                       <>

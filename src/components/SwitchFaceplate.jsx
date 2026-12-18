@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { PortItem } from './PortItem';
 import { VlanBadge } from './VlanBadge';
 import { PortTable } from './PortTable';
 import { BatchPortActionBar } from './BatchPortActionBar';
 import { PortProfileModal } from './PortProfileModal';
 import { SfpDdmModal } from './SfpDdmModal';
+import { SnmpSyncModal } from './SnmpSyncModal';
 import DockableConsole from './DockableConsole';
 import TimeMachineSlider from './TimeMachineSlider';
 import { checkVlanMismatch } from '../utils/vlanMismatch';
@@ -39,9 +40,12 @@ import {
   X,
   GitCompare,
   Wrench,
-  Type
+  Type,
+  ChevronDown,
+  Layers
 } from 'lucide-react';
 import { api } from '../api';
+import { useAuth } from '../context/AuthContext';
 
 export function SwitchFaceplate({
   switchData,
@@ -62,6 +66,7 @@ export function SwitchFaceplate({
   onReloadData,
   theme = 'dark'
 }) {
+  const { canEdit, canAdmin, role } = useAuth();
   const isLight = theme === 'light';
   const [activeTab, setActiveTab] = useState('faceplate'); // 'faceplate' or 'table'
   const [highlightVlanId, setHighlightVlanId] = useState(null);
@@ -228,19 +233,27 @@ export function SwitchFaceplate({
       case 'classic':
       default:
         return {
-          chassis: isLight ? 'bg-gradient-to-b from-[#e2e8f0] via-[#f1f5f9] to-[#cbd5e1] border-slate-300 shadow-xl text-slate-900' : 'bg-gradient-to-b from-slate-900 via-slate-925 to-slate-950 border-slate-700/80 text-slate-100 shadow-2xl',
-          ears: isLight ? 'bg-gradient-to-r from-slate-300 via-slate-200 to-slate-300 border-slate-300 text-slate-600 shadow-inner' : 'bg-gradient-to-r from-slate-800 to-slate-900 border-slate-700/70 text-slate-400',
-          rightEar: isLight ? 'bg-gradient-to-l from-slate-300 via-slate-200 to-slate-300 border-slate-300 text-slate-600 shadow-inner' : 'bg-gradient-to-l from-slate-800 to-slate-900 border-slate-700/70 text-slate-400',
-          screws: isLight ? 'border-slate-400 bg-slate-200 shadow-xs' : 'border-slate-600 bg-slate-950',
-          screwDot: isLight ? 'bg-slate-400' : 'bg-slate-700',
-          leftPanelBorder: isLight ? 'border-slate-300' : 'border-slate-800',
-          leftPanelText: isLight ? 'text-slate-900' : 'text-slate-200',
+          chassis: isLight
+            ? 'bg-[#e5e7eb] border-slate-400 text-slate-900'
+            : 'bg-[#1c2026] border-slate-600/80 text-slate-100',
+          ears: isLight
+            ? 'bg-[#d1d5db] border-slate-400 text-slate-600'
+            : 'bg-[#14171c] border-slate-700 text-slate-500',
+          rightEar: isLight
+            ? 'bg-[#d1d5db] border-slate-400 text-slate-600'
+            : 'bg-[#14171c] border-slate-700 text-slate-500',
+          screws: isLight
+            ? 'border-slate-500 bg-slate-300'
+            : 'border-slate-600 bg-slate-800',
+          screwDot: isLight ? 'bg-slate-500' : 'bg-slate-600',
+          leftPanelBorder: isLight ? 'border-slate-400/70' : 'border-slate-700',
+          leftPanelText: isLight ? 'text-slate-900' : 'text-slate-100',
           modelText: isLight ? 'text-slate-600' : 'text-slate-400',
-          ledBox: isLight ? 'bg-white/95 border-slate-300 shadow-xs' : 'bg-slate-950/80 border-slate-800/80',
+          ledBox: isLight ? 'bg-[#f3f4f6] border-slate-400/60' : 'bg-[#14171c] border-slate-700',
           ledLabel: isLight ? 'text-slate-700' : 'text-slate-400',
-          groupBay: isLight ? 'bg-white/90 border border-slate-300 shadow-inner rounded-xl' : 'bg-slate-950/70 border-slate-800',
-          sfpBay: isLight ? 'bg-white/90 border border-slate-300 shadow-inner rounded-xl' : 'bg-slate-950/70 border-slate-800',
-          sfpBorder: isLight ? 'border-slate-300' : 'border-slate-800'
+          groupBay: isLight ? 'bg-[#d8dce2] border-slate-400/70 rounded-sm' : 'bg-[#12151a] border-slate-700 rounded-sm',
+          sfpBay: isLight ? 'bg-[#d8dce2] border-slate-400/70 rounded-sm' : 'bg-[#12151a] border-slate-700 rounded-sm',
+          sfpBorder: isLight ? 'border-slate-400' : 'border-slate-700'
         };
     }
   }, [faceplateTheme, isMikrotikVendor, isLight]);
@@ -258,6 +271,28 @@ export function SwitchFaceplate({
   const [dockConsolePort, setDockConsolePort] = useState(null);
   const [isTimeMachineOpen, setIsTimeMachineOpen] = useState(false);
   const [timeMachineData, setTimeMachineData] = useState(null);
+  const [isSnmpSyncOpen, setIsSnmpSyncOpen] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isVlanDropdownOpen, setIsVlanDropdownOpen] = useState(false);
+  const vlanDropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!isVlanDropdownOpen) return;
+    const handleOutside = (e) => {
+      if (vlanDropdownRef.current && !vlanDropdownRef.current.contains(e.target)) {
+        setIsVlanDropdownOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setIsVlanDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [isVlanDropdownOpen]);
 
   // Manual & Auto SNMP Polling
   const handlePollTelemetry = async () => {
@@ -461,7 +496,7 @@ export function SwitchFaceplate({
   return (
     <div className="space-y-6">
       {/* Switch Header Card */}
-      <div className={`border rounded-2xl p-5 shadow-xl transition-colors ${
+      <div className={`border rounded-md p-5 shadow-xs transition-colors ${
         isLight
           ? 'bg-white border-slate-200 text-slate-800'
           : 'bg-slate-900/90 border-slate-800 text-slate-100 backdrop-blur-md'
@@ -573,8 +608,21 @@ export function SwitchFaceplate({
             </div>
           </div>
 
-          {/* Quick Actions */}
+          {/* Quick Actions (RBAC-gated) */}
           <div className="flex items-center gap-2 self-stretch lg:self-center overflow-x-auto max-w-full pb-1 lg:pb-0 scrollbar-thin flex-nowrap sm:flex-wrap">
+            {!canEdit && (
+              <span
+                className={`h-9 px-3 rounded-sm border text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap ${
+                  isLight
+                    ? 'bg-slate-100 border-slate-300 text-slate-600'
+                    : 'bg-slate-800/80 border-slate-700 text-slate-300'
+                }`}
+                title="Текущая роль не позволяет менять настройки коммутатора и портов"
+              >
+                <Shield className="w-3.5 h-3.5" />
+                <span>{role === 'operator' ? 'Operator · просмотр/поиск' : 'Read-Only · только просмотр'}</span>
+              </span>
+            )}
             {/* Live SNMP Polling Button */}
             <button
               onClick={() => {
@@ -584,8 +632,8 @@ export function SwitchFaceplate({
                 }
                 handlePollTelemetry();
               }}
-              disabled={isPolling}
-              className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              disabled={isPolling || !canEdit}
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed ${
                 switchData.snmpEnabled === false
                   ? 'bg-slate-500/10 text-slate-400 border-dashed border-slate-400/30 hover:border-slate-400'
                   : isPolling
@@ -603,8 +651,26 @@ export function SwitchFaceplate({
               }
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isPolling ? 'animate-spin' : ''}`} />
-              <span>{switchData.snmpEnabled === false ? 'SNMP выкл' : isPolling ? 'Опрос...' : 'Опрос SNMP'}</span>
+              <span>{switchData.snmpEnabled === false ? 'SNMP выкл' : isPolling ? 'Опрос...' : 'Опросить'}</span>
             </button>
+
+            {/* SNMP VLAN Sync Button */}
+            {canEdit && (
+            <button
+              type="button"
+              onClick={() => setIsSnmpSyncOpen(true)}
+              disabled={switchData.snmpEnabled === false}
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
+                isLight
+                  ? 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-300'
+                  : 'bg-blue-950/40 hover:bg-blue-900/50 text-blue-300 border-blue-700/60'
+              }`}
+              title="Опросить VLAN (Q-BRIDGE-MIB) и применить настройки портов с предпросмотром"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Синхр. VLAN</span>
+            </button>
+            )}
 
             {/* Auto-Poll Toggle */}
             <button
@@ -616,11 +682,11 @@ export function SwitchFaceplate({
                 setIsAutoPoll(!isAutoPoll);
               }}
               disabled={switchData.snmpEnabled === false}
-              className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 switchData.snmpEnabled === false
                   ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800/40 text-slate-400 border-slate-300 dark:border-slate-800'
                   : isAutoPoll
-                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-600/30'
+                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
                   : isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                   : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border-slate-700'
@@ -634,7 +700,7 @@ export function SwitchFaceplate({
             {onOpenMacDiscovery && (
               <button
                 onClick={() => onOpenMacDiscovery(switchData)}
-                className={`h-9 px-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                className={`h-9 px-3 rounded-sm border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   isLight
                     ? 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200'
                     : 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border-purple-500/30'
@@ -648,7 +714,7 @@ export function SwitchFaceplate({
             {/* Live Web-SSH Terminal Button */}
             <button
               onClick={() => onOpenWebSsh && onOpenWebSsh(switchData)}
-              className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 isLight
                   ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300'
                   : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border-emerald-500/30 shadow-xs'
@@ -667,7 +733,7 @@ export function SwitchFaceplate({
                   const firstSfp = ports.find(p => p.type === 'sfp');
                   if (firstSfp) setSelectedDdmPort(firstSfp);
                 }}
-                className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   isLight
                     ? 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200'
                     : 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-400 border-purple-500/30 shadow-xs'
@@ -682,7 +748,7 @@ export function SwitchFaceplate({
             {/* Intelligent Network Troubleshooter Button */}
             <button
               onClick={() => onOpenTroubleshoot && onOpenTroubleshoot(switchData.id)}
-              className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 isLight
                   ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300'
                   : 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border-amber-500/30 shadow-xs'
@@ -695,7 +761,7 @@ export function SwitchFaceplate({
 
             <button
               onClick={() => onOpenConfigModal(switchData)}
-              className={`h-9 px-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 isLight
                   ? 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200'
                   : 'bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border-blue-500/30'
@@ -707,7 +773,7 @@ export function SwitchFaceplate({
             </button>
             <button
               onClick={() => onOpenBackupModal && onOpenBackupModal(switchData)}
-              className={`h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 isLight
                   ? 'bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200'
                   : 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border-purple-500/30'
@@ -717,9 +783,10 @@ export function SwitchFaceplate({
               <GitCompare className="w-3.5 h-3.5 text-purple-400" />
               <span>Бэкапы & Diff</span>
             </button>
+            {canEdit && (
             <button
               onClick={() => onEditSwitch(switchData)}
-              className={`h-9 px-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`h-9 px-3 rounded-sm border text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                   : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-300'
@@ -728,13 +795,16 @@ export function SwitchFaceplate({
               <Edit className="w-3.5 h-3.5" />
               <span>Параметры</span>
             </button>
+            )}
+            {canAdmin && (
             <button
               onClick={() => onDeleteSwitch(switchData.id)}
-              className="h-9 px-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-xl text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+              className="h-9 px-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-sm text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Удалить</span>
             </button>
+            )}
           </div>
         </div>
 
@@ -843,25 +913,25 @@ export function SwitchFaceplate({
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             {/* Stats Badges */}
             <div className="flex items-center gap-2 text-xs flex-wrap">
-              <div className={`h-10 px-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
+              <div className={`h-9 px-3 rounded-sm border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
                 isLight ? 'bg-white border-slate-200 text-slate-700 shadow-xs' : 'bg-slate-900 border-slate-800 text-slate-300'
               }`}>
                 <span className="text-slate-400 font-sans font-normal">Портов:</span>
                 <strong className="text-slate-900 dark:text-white">{stats.total}</strong>
               </div>
-              <div className={`h-10 px-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
+              <div className={`h-9 px-3 rounded-sm border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
                 isLight ? 'bg-blue-50/60 border-blue-200 text-blue-700 shadow-xs' : 'bg-blue-950/40 border-blue-900/50 text-blue-300'
               }`}>
                 <span className="text-blue-500 font-sans font-normal">Access:</span>
                 <strong>{stats.access}</strong>
               </div>
-              <div className={`h-10 px-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
+              <div className={`h-9 px-3 rounded-sm border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
                 isLight ? 'bg-purple-50/60 border-purple-200 text-purple-700 shadow-xs' : 'bg-purple-950/40 border-purple-900/50 text-purple-300'
               }`}>
                 <span className="text-purple-500 font-sans font-normal">Trunk:</span>
                 <strong>{stats.trunk}</strong>
               </div>
-              <div className={`h-10 px-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
+              <div className={`h-9 px-3 rounded-sm border font-mono text-xs font-semibold flex items-center gap-1.5 shrink-0 ${
                 isLight ? 'bg-cyan-50/60 border-cyan-200 text-cyan-700 shadow-xs' : 'bg-cyan-950/40 border-cyan-900/50 text-cyan-300'
               }`}>
                 <LinkIcon className="w-3.5 h-3.5 text-cyan-500" />
@@ -869,7 +939,7 @@ export function SwitchFaceplate({
                 <strong>{stats.linked}</strong>
               </div>
               {stats.poe > 0 && (
-                <div className={`h-10 px-3 rounded-xl border font-mono text-xs font-semibold flex items-center gap-2 shrink-0 ${
+                <div className={`h-9 px-3 rounded-sm border font-mono text-xs font-semibold flex items-center gap-2 shrink-0 ${
                   isLight ? 'bg-amber-50/60 border-amber-200 text-amber-700 shadow-xs' : 'bg-amber-950/40 border-amber-900/50 text-amber-300'
                 }`} title={`Использовано ${stats.poeUsedWatts} Вт из ${stats.maxPoeBudget} Вт PoE бюджета`}>
                   <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
@@ -886,32 +956,106 @@ export function SwitchFaceplate({
 
             {/* Controls: VLAN Highlight & Batch select */}
             <div className="flex items-center gap-2 flex-wrap">
-              {/* Highlight VLAN feature */}
-              <div className={`h-10 px-3.5 rounded-xl border flex items-center gap-2 text-xs shrink-0 shadow-xs ${
-                isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
-              }`}>
-                <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="text-slate-500 dark:text-slate-400 shrink-0 font-medium">Подсветить VLAN:</span>
-                <select
-                  value={highlightVlanId === null ? '' : highlightVlanId}
-                  onChange={(e) => setHighlightVlanId(e.target.value === '' ? null : Number(e.target.value))}
-                  className="bg-transparent text-slate-900 dark:text-white font-mono text-xs focus:outline-hidden cursor-pointer"
-                >
-                  <option value="" className={isLight ? 'bg-white text-slate-800' : 'bg-slate-900 text-slate-300'}>-- Все порты --</option>
-                  {vlans.map((v) => (
-                    <option key={v.id} value={v.id} className={isLight ? 'bg-white text-slate-800' : 'bg-slate-900 text-white'}>
-                      VLAN {v.id} ({v.name})
-                    </option>
-                  ))}
-                </select>
-                {highlightVlanId !== null && (
+              {/* Highlight VLAN feature (unified custom dropdown) */}
+              <div ref={vlanDropdownRef} className="relative shrink-0">
+                <div className={`h-9 px-3 rounded-sm border flex items-center gap-2 text-xs shadow-xs ${
+                  isLight ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-900 border-slate-700 text-slate-200'
+                }`}>
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <span className={`shrink-0 font-medium ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Подсветить VLAN:</span>
                   <button
-                    onClick={() => setHighlightVlanId(null)}
-                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs ml-1 cursor-pointer font-bold"
-                    title="Сбросить подсветку"
+                    type="button"
+                    onClick={() => setIsVlanDropdownOpen(v => !v)}
+                    className="flex items-center gap-1.5 text-xs font-medium cursor-pointer focus:outline-hidden"
+                    aria-haspopup="listbox"
+                    aria-expanded={isVlanDropdownOpen}
                   >
-                    ✕
+                    {highlightVlanId !== null && (
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: vlanMap[highlightVlanId]?.color || '#64748b' }}
+                      />
+                    )}
+                    <span className="font-mono tabular-nums whitespace-nowrap">
+                      {highlightVlanId === null
+                        ? 'Все порты'
+                        : `VLAN ${highlightVlanId} (${vlanMap[highlightVlanId]?.name || ''})`}
+                    </span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isVlanDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
+                  {highlightVlanId !== null && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setHighlightVlanId(null);
+                        setIsVlanDropdownOpen(false);
+                      }}
+                      className="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs ml-0.5 cursor-pointer font-bold"
+                      title="Сбросить подсветку"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                {isVlanDropdownOpen && (
+                  <div
+                    role="listbox"
+                    className={`absolute right-0 mt-1 w-60 max-h-64 overflow-y-auto rounded-sm border shadow-md py-1 z-50 text-xs ${
+                      isLight
+                        ? 'bg-white border-slate-300 text-slate-800'
+                        : 'bg-[#181c23] border-slate-700 text-slate-100'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={highlightVlanId === null}
+                      onClick={() => {
+                        setHighlightVlanId(null);
+                        setIsVlanDropdownOpen(false);
+                      }}
+                      className={`w-full px-3 py-1.5 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                        highlightVlanId === null
+                          ? (isLight ? 'bg-blue-50 text-blue-700 font-semibold' : 'bg-blue-950/50 text-blue-300 font-semibold')
+                          : (isLight ? 'hover:bg-slate-100' : 'hover:bg-slate-800')
+                      }`}
+                    >
+                      <span>Все порты</span>
+                      {highlightVlanId === null && <span className="text-[11px]">✓</span>}
+                    </button>
+                    <div className={`my-1 border-t ${isLight ? 'border-slate-200' : 'border-slate-700/80'}`} />
+                    {vlans.map((v) => {
+                      const active = highlightVlanId === v.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            setHighlightVlanId(v.id);
+                            setIsVlanDropdownOpen(false);
+                          }}
+                          className={`w-full px-3 py-1.5 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                            active
+                              ? (isLight ? 'bg-blue-50 text-blue-700 font-semibold' : 'bg-blue-950/50 text-blue-300 font-semibold')
+                              : (isLight ? 'hover:bg-slate-100' : 'hover:bg-slate-800')
+                          }`}
+                        >
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span
+                              className="w-2 h-2 rounded-full shrink-0"
+                              style={{ backgroundColor: v.color || '#64748b' }}
+                            />
+                            <span className="font-mono tabular-nums font-semibold shrink-0">{v.id}</span>
+                            <span className="truncate opacity-80">{v.name}</span>
+                          </span>
+                          {active && <span className="text-[11px] shrink-0">✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
 
@@ -922,9 +1066,9 @@ export function SwitchFaceplate({
                   setSelectionMode(nextMode);
                   if (!nextMode) setSelectedPortIds([]);
                 }}
-                className={`h-10 px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
+                className={`h-9 px-3.5 rounded-sm border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
                   selectionMode
-                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-500/20'
+                    ? 'bg-blue-600 text-white border-blue-500 shadow-xs'
                     : (isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
                         : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
@@ -939,7 +1083,7 @@ export function SwitchFaceplate({
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     onClick={handleSelectAll}
-                    className={`h-10 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                    className={`h-9 px-3 rounded-sm border text-xs font-semibold transition-all cursor-pointer ${
                       isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                     }`}
                   >
@@ -949,7 +1093,7 @@ export function SwitchFaceplate({
                     <>
                       <button
                         onClick={() => handleSelectRange(1, 12)}
-                        className={`h-10 px-2.5 rounded-xl border text-xs font-mono font-semibold transition-all cursor-pointer ${
+                        className={`h-9 px-2.5 rounded-sm border text-xs font-mono font-semibold transition-all cursor-pointer ${
                           isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                         }`}
                       >
@@ -957,7 +1101,7 @@ export function SwitchFaceplate({
                       </button>
                       <button
                         onClick={() => handleSelectRange(13, 24)}
-                        className={`h-10 px-2.5 rounded-xl border text-xs font-mono font-semibold transition-all cursor-pointer ${
+                        className={`h-9 px-2.5 rounded-sm border text-xs font-mono font-semibold transition-all cursor-pointer ${
                           isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                         }`}
                       >
@@ -968,7 +1112,7 @@ export function SwitchFaceplate({
                   {copperPorts.length >= 48 && (
                     <button
                       onClick={() => handleSelectRange(25, 48)}
-                      className={`h-10 px-2.5 rounded-xl border text-xs font-mono font-semibold transition-all cursor-pointer ${
+                      className={`h-9 px-2.5 rounded-sm border text-xs font-mono font-semibold transition-all cursor-pointer ${
                         isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                       }`}
                     >
@@ -978,7 +1122,7 @@ export function SwitchFaceplate({
                   {sfpPorts.length > 0 && (
                     <button
                       onClick={handleSelectSfp}
-                      className={`h-10 px-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`h-9 px-2.5 rounded-sm border text-xs font-semibold transition-all cursor-pointer ${
                         isLight ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                       }`}
                     >
@@ -988,7 +1132,7 @@ export function SwitchFaceplate({
                   {switchData.poe && (
                     <button
                       onClick={handleSelectPoe}
-                      className={`h-10 px-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer text-amber-500 ${
+                      className={`h-9 px-2.5 rounded-sm border text-xs font-semibold transition-all cursor-pointer text-amber-500 ${
                         isLight ? 'bg-amber-50 hover:bg-amber-100 border-amber-300' : 'bg-amber-950/40 hover:bg-amber-900/60 border-amber-800/40'
                       }`}
                     >
@@ -997,7 +1141,7 @@ export function SwitchFaceplate({
                   )}
                   <button
                     onClick={handleClearSelection}
-                    className={`h-10 px-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                    className={`h-9 px-2.5 rounded-sm border text-xs font-semibold transition-all cursor-pointer ${
                       isLight ? 'bg-white hover:bg-slate-100 text-slate-500 border-slate-300' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border-slate-700'
                     }`}
                   >
@@ -1008,14 +1152,14 @@ export function SwitchFaceplate({
                     <>
                       <button
                         onClick={() => setIsProfileModalOpen(true)}
-                        className="h-10 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-blue-500/20 cursor-pointer ml-1"
+                        className="h-9 px-3.5 rounded-sm bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer ml-1"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Профиль ({selectedPortIds.length})</span>
                       </button>
                       <button
                         onClick={handleBatchEdit}
-                        className="h-10 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                        className="h-9 px-3.5 rounded-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
                       >
                         <Sliders className="w-3.5 h-3.5" />
                         <span>Детально</span>
@@ -1027,18 +1171,41 @@ export function SwitchFaceplate({
             </div>
           </div>
 
-          {/* Row 2: Heatmap Modes, Chassis Theme, Font Family, Sparklines, Cable Tags, Console, Time-Machine */}
+          {/* Row 2: Secondary Tools Drawer Toggle (keeps faceplate uncluttered) */}
+          <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setIsToolsOpen(v => !v)}
+              className={`h-9 px-3 rounded-sm border text-xs font-medium flex items-center gap-1.5 cursor-pointer ${
+                isToolsOpen
+                  ? (isLight ? 'bg-slate-200 border-slate-400 text-slate-900' : 'bg-slate-800 border-slate-500 text-white')
+                  : (isLight ? 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100' : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800')
+              }`}
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              <span>Инструменты вида и диагностики</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isToolsOpen ? 'rotate-180' : ''}`} />
+            </button>
+            <div className={`text-[11px] font-mono ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+              Тема: {faceplateTheme === 'classic' ? 'Классика' : faceplateTheme === 'vendor' ? 'Реализм' : faceplateTheme === 'noc' ? 'NOC' : 'Неон'}
+              {heatmapMode !== 'none' ? ` · Карта: ${heatmapMode}` : ''}
+              {showSparklines ? ' · Спарклайны' : ''}
+              {showCableTags ? ' · Бирки' : ''}
+            </div>
+          </div>
+
+          {isToolsOpen && (
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2.5 flex-wrap">
 
               {/* Heatmap Overlay Selector */}
-              <div className={`h-10 p-1 rounded-xl border flex items-center shrink-0 shadow-xs ${
+              <div className={`h-9 p-0.5 rounded-sm border flex items-center shrink-0 shadow-xs ${
                 isLight ? 'bg-slate-100 border-slate-300' : 'bg-slate-900 border-slate-800'
               }`}>
                 <button
                   type="button"
                   onClick={() => setHeatmapMode('none')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold transition-all cursor-pointer ${
                     heatmapMode === 'none'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1053,7 +1220,7 @@ export function SwitchFaceplate({
                     setHeatmapMode('traffic');
                     if (!telemetry) handlePollTelemetry();
                   }}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     heatmapMode === 'traffic'
                       ? 'bg-rose-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1069,7 +1236,7 @@ export function SwitchFaceplate({
                     setHeatmapMode('poe');
                     if (!telemetry) handlePollTelemetry();
                   }}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     heatmapMode === 'poe'
                       ? 'bg-amber-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1082,7 +1249,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => setHeatmapMode('speed')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     heatmapMode === 'speed'
                       ? 'bg-emerald-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1095,13 +1262,13 @@ export function SwitchFaceplate({
               </div>
 
               {/* Visual Theme Selector */}
-              <div className={`h-10 p-1 rounded-xl border flex items-center shrink-0 shadow-xs ${
+              <div className={`h-9 p-0.5 rounded-sm border flex items-center shrink-0 shadow-xs ${
                 isLight ? 'bg-slate-100 border-slate-300' : 'bg-slate-900 border-slate-800'
               }`}>
                 <button
                   type="button"
                   onClick={() => handleThemeChange('classic')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     faceplateTheme === 'classic' || (!faceplateTheme || faceplateTheme === 'default')
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1114,7 +1281,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleThemeChange('vendor')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     faceplateTheme === 'vendor'
                       ? 'bg-amber-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1127,7 +1294,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleThemeChange('noc')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     faceplateTheme === 'noc'
                       ? 'bg-slate-950 text-cyan-400 border border-cyan-500/50 shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1140,7 +1307,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleThemeChange('neon')}
-                  className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`h-7.5 px-3 rounded-xs text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     faceplateTheme === 'neon'
                       ? 'bg-purple-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1153,7 +1320,7 @@ export function SwitchFaceplate({
               </div>
 
               {/* Typography / Font Selector */}
-              <div className={`h-10 p-1 rounded-xl border flex items-center shrink-0 shadow-xs ${
+              <div className={`h-9 p-0.5 rounded-sm border flex items-center shrink-0 shadow-xs ${
                 isLight ? 'bg-slate-100 border-slate-300' : 'bg-slate-900 border-slate-800'
               }`}>
                 <div className="flex items-center pl-2 pr-1.5 text-slate-400" title="Шрифт лицевой панели">
@@ -1162,7 +1329,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleFontChange('mono')}
-                  className={`h-8 px-2.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
+                  className={`h-7.5 px-2.5 rounded-xs text-xs font-mono font-semibold transition-all cursor-pointer ${
                     faceplateFont === 'mono'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1174,7 +1341,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleFontChange('sans')}
-                  className={`h-8 px-2.5 rounded-lg text-xs font-sans font-semibold transition-all cursor-pointer ${
+                  className={`h-7.5 px-2.5 rounded-xs text-xs font-sans font-semibold transition-all cursor-pointer ${
                     faceplateFont === 'sans'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1186,7 +1353,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleFontChange('tech')}
-                  className={`h-8 px-2.5 rounded-lg text-xs font-mono uppercase tracking-wider font-extrabold transition-all cursor-pointer ${
+                  className={`h-7.5 px-2.5 rounded-xs text-xs font-mono uppercase tracking-wider font-extrabold transition-all cursor-pointer ${
                     faceplateFont === 'tech'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1198,7 +1365,7 @@ export function SwitchFaceplate({
                 <button
                   type="button"
                   onClick={() => handleFontChange('code')}
-                  className={`h-8 px-2.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
+                  className={`h-7.5 px-2.5 rounded-xs text-xs font-mono font-semibold transition-all cursor-pointer ${
                     faceplateFont === 'code'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -1212,9 +1379,9 @@ export function SwitchFaceplate({
               {/* Live Traffic Sparklines Toggle */}
               <button
                 onClick={() => setShowSparklines(!showSparklines)}
-                className={`h-10 px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
+                className={`h-9 px-3.5 rounded-sm border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
                   showSparklines
-                    ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/20'
+                    ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                     : (isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
                         : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
@@ -1228,9 +1395,9 @@ export function SwitchFaceplate({
               {/* Cable Tags Faceplate Toggle */}
               <button
                 onClick={() => setShowCableTags(!showCableTags)}
-                className={`h-10 px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
+                className={`h-9 px-3.5 rounded-sm border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-xs ${
                   showCableTags
-                    ? 'bg-amber-600 text-white border-amber-500 shadow-sm shadow-amber-500/20'
+                    ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
                     : (isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
                         : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
@@ -1244,9 +1411,9 @@ export function SwitchFaceplate({
               {/* Dockable Live PCAP & Circuit X-Ray Console Toggle */}
               <button
                 onClick={() => setIsDockConsoleOpen(!isDockConsoleOpen)}
-                className={`h-10 px-4 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 shadow-xs ${
+                className={`h-9 px-4 rounded-sm border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 shadow-xs ${
                   isDockConsoleOpen
-                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-500/25'
+                    ? 'bg-blue-600 text-white border-blue-500 shadow-xs'
                     : (isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
                         : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
@@ -1264,9 +1431,9 @@ export function SwitchFaceplate({
                   setIsTimeMachineOpen(next);
                   if (!next) setTimeMachineData(null);
                 }}
-                className={`h-10 px-4 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 shadow-xs ${
+                className={`h-9 px-4 rounded-sm border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 shadow-xs ${
                   isTimeMachineOpen
-                    ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-md shadow-amber-500/25'
+                    ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-xs'
                     : (isLight
                         ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
                         : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
@@ -1279,6 +1446,7 @@ export function SwitchFaceplate({
 
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -1303,9 +1471,9 @@ export function SwitchFaceplate({
       <div className="flex items-center gap-3">
         <button
           onClick={() => setActiveTab('faceplate')}
-          className={`h-11 px-5 rounded-xl text-sm font-bold whitespace-nowrap flex items-center gap-2.5 transition-all cursor-pointer ${
+          className={`h-9 px-5 rounded-sm text-sm font-bold whitespace-nowrap flex items-center gap-2.5 transition-all cursor-pointer ${
             activeTab === 'faceplate'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 ring-2 ring-blue-500/30'
+              ? 'bg-blue-600 text-white shadow-xs ring-1 ring-blue-500/30'
               : (isLight
                   ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-xs'
                   : 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800/80 hover:text-white shadow-xs')
@@ -1316,9 +1484,9 @@ export function SwitchFaceplate({
         </button>
         <button
           onClick={() => setActiveTab('table')}
-          className={`h-11 px-5 rounded-xl text-sm font-bold whitespace-nowrap flex items-center gap-2.5 transition-all cursor-pointer ${
+          className={`h-9 px-5 rounded-sm text-sm font-bold whitespace-nowrap flex items-center gap-2.5 transition-all cursor-pointer ${
             activeTab === 'table'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 ring-2 ring-blue-500/30'
+              ? 'bg-blue-600 text-white shadow-xs ring-1 ring-blue-500/30'
               : (isLight
                   ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-xs'
                   : 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800/80 hover:text-white shadow-xs')
@@ -1326,7 +1494,7 @@ export function SwitchFaceplate({
         >
           <TableIcon className="w-4 h-4" />
           <span>Кабельный журнал (Таблица портов)</span>
-          <span className={`ml-1 px-2 py-0.5 rounded-lg text-xs font-mono font-bold ${
+          <span className={`ml-1 px-2 py-0.5 rounded-sm text-xs font-mono font-bold ${
             activeTab === 'table'
               ? 'bg-blue-500/40 text-white'
               : (isLight ? 'bg-slate-100 text-slate-600' : 'bg-slate-800 text-slate-400')
@@ -1366,7 +1534,7 @@ export function SwitchFaceplate({
           {/* Switch Physical 19" Rackmount Front Panel Chassis */}
           <div className="relative overflow-x-auto pb-4">
             <div 
-              className={`min-w-[960px] border-2 rounded-xl p-4 flex items-center relative select-none transition-all duration-200 ${chassisThemeStyles.chassis} ${faceplateFont === 'sans' ? 'font-sans' : 'font-mono'}`}
+              className={`w-max min-w-full border rounded-md p-4 flex items-center relative select-none transition-colors duration-150 ${chassisThemeStyles.chassis} ${faceplateFont === 'sans' ? 'font-sans' : 'font-mono'}`}
               style={faceplateFontFamilyStyle}
             >
               {/* Left Rack Ear (19" Mounting Wing) */}
@@ -1400,25 +1568,36 @@ export function SwitchFaceplate({
                   </div>
                 </div>
 
-                {/* LED Status Indicators */}
-                <div className={`grid grid-cols-2 gap-x-2 gap-y-1.5 p-2 rounded-md border ${chassisThemeStyles.ledBox}`}>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
-                    <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>PWR</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
-                    <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>SYS</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]" />
-                    <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>SPEED</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className={`w-2 h-2 rounded-full ${stats.poe > 0 ? 'bg-amber-400 shadow-[0_0_8px_#f59e0b]' : (isLight ? 'bg-slate-300' : 'bg-slate-700')}`} />
-                    <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>PoE</span>
-                  </div>
-                </div>
+                {/* LED Status Indicators (reflect real telemetry state; muted when unpolled) */}
+                {(() => {
+                  const isOnline = telemetry?.online === true;
+                  const isOfflinePolled = telemetry && telemetry.online === false;
+                  const realPoeWatts = Number(telemetry?.metrics?.poeWattsUsed || 0);
+                  const has10GUp = (telemetry?.ports || []).some(p => p.operStatus === 'up' && Number(p.speedMbps) >= 10000);
+                  const hasAnyUp = (telemetry?.ports || []).some(p => p.operStatus === 'up');
+                  const mutedDot = isLight ? 'bg-slate-300' : 'bg-slate-700';
+
+                  return (
+                    <div className={`grid grid-cols-2 gap-x-2 gap-y-1.5 p-2 rounded-sm border ${chassisThemeStyles.ledBox}`}>
+                      <div className="flex items-center gap-1.5" title={isOnline ? 'Питание / Связь: Онлайн' : isOfflinePolled ? 'Нет связи' : 'Не опрошен'}>
+                        <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500' : isOfflinePolled ? 'bg-red-500' : mutedDot}`} />
+                        <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>PWR</span>
+                      </div>
+                      <div className="flex items-center gap-1.5" title={isOnline ? 'Система: ОК' : 'Нет данных'}>
+                        <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500' : mutedDot}`} />
+                        <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>SYS</span>
+                      </div>
+                      <div className="flex items-center gap-1.5" title={has10GUp ? 'Есть активные 10G линки' : hasAnyUp ? 'Есть активные линки 1G/100M' : 'Нет данных'}>
+                        <span className={`w-2 h-2 rounded-full ${has10GUp ? 'bg-amber-400' : hasAnyUp ? 'bg-emerald-500' : mutedDot}`} />
+                        <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>SPD</span>
+                      </div>
+                      <div className="flex items-center gap-1.5" title={realPoeWatts > 0 ? `PoE: ${realPoeWatts}W` : 'PoE: нет активной нагрузки / не опрошен'}>
+                        <span className={`w-2 h-2 rounded-full ${realPoeWatts > 0 ? 'bg-amber-400' : mutedDot}`} />
+                        <span className={`font-bold ${fontStyles.leds} ${chassisThemeStyles.ledLabel}`}>PoE</span>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Management IP on faceplate */}
                 <div className={`truncate ${fontStyles.ip} ${faceplateTheme === 'neon' ? 'text-cyan-400 font-mono drop-shadow-[0_0_4px_rgba(6,182,212,0.4)]' : isLight ? 'text-slate-500' : 'text-slate-400'}`}>
@@ -1635,10 +1814,42 @@ export function SwitchFaceplate({
             </div>
           </div>
 
+          {/* Compact factual status strip under chassis */}
+          <div className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-sm border text-[11px] font-mono ${
+            isLight
+              ? 'bg-slate-50 border-slate-300 text-slate-700'
+              : 'bg-[#14171c] border-slate-700/80 text-slate-300'
+          }`}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>
+                Статус:{' '}
+                <strong className={telemetry?.online ? 'text-emerald-500' : telemetry ? 'text-amber-500' : 'text-slate-400'}>
+                  {telemetry?.online ? (telemetry.source === 'snmp-live' ? 'Онлайн (SNMP)' : 'Симуляция') : telemetry ? 'Офлайн' : 'Не опрошен'}
+                </strong>
+              </span>
+              <span>
+                Порты UP:{' '}
+                <strong>
+                  {telemetry?.ports?.length
+                    ? `${telemetry.ports.filter(p => p.operStatus === 'up').length}/${ports.length}`
+                    : `—/${ports.length}`}
+                </strong>
+              </span>
+              <span>Access: <strong>{stats.access}</strong> · Trunk: <strong>{stats.trunk}</strong></span>
+              <span>VLAN: <strong>{new Set(ports.flatMap(p => [p.pvid, ...(p.taggedVlans || [])]).filter(Boolean)).size}</strong></span>
+              {telemetry?.uptime && <span>Uptime: <strong>{telemetry.uptime}</strong></span>}
+            </div>
+            {telemetry?.timestamp && (
+              <span className="opacity-70">
+                Опрос: {new Date(telemetry.timestamp).toLocaleTimeString()}
+              </span>
+            )}
+          </div>
+
       {/* HEATMAP & TRAFFIC PULSE LEGEND BANNER */}
       {heatmapMode === 'traffic' && (
         <div className={`p-4 rounded-xl border space-y-3 animate-in fade-in duration-200 ${
-          isLight ? 'bg-rose-500/5 border-rose-300' : 'bg-slate-900/90 border-rose-500/30 shadow-xl'
+          isLight ? 'bg-rose-500/5 border-rose-300 shadow-xs' : 'bg-slate-900/90 border-rose-500/30 shadow-xs'
         }`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -1687,7 +1898,7 @@ export function SwitchFaceplate({
 
             {/* Level 2: Moderate Traffic */}
             <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 shadow-[0_0_7px_#facc15] animate-ping" />
+              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 shadow-[0_0_7px_#facc15]" />
               <div>
                 <div className="font-bold text-amber-400">10 – 100 Мбит/с</div>
                 <div className="text-[10px] text-amber-600/80 dark:text-amber-300/70 font-sans">Средний трафик (Желтый)</div>
@@ -1696,7 +1907,7 @@ export function SwitchFaceplate({
 
             {/* Level 3: High Traffic */}
             <div className="p-2 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316] animate-ping" />
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]" />
               <div>
                 <div className="font-bold text-orange-400">100 – 500 Мбит/с</div>
                 <div className="text-[10px] text-orange-600/80 dark:text-orange-300/70 font-sans">Высокая нагрузка (Оранжевый)</div>
@@ -1732,7 +1943,7 @@ export function SwitchFaceplate({
       {/* HEATMAP POE LEGEND BANNER */}
       {heatmapMode === 'poe' && (
         <div className={`p-4 rounded-xl border space-y-3 animate-in fade-in duration-200 ${
-          isLight ? 'bg-amber-500/5 border-amber-300' : 'bg-slate-900/90 border-amber-500/30 shadow-xl'
+          isLight ? 'bg-amber-500/5 border-amber-300 shadow-xs' : 'bg-slate-900/90 border-amber-500/30 shadow-xs'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -1868,6 +2079,17 @@ export function SwitchFaceplate({
         theme={theme}
       />
 
+      {/* SNMP Q-BRIDGE-MIB VLAN & Port Sync Preview Modal */}
+      <SnmpSyncModal
+        isOpen={isSnmpSyncOpen}
+        switchData={switchData}
+        onClose={() => setIsSnmpSyncOpen(false)}
+        onApplied={async () => {
+          if (onReloadData) await onReloadData();
+        }}
+        theme={theme}
+      />
+
       {/* Dockable Network Diagnostics Console (Live Web-PCAP, L1–L3 X-Ray & Web-SSH) */}
       <DockableConsole
         isOpen={isDockConsoleOpen}
@@ -1891,6 +2113,7 @@ function PortTrafficChartModal({
   onClose,
   theme = 'dark'
 }) {
+  const { canEdit, canAdmin, role } = useAuth();
   const isLight = theme === 'light';
   const nativeVlan = vlanMap[port.pvid] || { id: port.pvid, name: `VLAN ${port.pvid}` };
 
@@ -1958,8 +2181,8 @@ function PortTrafficChartModal({
   const txAreaD = `${txPathD} L ${txPoints[txPoints.length - 1].x} ${chartH - paddingY} L ${txPoints[0].x} ${chartH - paddingY} Z`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
-      <div className={`border rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col overflow-hidden transition-all ${
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
+      <div className={`border rounded-md w-full max-w-2xl shadow-md flex flex-col overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-700/80 text-slate-100'
       }`}>
         {/* Modal Header */}
@@ -2190,7 +2413,7 @@ function PortTrafficChartModal({
           </div>
           <button
             onClick={onClose}
-            className="h-9 px-5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/20 cursor-pointer"
+            className="h-9 px-5 rounded-sm text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-xs cursor-pointer"
           >
             Закрыть
           </button>

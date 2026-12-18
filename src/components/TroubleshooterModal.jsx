@@ -145,7 +145,7 @@ export default function TroubleshooterModal({
   const currentSw = switches.find(s => s.id === selectedSwitchId);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md animate-fadeIn">
       <div className={`w-full max-w-5xl rounded-2xl border shadow-2xl flex flex-col max-h-[92vh] overflow-hidden transition-colors ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -228,7 +228,7 @@ export default function TroubleshooterModal({
           <button
             onClick={() => runDiagnostics(selectedSwitchId)}
             disabled={isRunning}
-            className="h-9 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-md shadow-amber-600/20 transition-all cursor-pointer"
+            className="h-9 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-md transition-all cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRunning ? 'animate-spin' : ''}`} />
             <span>{isRunning ? 'Диагностика...' : 'Запустить повторно'}</span>
@@ -468,7 +468,7 @@ export default function TroubleshooterModal({
                         <button
                           onClick={() => handleApplyFix(finding)}
                           disabled={isFixing}
-                          className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-600/20 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                          className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md cursor-pointer disabled:opacity-50 whitespace-nowrap"
                           title="Автоматически исправить конфигурацию в один клик"
                         >
                           {isFixing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}

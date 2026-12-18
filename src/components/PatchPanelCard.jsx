@@ -17,7 +17,7 @@ export function PatchPanelCard({ panelItem, isSelected, onSelect, theme = 'dark'
         isSelected
           ? (isLight
               ? 'bg-amber-50/80 border-amber-500 shadow-md ring-1 ring-amber-500/50'
-              : 'bg-slate-900 border-amber-500/80 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/60')
+              : 'bg-slate-900 border-amber-500/80 shadow-lg ring-1 ring-amber-500/60')
           : (isLight
               ? 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300'
               : 'bg-slate-900/60 border-slate-800 hover:bg-slate-900 hover:border-slate-700')

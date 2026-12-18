@@ -161,7 +161,7 @@ export function VirtualTdrTester({
           type="button"
           onClick={runTdrDiagnostics}
           disabled={isTesting}
-          className="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 shadow-md shadow-blue-600/20 transition-all cursor-pointer shrink-0"
+          className="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 shadow-md transition-all cursor-pointer shrink-0"
         >
           {isTesting ? (
             <>
@@ -182,18 +182,20 @@ export function VirtualTdrTester({
         isLight ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
       }`}>
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 font-mono text-[11px] flex items-center gap-1">
-            <Radio className="w-3.5 h-3.5 text-blue-400" />
+          <span className={`font-mono text-[11px] flex items-center gap-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+            <Radio className="w-3.5 h-3.5 text-blue-500" />
             Режим:
           </span>
-          <div className="flex items-center gap-1 bg-slate-800/60 p-0.5 rounded-lg border border-slate-700">
+          <div className={`flex items-center gap-1 p-0.5 rounded-sm border ${
+            isLight ? 'bg-slate-100 border-slate-300' : 'bg-slate-800/60 border-slate-700'
+          }`}>
             <button
               type="button"
               onClick={() => setTestMode('auto')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-xs text-[11px] font-medium transition-colors cursor-pointer ${
                 testMode === 'auto'
-                  ? 'bg-blue-600 text-white shadow-2xs font-bold'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-blue-600 text-white font-semibold'
+                  : (isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white')
               }`}
             >
               Авто (SSH / SNR / MikroTik)
@@ -201,10 +203,10 @@ export function VirtualTdrTester({
             <button
               type="button"
               onClick={() => setTestMode('simulated')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-xs text-[11px] font-medium transition-colors cursor-pointer ${
                 testMode === 'simulated'
-                  ? 'bg-purple-600 text-white shadow-2xs font-bold'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-purple-600 text-white font-semibold'
+                  : (isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white')
               }`}
             >
               Лаборатория / Эмуляция
@@ -214,8 +216,8 @@ export function VirtualTdrTester({
 
         {/* Fault injection dropdown (active in simulation or training) */}
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 font-mono text-[11px] flex items-center gap-1">
-            <Sliders className="w-3.5 h-3.5 text-amber-400" />
+          <span className={`font-mono text-[11px] flex items-center gap-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+            <Sliders className="w-3.5 h-3.5 text-amber-500" />
             Сценарий теста:
           </span>
           <select

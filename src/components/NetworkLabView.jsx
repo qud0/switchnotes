@@ -722,7 +722,7 @@ export function NetworkLabView({ theme = 'dark' }) {
           {labMode === 'training' && activeLab && (
             <button
               onClick={handleVerifySolution}
-              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-purple-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               <Award className="w-4 h-4" />
               <span>Проверить решение</span>
@@ -732,7 +732,7 @@ export function NetworkLabView({ theme = 'dark' }) {
           {labMode === 'exam' && (
             <button
               onClick={handleVerifyExamSolution}
-              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               <Trophy className="w-4 h-4" />
               <span>Сдать экзамен (Проверить)</span>
@@ -742,7 +742,7 @@ export function NetworkLabView({ theme = 'dark' }) {
           {labMode === 'ai_duel' && (
             <button
               onClick={handleVerifyDuelSolution}
-              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               <Flame className="w-4 h-4" />
               <span>⚔️ Отразить атаку</span>
@@ -1096,7 +1096,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                             title={`Port ${port.number} [${port.mode.toUpperCase()}] ${port.mode === 'access' ? 'VLAN ' + port.pvid : 'Trunk'}`}
                           >
                             <div className="font-bold">p{port.number}</div>
-                            <div className="text-[7.5px] opacity-75">{port.mode === 'trunk' ? 'TRK' : `V:${port.pvid}`}</div>
+                            <div className="text-[9px] opacity-75">{port.mode === 'trunk' ? 'TRK' : `V:${port.pvid}`}</div>
                           </button>
                         );
                       })}
@@ -1186,7 +1186,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                       setPingSourceId(selectedNode.id);
                       toast?.info?.(`Отправитель: ${selectedNode.name}. Кликните на второй узел для пинга.`);
                     }}
-                    className="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-amber-500/20"
+                    className="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     <span>Запустить Ping с этого узла</span>
@@ -1414,7 +1414,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* Lab Evaluation Modal */}
       {showEvaluationModal && activeLab && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-fade-in">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl border p-5 max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
           }`}>
@@ -1478,7 +1478,7 @@ export function NetworkLabView({ theme = 'dark' }) {
               </button>
               <button
                 onClick={handleVerifySolution}
-                className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-md shadow-purple-500/20 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
               >
                 Проверить снова
               </button>
@@ -1489,7 +1489,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* Exam Hints Modal */}
       {showHintsModal && activeIncident && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
           }`}>
@@ -1559,11 +1559,11 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* Exam Victory Modal */}
       {showVictoryModal && examScoreResult && activeIncident && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border text-center max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-amber-500/30 text-white'
           }`}>
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 mx-auto flex items-center justify-center mb-4 shadow-lg shadow-amber-500/20">
+            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 mx-auto flex items-center justify-center mb-4 shadow-lg">
               <Trophy className="w-8 h-8" />
             </div>
 
@@ -1633,7 +1633,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                   const nextInc = EXAM_INCIDENTS[(currentIdx + 1) % EXAM_INCIDENTS.length];
                   handleSelectIncident(nextInc.id);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-lg shadow-amber-500/25 flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Следующий инцидент</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1645,7 +1645,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* AI Duel Round Evaluation Modal */}
       {showDuelEvaluationModal && duelEvaluation && activeDuelRound && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-900/40 text-white'
           }`}>
@@ -1704,14 +1704,14 @@ export function NetworkLabView({ theme = 'dark' }) {
               {duelEvaluation.solved && duelRoundIndex < AI_DUEL_ROUNDS.length - 1 ? (
                 <button
                   onClick={handleNextDuelRound}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-500/20 flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Следующий раунд ➔</span>
                 </button>
               ) : (
                 <button
                   onClick={handleVerifyDuelSolution}
-                  className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shadow-md shadow-rose-500/20 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
                 >
                   Проверить снова
                 </button>
@@ -1723,7 +1723,7 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* AI Duel Hints Modal */}
       {showDuelHintsModal && activeDuelRound && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-5 border max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
           }`}>
@@ -1792,11 +1792,11 @@ export function NetworkLabView({ theme = 'dark' }) {
 
       {/* AI Duel Final Victory Modal (Cyber Defense Master) */}
       {showDuelVictoryModal && duelScoreResult && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
           <div className={`w-full max-w-lg rounded-2xl shadow-2xl p-6 border text-center max-h-[90vh] overflow-y-auto ${
             isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-rose-500/40 text-white'
           }`}>
-            <div className="w-20 h-20 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-400 mx-auto flex items-center justify-center mb-4 shadow-xl shadow-rose-500/25 animate-bounce">
+            <div className="w-20 h-20 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-400 mx-auto flex items-center justify-center mb-4 shadow-xl animate-bounce">
               <Trophy className="w-10 h-10 text-amber-400" />
             </div>
 
@@ -1866,7 +1866,7 @@ export function NetworkLabView({ theme = 'dark' }) {
                   setShowDuelVictoryModal(false);
                   handleSwitchMode('training');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-lg shadow-purple-500/25 flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <span>В режим обучения</span>
                 <ArrowRight className="w-3.5 h-3.5" />

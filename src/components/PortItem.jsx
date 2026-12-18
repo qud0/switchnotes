@@ -27,29 +27,30 @@ export function PortItem({
   faceplateFont = 'mono'
 }) {
   const isLight = theme === 'light';
+  const isClassic = faceplateTheme === 'classic' || !faceplateTheme || faceplateTheme === 'default';
   const portNumberFont = faceplateFont === 'sans'
     ? 'font-sans font-bold text-[11px] tracking-tight'
     : faceplateFont === 'tech'
-    ? 'font-mono font-black text-[10px] tracking-wider uppercase'
+    ? 'font-mono font-bold text-[10.5px] tracking-wider uppercase'
     : faceplateFont === 'code'
-    ? 'font-mono font-semibold text-[10.5px] tracking-tight'
-    : 'font-mono font-bold text-[10px]';
+    ? 'font-mono font-semibold text-[11px] tracking-tight'
+    : 'font-mono font-bold text-[10.5px]';
 
   const badgeFont = faceplateFont === 'sans'
-    ? 'font-sans font-bold tracking-tight text-[9px]'
+    ? 'font-sans font-semibold tracking-tight text-[9px]'
     : faceplateFont === 'tech'
-    ? 'font-mono font-black uppercase tracking-wider text-[8px]'
+    ? 'font-mono font-bold uppercase tracking-wider text-[9.5px]'
     : faceplateFont === 'code'
-    ? 'font-mono font-semibold text-[8.5px]'
-    : 'font-mono font-bold text-[9px]';
+    ? 'font-mono font-semibold text-[9px]'
+    : 'font-mono font-semibold text-[9px]';
 
   const tagFont = faceplateFont === 'sans'
-    ? 'font-sans font-semibold text-[8px] tracking-tight'
+    ? 'font-sans font-semibold text-[9.5px] tracking-tight'
     : faceplateFont === 'tech'
-    ? 'font-mono font-black uppercase tracking-wider text-[7px]'
+    ? 'font-mono font-black uppercase tracking-wider text-[9px]'
     : faceplateFont === 'code'
-    ? 'font-mono font-medium text-[8px]'
-    : 'font-mono font-bold text-[8px]';
+    ? 'font-mono font-medium text-[9.5px]'
+    : 'font-mono font-bold text-[9.5px]';
 
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState(null);
@@ -128,9 +129,9 @@ export function PortItem({
 
   // Simulated link speed: 10G for SFP+, 1G for copper, or from port.speed
   const speed = port.speed || (isSfp ? '10G' : '1G');
-  const isLinkUp = liveTelemetry
-    ? liveTelemetry.operStatus === 'up'
-    : (!isDisabled && (isLinked || Boolean(port.connectedTo)));
+  const isPolled = Boolean(liveTelemetry && liveTelemetry.operStatus && liveTelemetry.operStatus !== 'unknown');
+  const isLinkUp = isPolled && liveTelemetry.operStatus === 'up';
+  const isInactive = isDisabled || (isPolled ? !isLinkUp : (!isLinked && !port.connectedTo));
 
   // Live traffic activity check & total throughput
   const rxMbps = liveTelemetry?.rxMbps || 0;
@@ -159,8 +160,8 @@ export function PortItem({
   const trafficLedGlow = pulse.ledGlow;
   const trafficHeatmapColor = pulse.heatmapColor;
 
-  // PoE Power Watts estimation / value
-  const poeWatts = port.poeWatts || (port.poe ? 15.4 : 0);
+  // PoE Power Watts (do not fabricate 15.4W draw when not reported)
+  const poeWatts = Number(liveTelemetry?.poeWatts ?? port.poeWatts ?? 0);
 
   // Heatmap Overrides
   let heatmapAccent = null;
@@ -271,43 +272,37 @@ export function PortItem({
         }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`relative flex flex-col items-center justify-between transition-all duration-150 cursor-pointer select-none rounded-md
-          ${isSfp ? 'w-12 h-18 p-1' : 'w-11 h-18 p-1'}
+        className={`relative flex flex-col items-center justify-between transition-colors duration-100 cursor-pointer select-none ${isClassic ? 'rounded-xs' : 'rounded-md'}
+          ${isSfp ? 'w-[52px] h-[78px] p-1' : 'w-[48px] h-[78px] p-1'}
           ${faceplateTheme === 'noc'
             ? (isDisabled ? 'bg-[#060a14] border border-slate-800 opacity-50' : 'bg-[#0b1222] border border-slate-700/80')
             : faceplateTheme === 'neon'
             ? (isDisabled ? 'bg-[#060c1c] border border-cyan-950/60 opacity-50' : 'bg-[#121f3d] border-2 border-cyan-500/50 shadow-[0_0_8px_rgba(6,182,212,0.15)] hover:border-cyan-300 hover:shadow-[0_0_12px_rgba(6,182,212,0.4)]')
             : faceplateTheme === 'vendor'
             ? (isLight
-                ? (isDisabled ? 'bg-slate-200 border-slate-300 opacity-60' : 'bg-white border-2 border-slate-300 shadow-xs')
-                : (isDisabled ? 'bg-slate-900 border border-slate-800 opacity-60' : 'bg-slate-800 border-2 border-slate-700 shadow-xs'))
+                ? (isDisabled ? 'bg-slate-200 border border-slate-300 opacity-60' : 'bg-white border border-slate-300')
+                : (isDisabled ? 'bg-slate-900 border border-slate-800 opacity-60' : 'bg-slate-800 border border-slate-600'))
             : (isLight
-                ? (isDisabled ? 'bg-slate-200 border-slate-300 opacity-60' : 'bg-white border-2 border-slate-300 shadow-xs')
-                : (isDisabled ? 'bg-slate-900/90 border border-slate-800 opacity-60' : 'bg-slate-800/95 border'))
+                ? (isInactive ? 'bg-slate-200/70 border border-slate-300/90 text-slate-400 hover:border-slate-400 hover:opacity-100 opacity-65' : 'bg-[#f8fafc] border border-slate-400/80 hover:border-slate-600')
+                : (isInactive ? 'bg-[#16191e] border border-slate-700/60 text-slate-500 hover:border-slate-500 hover:opacity-100 opacity-60' : 'bg-[#20252d] border border-slate-600/80 hover:border-slate-400'))
           }
           ${isSelected
-            ? `ring-2 ring-blue-500 ring-offset-2 ${isLight ? 'ring-offset-white' : 'ring-offset-slate-950'} scale-105 z-20 shadow-lg`
-            : 'hover:scale-102 hover:z-10'
+            ? `ring-2 ring-blue-500 ring-offset-1 ${isLight ? 'ring-offset-white' : 'ring-offset-[#161a20]'} z-20`
+            : 'hover:z-10'
           }
-          ${isVlanHighlighted ? `ring-2 ring-amber-400 ring-offset-1 ${isLight ? 'ring-offset-white' : 'ring-offset-slate-900'} shadow-amber-500/30 shadow-lg animate-pulse` : ''}
-          ${isTimeMachineDiff ? `ring-2 ring-amber-400 ring-offset-2 ${isLight ? 'ring-offset-white' : 'ring-offset-slate-950'} shadow-amber-500/60 shadow-xl animate-pulse z-20` : ''}
-          ${isDimmed ? 'opacity-20 grayscale' : 'opacity-100'}
+          ${isVlanHighlighted ? `ring-2 ring-amber-500 ring-offset-1 ${isLight ? 'ring-offset-white' : 'ring-offset-[#161a20]'} z-10` : ''}
+          ${isTimeMachineDiff ? `ring-2 ring-amber-500 ring-offset-1 ${isLight ? 'ring-offset-white' : 'ring-offset-[#161a20]'} z-20` : ''}
+          ${isDimmed ? 'opacity-25 grayscale' : 'opacity-100'}
         `}
         style={{
-          borderColor: isSelected
-            ? '#3b82f6'
-            : isVlanHighlighted
-              ? '#fbbf24'
-              : hasMismatch
-                ? '#ef4444'
-                : faceplateTheme === 'noc'
-                ? '#334155'
-                : faceplateTheme === 'neon'
-                ? (accentColor || '#06b6d4')
-                : faceplateTheme === 'vendor'
-                ? (isLight ? '#cbd5e1' : '#475569')
-                : `${accentColor}88`,
-          boxShadow: isSelected
+          borderTopWidth: isClassic && !isInactive ? '3px' : undefined,
+          borderTopColor: isClassic && !isInactive
+            ? (isSelected ? '#3b82f6' : isVlanHighlighted ? '#f59e0b' : hasMismatch ? '#ef4444' : accentColor)
+            : (isSelected ? '#3b82f6' : isVlanHighlighted ? '#f59e0b' : hasMismatch ? '#ef4444' : undefined),
+          borderRightColor: isSelected ? '#3b82f6' : isVlanHighlighted ? '#f59e0b' : hasMismatch ? '#ef4444' : (!isClassic ? (faceplateTheme === 'noc' ? '#334155' : faceplateTheme === 'neon' ? (accentColor || '#06b6d4') : faceplateTheme === 'vendor' ? (isLight ? '#cbd5e1' : '#475569') : `${accentColor}88`) : undefined),
+          borderBottomColor: isSelected ? '#3b82f6' : isVlanHighlighted ? '#f59e0b' : hasMismatch ? '#ef4444' : (!isClassic ? (faceplateTheme === 'noc' ? '#334155' : faceplateTheme === 'neon' ? (accentColor || '#06b6d4') : faceplateTheme === 'vendor' ? (isLight ? '#cbd5e1' : '#475569') : `${accentColor}88`) : undefined),
+          borderLeftColor: isSelected ? '#3b82f6' : isVlanHighlighted ? '#f59e0b' : hasMismatch ? '#ef4444' : (!isClassic ? (faceplateTheme === 'noc' ? '#334155' : faceplateTheme === 'neon' ? (accentColor || '#06b6d4') : faceplateTheme === 'vendor' ? (isLight ? '#cbd5e1' : '#475569') : `${accentColor}88`) : undefined),
+          boxShadow: !isClassic && isSelected
             ? `0 0 12px ${accentColor}66`
             : faceplateTheme === 'neon'
             ? `0 0 10px ${accentColor || '#06b6d4'}66`
@@ -338,7 +333,7 @@ export function PortItem({
         {/* Port Error Warning Flag */}
         {hasErrors && (
           <span
-            className="absolute -top-1 -right-1 px-1 py-0.2 rounded-xs bg-rose-600 text-[7px] font-black font-mono text-white shadow-[0_0_6px_rgba(244,63,94,0.8)] animate-pulse z-30"
+            className="absolute -top-1 -right-1 px-1 py-0.2 rounded-xs bg-rose-600 text-[9px] font-black font-mono text-white shadow-[0_0_6px_rgba(244,63,94,0.8)] animate-pulse z-30"
             title={`Ошибки на порту: CRC: ${liveTelemetry?.inErrors || 0}, Discards: ${liveTelemetry?.inDiscards || 0}`}
           >
             !CRC
@@ -361,7 +356,7 @@ export function PortItem({
             </span>
             {port.lagId && (
               <span
-                className={`text-[7px] font-black px-0.5 py-0.2 rounded-2xs border shrink-0 ${
+                className={`text-[9px] font-black px-0.5 py-0.2 rounded-2xs border shrink-0 ${
                   faceplateTheme === 'neon'
                     ? 'bg-indigo-950/80 text-cyan-200 border-cyan-400/60 shadow-[0_0_4px_rgba(6,182,212,0.4)]'
                     : 'bg-indigo-500/25 text-indigo-400 border border-indigo-500/40'
@@ -373,41 +368,44 @@ export function PortItem({
             )}
           </div>
 
-          {/* Dual LED Cluster with realistic glow */}
+          {/* Dual LED Cluster (flat real-status LEDs in classic mode) */}
           <div className="flex items-center gap-1">
-            {/* LED 1: Link & Activity LED with Traffic Pulse (Green <10M, Yellow 10-100M, Orange 100-500M, Red >500M) */}
+            {/* LED 1: Link & Activity LED */}
             {hasMismatch || liveTelemetry?.hasErrors ? (
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_6px_#ef4444] animate-ping" title={hasMismatch ? "Ошибка согласования VLAN!" : "Ошибки на порту (CRC/Drop errors)"} />
+              <span
+                className={`w-1.5 h-1.5 rounded-full bg-red-500 ${isClassic ? '' : 'shadow-[0_0_6px_#ef4444] animate-ping'}`}
+                title={hasMismatch ? "Ошибка согласования VLAN!" : "Ошибки на порту (CRC/Drop errors)"}
+              />
             ) : isLinkUp ? (
               <span
-                className={`w-1.5 h-1.5 rounded-full ${trafficLedGlow || (speed === '10G' ? 'shadow-[0_0_7px_#fbbf24]' : 'shadow-[0_0_6px_#34d399]')}`}
-                style={{ backgroundColor: trafficLedColor }}
+                className={`w-1.5 h-1.5 rounded-full ${isClassic ? '' : (trafficLedGlow || (speed === '10G' ? 'shadow-[0_0_7px_#fbbf24]' : 'shadow-[0_0_6px_#34d399]'))}`}
+                style={{ backgroundColor: isClassic ? (speed === '10G' ? '#f59e0b' : '#22c55e') : trafficLedColor }}
                 title={`Линк ${speed} UP: ${totalTrafficMbps > 0 ? `Трафик ↓${rxMbps} / ↑${txMbps} Мбит/с` : 'Нет активного трафика'}`}
               />
             ) : (
               <span
                 className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-slate-300' : 'bg-slate-700'}`}
-                title="Link Down (Нет несущей)"
+                title={isPolled ? 'Link Down (Нет несущей)' : 'Не опрошен'}
               />
             )}
 
-            {/* LED 2: PoE Blue Power Indicator (Синий огонек питания 48V) or LAG indicator */}
+            {/* LED 2: PoE Indicator (only lit when real PoE watts > 0) */}
             {port.poe ? (
               <span
-                className={`w-1.5 h-1.5 rounded-full transition-all ${
-                  poeWatts > 0 || isLinkUp
-                    ? 'bg-sky-400 shadow-[0_0_8px_#38bdf8] animate-pulse'
-                    : 'bg-sky-950 border border-sky-800'
+                className={`w-1.5 h-1.5 rounded-full ${
+                  poeWatts > 0 && isLinkUp
+                    ? (isClassic ? 'bg-amber-400' : 'bg-sky-400 shadow-[0_0_8px_#38bdf8]')
+                    : (isLight ? 'bg-slate-300' : 'bg-slate-700')
                 }`}
-                title={`⚡ PoE Питание: ${poeWatts.toFixed(1)}W (802.3${poeWatts > 15.4 ? 'at' : 'af'})`}
+                title={poeWatts > 0 ? `PoE: ${poeWatts.toFixed(1)}W` : 'PoE включён (нет данных о нагрузке)'}
               />
             ) : isLinked ? (
               <span
-                className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_5px_#22d3ee]"
+                className={`w-1.5 h-1.5 rounded-full ${isClassic ? 'bg-sky-500' : 'bg-cyan-400 shadow-[0_0_5px_#22d3ee]'}`}
                 title={`Линк на свитч: ${peerSwitch?.name}`}
               />
             ) : (
-              <span className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-slate-300/60' : 'bg-slate-800'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-slate-200' : 'bg-slate-800'}`} />
             )}
           </div>
         </div>
@@ -459,7 +457,7 @@ export function PortItem({
             {/* SFP Disabled (Shutdown) Overlay */}
             {isDisabled && (
               <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-xs z-10">
-                <span className={`text-[8px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
+                <span className={`text-[9.5px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
                   OFF
                 </span>
               </div>
@@ -480,6 +478,8 @@ export function PortItem({
             style={{
               backgroundColor: isDisabled
                 ? (isLight ? '#e2e8f0' : '#0f172a')
+                : isClassic
+                ? (isLight ? '#e2e8f0' : '#12151a')
                 : faceplateTheme === 'noc'
                 ? '#040712'
                 : faceplateTheme === 'neon'
@@ -489,6 +489,8 @@ export function PortItem({
                 : `${accentColor}${isLight ? '33' : '22'}`,
               borderColor: isDisabled
                 ? (isLight ? '#cbd5e1' : '#334155')
+                : isClassic
+                ? (isLight ? '#94a3b8' : '#3f4652')
                 : faceplateTheme === 'noc'
                 ? '#1e293b'
                 : faceplateTheme === 'neon'
@@ -503,10 +505,10 @@ export function PortItem({
               {[...Array(8)].map((_, i) => (
                 <div
                   key={i}
-                  className="w-0.5 h-2 rounded-xs shadow-xs"
+                  className="w-0.5 h-2 rounded-xs"
                   style={{
-                    backgroundColor: isDisabled ? '#94a3b8' : '#eab308',
-                    boxShadow: !isDisabled && isLinkUp ? '0 0 2px #facc15' : 'none'
+                    backgroundColor: (isDisabled || (isClassic && isInactive)) ? '#94a3b8' : (isClassic ? '#ca8a04' : '#eab308'),
+                    boxShadow: !isClassic && !isDisabled && isLinkUp ? '0 0 2px #facc15' : 'none'
                   }}
                 />
               ))}
@@ -542,7 +544,7 @@ export function PortItem({
             {/* RJ-45 Disabled (Shutdown) Overlay */}
             {isDisabled && (
               <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-xs z-10">
-                <span className={`text-[8px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
+                <span className={`text-[9.5px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
                   OFF
                 </span>
               </div>
@@ -556,7 +558,7 @@ export function PortItem({
             <span className={`text-slate-400 ${badgeFont}`}>OFF</span>
           ) : heatmapMode === 'traffic' ? (
             <span
-              className={`inline-block px-1 py-0.2 rounded-xs border transition-all font-mono font-bold text-[8px] ${badgeFont}`}
+              className={`inline-block px-1 py-0.2 rounded-xs border transition-all font-mono font-bold text-[9.5px] ${badgeFont}`}
               style={{
                 backgroundColor: faceplateTheme === 'neon' ? `${accentColor}ee` : `${accentColor}25`,
                 borderColor: faceplateTheme === 'neon' ? '#ffffffcc' : `${accentColor}66`,
@@ -586,7 +588,7 @@ export function PortItem({
             </span>
           ) : heatmapMode === 'speed' ? (
             <span
-              className="inline-block text-[8px] font-mono font-bold px-1 py-0.5 rounded-xs border"
+              className="inline-block text-[9.5px] font-mono font-bold px-1 py-0.5 rounded-xs border"
               style={{
                 backgroundColor: faceplateTheme === 'neon' ? `${accentColor}ee` : `${accentColor}25`,
                 borderColor: faceplateTheme === 'neon' ? '#ffffffcc' : `${accentColor}55`,
@@ -624,7 +626,7 @@ export function PortItem({
           ) : faceplateTheme === 'neon' ? (
             /* Cyberpunk Blueprint: High-Contrast Glowing Neon Badge */
             <span
-              className={`inline-block px-1.5 py-0.5 rounded-xs border font-extrabold text-white text-[8px] tracking-tight ${badgeFont}`}
+              className={`inline-block px-1.5 py-0.5 rounded-xs border font-extrabold text-white text-[9.5px] tracking-tight ${badgeFont}`}
               style={{
                 backgroundColor: isTrunk ? '#8b5cf6e6' : `${accentColor}dd`,
                 borderColor: '#ffffffcc',
@@ -634,9 +636,31 @@ export function PortItem({
             >
               {isTrunk ? 'TRK' : `V${port.pvid}`}
             </span>
+          ) : isClassic && isInactive ? (
+            <span
+              className={`inline-block px-1 py-0.5 rounded-xs border ${badgeFont} ${
+                isLight ? 'bg-slate-200/80 text-slate-500 border-slate-300' : 'bg-[#12151a] text-slate-500 border-slate-700/70'
+              }`}
+            >
+              {isTrunk ? 'TRK' : `V${port.pvid}`}
+            </span>
           ) : isTrunk ? (
-            <span className={`inline-block text-purple-600 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/80 px-1 py-0.5 rounded-xs border border-purple-300 dark:border-purple-500/40 ${badgeFont}`}>
+            <span className={`inline-block px-1 py-0.5 rounded-xs border ${badgeFont} ${
+              isLight ? 'text-purple-800 bg-purple-100 border-purple-300' : 'text-purple-200 bg-purple-950/80 border-purple-700'
+            }`}>
               TRK
+            </span>
+          ) : isClassic ? (
+            <span
+              className={`inline-block px-1 py-0.5 rounded-xs border ${badgeFont} ${
+                isLight ? 'bg-white text-slate-900 border-slate-300' : 'bg-[#14171c] text-slate-200 border-slate-700'
+              }`}
+              style={{
+                borderLeftColor: nativeVlan.color,
+                borderLeftWidth: '3px'
+              }}
+            >
+              V{port.pvid}
             </span>
           ) : (
             <span

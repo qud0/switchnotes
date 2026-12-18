@@ -526,7 +526,7 @@ export function RackView({
             }}
             className={`h-9 px-3.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
               isCablingMode
-                ? 'bg-amber-500 text-black border-amber-400 shadow-md shadow-amber-500/30 ring-2 ring-amber-400'
+                ? 'bg-amber-500 text-black border-amber-400 shadow-md ring-2 ring-amber-400'
                 : (isLight ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700' : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200')
             }`}
             title="Интерактивная кроссировка: кликните порт на одном устройстве, затем на другом для соединения"
@@ -541,7 +541,7 @@ export function RackView({
               onClick={() => setShowExportMenu(!showExportMenu)}
               className={`h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 showExportMenu
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                  ? 'bg-blue-600 text-white shadow-md'
                   : isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
                   : 'btn-secondary'
@@ -1043,7 +1043,7 @@ export function RackView({
                                       key={p.id || kIdx}
                                       type="button"
                                       onClick={() => handlePortClick(mountedDevice, p)}
-                                      className={`w-4 h-5 rounded-xs border text-[8px] font-mono font-bold flex items-center justify-center transition-all cursor-pointer ${
+                                      className={`w-4 h-5 rounded-xs border text-[9.5px] font-mono font-bold flex items-center justify-center transition-all cursor-pointer ${
                                         isSource
                                           ? 'bg-amber-400 text-black border-amber-300 ring-2 ring-amber-300 animate-pulse scale-110 z-10'
                                           : isConnected
@@ -1187,7 +1187,7 @@ export function RackView({
                                       key={p.id || pIdx}
                                       type="button"
                                       onClick={() => handlePortClick(mountedDevice, p)}
-                                      className={`w-4 h-5 rounded-xs border text-[8px] font-mono font-bold flex items-center justify-center transition-all cursor-pointer ${
+                                      className={`w-4 h-5 rounded-xs border text-[9.5px] font-mono font-bold flex items-center justify-center transition-all cursor-pointer ${
                                         isSource
                                           ? 'bg-amber-400 text-black border-amber-300 ring-2 ring-amber-300 animate-pulse scale-110 z-10'
                                           : isConnected
@@ -1241,13 +1241,13 @@ export function RackView({
                         /* Empty 1U Slot with Blanking Plate Texture */
                         <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-600 select-none px-2">
                           <span className="opacity-60">-- Свободный юнит (Blank) --</span>
-                          <span className="text-[8px] tracking-widest text-slate-400 dark:text-slate-700 opacity-60">· · ·</span>
+                          <span className="text-[9.5px] tracking-widest text-slate-400 dark:text-slate-700 opacity-60">· · ·</span>
                         </div>
                       )}
                     </div>
 
                     {/* Right 19" Steel Rail with Cable Management Organizer Channel */}
-                    <div className="w-14 px-2 font-mono text-[8px] text-slate-500 border-l-2 border-slate-300 dark:border-slate-800 select-none shrink-0 bg-slate-300/40 dark:bg-slate-950/60 h-full flex items-center justify-between">
+                    <div className="w-14 px-2 font-mono text-[9.5px] text-slate-500 border-l-2 border-slate-300 dark:border-slate-800 select-none shrink-0 bg-slate-300/40 dark:bg-slate-950/60 h-full flex items-center justify-between">
                       <div className="flex flex-col justify-around h-full py-1">
                         <div className="w-1.5 h-1.5 rounded-xs border border-slate-400 dark:border-slate-700 bg-slate-400/30 dark:bg-slate-800/50" />
                         <div className="w-1.5 h-1.5 rounded-xs border border-slate-400 dark:border-slate-700 bg-slate-400/30 dark:bg-slate-800/50" />

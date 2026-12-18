@@ -248,7 +248,7 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           handleSafeClose();

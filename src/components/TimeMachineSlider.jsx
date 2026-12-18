@@ -183,7 +183,7 @@ export default function TimeMachineSlider({
                 >
                   <div className={`w-5 h-5 rounded-full flex items-center justify-center border-2 transition-all ${
                     isSelected
-                      ? 'bg-amber-400 border-amber-300 shadow-md shadow-amber-500/50'
+                      ? 'bg-amber-400 border-amber-300 shadow-md'
                       : (isLight ? 'bg-white border-slate-400 group-hover:border-amber-500' : 'bg-slate-900 border-slate-600 group-hover:border-amber-400')
                   }`}>
                     {isSelected && <div className="w-2 h-2 rounded-full bg-slate-950" />}
@@ -236,7 +236,7 @@ export default function TimeMachineSlider({
                 <button
                   onClick={handleRollback}
                   disabled={rollbackLoading}
-                  className="h-8 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20"
+                  className="h-8 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md"
                 >
                   <RotateCcw className={`w-3.5 h-3.5 ${rollbackLoading ? 'animate-spin' : ''}`} />
                   <span>{rollbackLoading ? 'Откат...' : 'Откатить к этой точке'}</span>

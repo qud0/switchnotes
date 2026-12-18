@@ -132,7 +132,7 @@ export function AlertsModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
       <div className={`w-full max-w-4xl rounded-2xl border shadow-2xl flex flex-col max-h-[88vh] overflow-hidden transition-colors ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -229,7 +229,7 @@ export function AlertsModal({
           <div className="flex items-center gap-2">
             {eventPulseStatus && (
               <div
-                className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300"
+                className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
                 title={`Syslog: UDP ${eventPulseStatus.syslogPort} | SNMP Trap: UDP ${eventPulseStatus.trapPort} | Пакетов: ${eventPulseStatus.packetsReceived}`}
               >
                 <span className={`w-2 h-2 rounded-full ${isEventPulseConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
@@ -344,7 +344,7 @@ export function AlertsModal({
                 {events.length > 0 && onClearAll && (
                   <button
                     onClick={onClearAll}
-                    className="h-8 px-3 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8 px-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Очистить все</span>
@@ -478,7 +478,7 @@ export function AlertsModal({
               isLight ? 'border-slate-200 bg-slate-50' : 'border-slate-800 bg-slate-900/60'
             }`}>
               <div>
-                Показано алертов: <strong className="text-slate-200">{filteredEvents.length}</strong> из {events.length}
+                Показано алертов: <strong className="text-slate-800 dark:text-slate-200">{filteredEvents.length}</strong> из {events.length}
               </div>
               <button
                 onClick={onClose}
@@ -667,9 +667,9 @@ export function AlertsModal({
                     type="checkbox"
                     checked={notifSettings.alertOnSwitchDown !== false}
                     onChange={(e) => setNotifSettings({ ...notifSettings, alertOnSwitchDown: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 bg-slate-900 border-slate-700"
+                    className="w-4 h-4 rounded text-blue-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700"
                   />
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-slate-700 dark:text-slate-300">
                     <strong>Падение коммутатора (Switch Down)</strong> — полная потеря связи с коммутатором (ICMP / SNMP Timeout)
                   </span>
                 </label>
@@ -679,9 +679,9 @@ export function AlertsModal({
                     type="checkbox"
                     checked={notifSettings.alertOnLinkDown}
                     onChange={(e) => setNotifSettings({ ...notifSettings, alertOnLinkDown: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 bg-slate-900 border-slate-700"
+                    className="w-4 h-4 rounded text-blue-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700"
                   />
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-slate-700 dark:text-slate-300">
                     <strong>Срыв линка (Link Down)</strong> — аварийное отключение активного порта (статус UP ➔ DOWN)
                   </span>
                 </label>
@@ -691,22 +691,22 @@ export function AlertsModal({
                     type="checkbox"
                     checked={notifSettings.alertOnHighCrc}
                     onChange={(e) => setNotifSettings({ ...notifSettings, alertOnHighCrc: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 bg-slate-900 border-slate-700"
+                    className="w-4 h-4 rounded text-blue-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700"
                   />
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-slate-700 dark:text-slate-300">
                     <strong>Всплеск ошибок FCS / CRC</strong> — рост inErrors на порту (дефект кабеля, затухание SFP)
                   </span>
                 </label>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={notifSettings.alertOnHighTraffic}
                       onChange={(e) => setNotifSettings({ ...notifSettings, alertOnHighTraffic: e.target.checked })}
-                      className="w-4 h-4 rounded text-blue-600 bg-slate-900 border-slate-700"
+                      className="w-4 h-4 rounded text-blue-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700"
                     />
-                    <span className="text-xs text-slate-300">
+                    <span className="text-xs text-slate-700 dark:text-slate-300">
                       <strong>Превышение порога нагрузки трафика</strong>
                     </span>
                   </label>
@@ -741,7 +741,7 @@ export function AlertsModal({
                 type="button"
                 onClick={handleSaveSettings}
                 disabled={savingSettings}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg transition-all cursor-pointer"
               >
                 {savingSettings ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                 <span>Сохранить настройки</span>
@@ -751,12 +751,12 @@ export function AlertsModal({
         )}
         {/* Diagnostic Event Simulation Popup */}
         {showSimulateModal && (
-          <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-in fade-in duration-150">
-            <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden p-5 flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
+            <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden p-5 flex flex-col gap-4">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2 text-indigo-400">
                   <Zap className="w-4 h-4" />
-                  <h3 className="text-sm font-bold text-white">Симуляция события Live Event Pulse</h3>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Симуляция события Live Event Pulse</h3>
                 </div>
                 <button
                   onClick={() => setShowSimulateModal(false)}
@@ -769,8 +769,8 @@ export function AlertsModal({
               <div className="space-y-3">
                 {switches && switches.length > 0 && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">Коммутатор:</label>
-                    <select value={simForm.switchId} onChange={(e) => setSimForm({ ...simForm, switchId: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" >
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Коммутатор:</label>
+                    <select value={simForm.switchId} onChange={(e) => setSimForm({ ...simForm, switchId: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200" >
                       {switches.map((sw) => (
                         <option key={sw.id} value={sw.id}>
                           {sw.name} ({sw.ip || 'no IP'}) - {sw.vendor || 'Unknown'}
@@ -782,12 +782,12 @@ export function AlertsModal({
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">Номер порта:</label>
-                    <input type="number" min="1" max="52" value={simForm.portNum} onChange={(e) => setSimForm({ ...simForm, portNum: Number(e.target.value) })} className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Номер порта:</label>
+                    <input type="number" min="1" max="52" value={simForm.portNum} onChange={(e) => setSimForm({ ...simForm, portNum: Number(e.target.value) })} className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200" />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">Тип события:</label>
-                    <select value={simForm.type} onChange={(e) => setSimForm({ ...simForm, type: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" >
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Тип события:</label>
+                    <select value={simForm.type} onChange={(e) => setSimForm({ ...simForm, type: e.target.value })} className="ui-select w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200" >
                       <option value="link_down">Линк DOWN (Critical)</option>
                       <option value="link_up">Линк UP (Info)</option>
                       <option value="loop_detect">STP Loop Detect (Critical)</option>
@@ -799,12 +799,12 @@ export function AlertsModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Текст сообщения:</label>
-                  <input type="text" value={simForm.message} onChange={(e) => setSimForm({ ...simForm, message: e.target.value })} placeholder="Например: Тестовое отключение кабеля инженером" className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Текст сообщения:</label>
+                  <input type="text" value={simForm.message} onChange={(e) => setSimForm({ ...simForm, message: e.target.value })} placeholder="Например: Тестовое отключение кабеля инженером" className="ui-input w-full rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200" />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowSimulateModal(false)}

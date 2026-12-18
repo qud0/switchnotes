@@ -103,6 +103,31 @@ export const api = {
     return res.json();
   },
 
+  previewSnmpSync: async (id) => {
+    const res = await fetch(`${API_BASE}/switches/${id}/snmp-sync/preview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Ошибка предпросмотра SNMP синхронизации');
+    }
+    return res.json();
+  },
+
+  applySnmpSync: async (id, payload) => {
+    const res = await fetch(`${API_BASE}/switches/${id}/snmp-sync/apply`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Не удалось применить изменения SNMP');
+    }
+    return res.json();
+  },
+
   updatePort: async (switchId, portId, portData) => {
     const res = await fetch(`${API_BASE}/switches/${switchId}/ports/${portId}`, {
       method: 'PUT',

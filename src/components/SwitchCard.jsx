@@ -35,11 +35,11 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
           onSelect?.();
         }
       }}
-      className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer ${
+      className={`w-full text-left p-4 rounded-md border transition-all cursor-pointer ${
         isSelected
           ? (isLight
-              ? 'bg-blue-50/80 border-blue-500 shadow-md ring-1 ring-blue-500/50'
-              : 'bg-slate-900 border-blue-500/80 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/60')
+              ? 'bg-blue-50/80 border-blue-500 shadow-xs ring-1 ring-blue-500/40'
+              : 'bg-slate-900 border-blue-500/80 shadow-xs ring-1 ring-blue-500/40')
           : (isLight
               ? 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300'
               : 'bg-slate-900/60 border-slate-800 hover:bg-slate-900 hover:border-slate-700')

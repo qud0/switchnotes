@@ -77,7 +77,7 @@ export function PatchPanelModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) handleSafeClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs"
     >
       <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-colors ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
@@ -206,7 +206,7 @@ export function PatchPanelModal({
             <button
               type="submit"
               disabled={isSaving}
-              className="whitespace-nowrap h-9 px-5 btn-primary rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
+              className="whitespace-nowrap h-9 px-5 btn-primary rounded-xl text-xs flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
               {isSaving ? 'Сохранение...' : panelData ? 'Сохранить изменения' : 'Создать патч-панель'}

@@ -331,7 +331,7 @@ export function IpamView({
                     isSelected
                       ? (isLight
                           ? 'bg-blue-50/80 border-blue-500 shadow-md ring-1 ring-blue-500'
-                          : 'bg-slate-900 border-blue-500 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500')
+                          : 'bg-slate-900 border-blue-500 shadow-lg ring-1 ring-blue-500')
                       : (isLight
                           ? 'bg-white border-slate-200 hover:bg-slate-50'
                           : 'bg-slate-900/60 border-slate-800 hover:bg-slate-900')
@@ -468,7 +468,7 @@ export function IpamView({
 
                   <button
                     onClick={() => openCreateModal?.(selectedVlan.id)}
-                    className="flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium shadow-md transition-all cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Выделить IP</span>
@@ -612,7 +612,7 @@ export function IpamView({
                                 .{cell.lastOctet}
                               </span>
                               {isAllocated && (
-                                <span className="text-[7px] font-mono leading-none truncate max-w-[36px] px-0.5 opacity-90">
+                                <span className="text-[9px] font-mono leading-none truncate max-w-[36px] px-0.5 opacity-90">
                                   {cell.alloc.hostname ? cell.alloc.hostname.slice(0, 5) : 'USE'}
                                 </span>
                               )}

@@ -579,7 +579,7 @@ export default function FloorPlanView({
                 }}
                 className={`h-9 px-4 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                   selectedFloorId === floor.id
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                    ? 'bg-blue-600 text-white shadow-md'
                     : isLight
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
                     : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700/60'
@@ -649,7 +649,7 @@ export default function FloorPlanView({
               onClick={() => setShowWifiHeatmap(!showWifiHeatmap)}
               className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 showWifiHeatmap
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20 ring-2 ring-emerald-400'
+                  ? 'bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400'
                   : isLight
                   ? 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200'
                   : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
@@ -668,7 +668,7 @@ export default function FloorPlanView({
               }}
               className={`h-9 px-4 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                 isEditMode
-                  ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+                  ? 'bg-amber-600 text-white shadow-md'
                   : isLight
                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
                   : 'btn-secondary'
@@ -683,7 +683,7 @@ export default function FloorPlanView({
               <button
                 onClick={handleSavePlan}
                 disabled={savingPlan}
-                className="h-9 px-4 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/30 flex items-center gap-1.5 transition-all cursor-pointer animate-pulse"
+                className="h-9 px-4 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md flex items-center gap-1.5 transition-all cursor-pointer animate-pulse"
               >
                 {savingPlan ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                 <span>Сохранить план</span>
@@ -703,7 +703,7 @@ export default function FloorPlanView({
                 onClick={() => setShowExportMenu(!showExportMenu)}
                 className={`h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                   showExportMenu
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                    ? 'bg-blue-600 text-white shadow-md'
                     : isLight
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
                     : 'btn-secondary'
@@ -1669,7 +1669,7 @@ function SocketBindingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
       <div className={`border rounded-2xl w-full max-w-lg shadow-2xl flex flex-col overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-700/80 text-slate-100'
       }`}>
@@ -1826,7 +1826,7 @@ function SocketBindingModal({
             </button>
             <button
               type="submit"
-              className="h-9 px-5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="h-9 px-5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Сохранить привязку</span>

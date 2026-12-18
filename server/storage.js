@@ -27,6 +27,7 @@ export function verifyPassword(password, hash, salt) {
 
 const adminPass = hashPassword('admin123', 'switchbook_salt_admin_2026');
 const engPass = hashPassword('engineer123', 'switchbook_salt_eng_2026');
+const opPass = hashPassword('operator123', 'switchbook_salt_op_2026');
 const viewerPass = hashPassword('viewer123', 'switchbook_salt_viewer_2026');
 
 export const DEFAULT_USERS = [
@@ -55,12 +56,24 @@ export const DEFAULT_USERS = [
     lastLogin: null
   },
   {
+    id: 'usr-operator',
+    username: 'operator',
+    passwordHash: opPass.hash,
+    salt: opPass.salt,
+    role: 'operator',
+    name: 'Оператор техподдержки (Helpdesk)',
+    email: 'operator@company.local',
+    active: true,
+    createdAt: '2026-10-12T00:00:00.000Z',
+    lastLogin: null
+  },
+  {
     id: 'usr-viewer',
     username: 'viewer',
     passwordHash: viewerPass.hash,
     salt: viewerPass.salt,
     role: 'viewer',
-    name: 'Оператор мониторинга (Только чтение)',
+    name: 'Аудитор (Только чтение)',
     email: 'viewer@company.local',
     active: true,
     createdAt: '2026-10-12T00:00:00.000Z',
@@ -1034,6 +1047,11 @@ export class Storage {
           }
           if (!parsed.users || !Array.isArray(parsed.users) || parsed.users.length === 0) {
             parsed.users = DEFAULT_USERS;
+          } else if (!parsed.users.some(u => u.role === 'operator')) {
+            const defaultOp = DEFAULT_USERS.find(u => u.role === 'operator');
+            if (defaultOp && !parsed.users.some(u => u.username === defaultOp.username)) {
+              parsed.users.push(defaultOp);
+            }
           }
           if (!parsed.sessions || typeof parsed.sessions !== 'object') {
             parsed.sessions = {};
@@ -2761,7 +2779,7 @@ export class Storage {
       throw new Error(`Пользователь с логином "${cleanUsername}" уже существует`);
     }
 
-    const validRoles = ['admin', 'engineer', 'viewer'];
+    const validRoles = ['admin', 'engineer', 'operator', 'viewer'];
     const assignedRole = validRoles.includes(role) ? role : 'viewer';
 
     const { hash, salt } = hashPassword(password);
@@ -2803,7 +2821,7 @@ export class Storage {
     if (updates.name !== undefined) user.name = updates.name.trim();
     if (updates.email !== undefined) user.email = updates.email.trim();
     if (updates.role !== undefined) {
-      const validRoles = ['admin', 'engineer', 'viewer'];
+      const validRoles = ['admin', 'engineer', 'operator', 'viewer'];
       if (validRoles.includes(updates.role)) {
         user.role = updates.role;
       }

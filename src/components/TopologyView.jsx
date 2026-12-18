@@ -1405,7 +1405,7 @@ export function TopologyView({
             onClick={() => setStpSimulationActive(!stpSimulationActive)}
             className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 whitespace-nowrap ${
               stpSimulationActive
-                ? 'bg-amber-600 text-white border-amber-500 shadow-md shadow-amber-600/30 ring-2 ring-amber-400/50'
+                ? 'bg-amber-600 text-white border-amber-500 shadow-md ring-2 ring-amber-400/50'
                 : isLight
                 ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300'
                 : 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border-amber-500/30'
@@ -1435,7 +1435,7 @@ export function TopologyView({
             }}
             className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 whitespace-nowrap ${
               chaosModeActive
-                ? 'bg-rose-600 text-white border-rose-500 shadow-md shadow-rose-600/30 ring-2 ring-rose-400/50'
+                ? 'bg-rose-600 text-white border-rose-500 shadow-md ring-2 ring-rose-400/50'
                 : isLight
                 ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300'
                 : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border-rose-500/30'
@@ -2419,9 +2419,9 @@ export function TopologyView({
                     ? 'bg-white/95 border-slate-300 hover:border-blue-500 shadow-lg'
                     : 'bg-slate-900/95 border-slate-700/80 hover:border-blue-400 shadow-2xl backdrop-blur-md'
                 } ${
-                  isTracedNode ? 'ring-4 ring-amber-400 shadow-amber-500/30' : ''
+                  isTracedNode ? 'ring-4 ring-amber-400' : ''
                 } ${
-                  traceVlanId !== null && carriesTracedVlan ? 'ring-2 ring-amber-400 shadow-amber-500/20' : ''
+                  traceVlanId !== null && carriesTracedVlan ? 'ring-2 ring-amber-400' : ''
                 } ${
                   isDimmed ? 'opacity-20 grayscale' : 'opacity-100'
                 }`}
@@ -2430,11 +2430,11 @@ export function TopologyView({
                 {chaosModeActive && (
                   <div className="absolute -top-3.5 left-4 z-40 pointer-events-none">
                     {isSwCrashed ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center gap-1 shadow-lg shadow-rose-600/50 ring-2 ring-white animate-pulse">
+                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center gap-1 shadow-lg ring-2 ring-white animate-pulse">
                         💥 ПИТАНИЕ СВИТЧА ОТКЛЮЧЕНО
                       </span>
                     ) : isSwIsolated ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center gap-1 shadow-lg shadow-amber-500/50 ring-2 ring-white animate-bounce">
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center gap-1 shadow-lg ring-2 ring-white animate-bounce">
                         ⚠️ ИЗОЛИРОВАН ОТ ЯДРА
                       </span>
                     ) : null}
@@ -2445,7 +2445,7 @@ export function TopologyView({
                 {stpSimulationActive && stpCalculation?.switchStates[String(sw.id)] && (
                   <div className="absolute -top-3.5 left-4 z-40 pointer-events-none">
                     {stpCalculation.switchStates[String(sw.id)].isRoot ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-[10px] flex items-center gap-1 shadow-lg shadow-amber-500/50 ring-2 ring-white/50 animate-pulse">
+                      <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-[10px] flex items-center gap-1 shadow-lg ring-2 ring-white/50 animate-pulse">
                         👑 ROOT BRIDGE (Prio {stpCalculation.switchStates[String(sw.id)].priority})
                       </span>
                     ) : (
@@ -2616,7 +2616,7 @@ export function TopologyView({
                       {/* SFP+ Block (Ports 25..28) */}
                       {sfpPorts.length > 0 && (
                         <div className="pl-2 border-l border-slate-300 dark:border-slate-800 flex flex-col justify-center">
-                          <span className="text-[8px] font-mono font-bold text-purple-400 mb-0.5">SFP+</span>
+                          <span className="text-[9.5px] font-mono font-bold text-purple-400 mb-0.5">SFP+</span>
                           <div className="grid grid-flow-col grid-rows-2 gap-1">
                             {[0, 1].map(col => {
                               const pTop = sfpPorts[col * 2];
@@ -2722,7 +2722,7 @@ export function TopologyView({
                               key={p.id}
                               onClick={() => onOpenPatchPortDrawer && onOpenPatchPortDrawer(p)}
                               title={`Порт #${p.number} • Розетка: ${p.socket || '—'} (${p.room || 'комната'})\n${isConnected ? 'Скоммутирован в свитч' : 'Свободен'}`}
-                              className={`h-5 w-4.5 rounded-sm border text-[8px] font-mono flex items-center justify-center transition-all cursor-pointer ${
+                              className={`h-5 w-4.5 rounded-sm border text-[9.5px] font-mono flex items-center justify-center transition-all cursor-pointer ${
                                 isConnected
                                   ? 'bg-blue-600 text-white border-blue-400 shadow-xs'
                                   : isLight ? 'bg-slate-100 text-slate-600 border-slate-300' : 'bg-slate-900 text-slate-400 border-slate-800'
@@ -2772,7 +2772,7 @@ export function TopologyView({
                     ? 'border-amber-500 ring-4 ring-amber-400/40'
                     : isLight
                     ? 'bg-linear-to-b from-indigo-50/95 to-white border-indigo-400 shadow-md'
-                    : 'bg-linear-to-b from-slate-900/95 to-slate-950/95 border-indigo-500/50 shadow-indigo-500/10 backdrop-blur-md'
+                    : 'bg-linear-to-b from-slate-900/95 to-slate-950/95 border-indigo-500/50 backdrop-blur-md'
                 }`}
               >
                 {/* Server Node Header */}
@@ -3019,7 +3019,7 @@ export function TopologyView({
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-blue-500 text-white shadow-md shadow-blue-500/30">
+                  <div className="p-2 rounded-xl bg-blue-500 text-white shadow-md">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div>
@@ -3620,7 +3620,7 @@ export function TopologyView({
 
         {/* Modal: Добавление нового компьютера / рабочей станции */}
         {isAddWorkstationOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
             <div className={`w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden transition-all ${
               isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
             }`}>
@@ -3755,7 +3755,7 @@ export function TopologyView({
                   <button
                     type="submit"
                     disabled={isSubmittingWs}
-                    className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium cursor-pointer text-xs flex items-center gap-1.5 shadow-md shadow-cyan-600/20"
+                    className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium cursor-pointer text-xs flex items-center gap-1.5 shadow-md"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>{isSubmittingWs ? 'Сохранение...' : 'Добавить на схему'}</span>
@@ -3768,7 +3768,7 @@ export function TopologyView({
 
         {/* Modal: LLDP/CDP Live Topology Auto-Stitcher */}
         {isLldpModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
             <div className={`w-full max-w-4xl rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
               isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
             }`}>
@@ -4180,7 +4180,7 @@ export function TopologyView({
                     <button
                       onClick={handleApplyAllLldpLinks}
                       disabled={isApplyingAll || lldpLoading}
-                      className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-600/25 cursor-pointer transition-all"
+                      className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md cursor-pointer transition-all"
                     >
                       {isApplyingAll ? <Activity className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
                       <span>
@@ -4246,7 +4246,7 @@ export function TopologyView({
 function MiniPortCell({ port, number, switchId, isSfp = false, onHover, onClick, isLight }) {
   if (!port) {
     return (
-      <div className={`w-5 h-5 rounded-xs border text-[8px] font-mono flex items-center justify-center opacity-30 ${
+      <div className={`w-5 h-5 rounded-xs border text-[9.5px] font-mono flex items-center justify-center opacity-30 ${
         isLight ? 'bg-slate-200 border-slate-300 text-slate-500' : 'bg-slate-800 border-slate-700 text-slate-500'
       }`}>
         {number}
@@ -4274,11 +4274,11 @@ function MiniPortCell({ port, number, switchId, isSfp = false, onHover, onClick,
   const ledColor = !port.enabled
     ? 'bg-slate-600'
     : isLag
-    ? 'bg-indigo-400 shadow-indigo-400/50'
+    ? 'bg-indigo-400'
     : isTrunk
-    ? 'bg-purple-400 shadow-purple-400/50'
+    ? 'bg-purple-400'
     : isLinked
-    ? 'bg-emerald-400 shadow-emerald-400/50'
+    ? 'bg-emerald-400'
     : 'bg-slate-600';
 
   const tooltipText = `Порт #${number} (${port.name || 'порт'})\nРежим: ${port.mode?.toUpperCase()} (PVID ${port.pvid})\n${
@@ -4292,13 +4292,13 @@ function MiniPortCell({ port, number, switchId, isSfp = false, onHover, onClick,
       onMouseEnter={() => onHover && onHover({ switchId, portNumber: number })}
       onMouseLeave={() => onHover && onHover(null)}
       onClick={() => onClick && onClick(port)}
-      className={`w-5 h-5 rounded-xs border text-[8px] font-mono flex flex-col items-center justify-between p-0.5 transition-all cursor-pointer relative group ${cellColor}`}
+      className={`w-5 h-5 rounded-xs border text-[9.5px] font-mono flex flex-col items-center justify-between p-0.5 transition-all cursor-pointer relative group ${cellColor}`}
     >
       {/* LED Dot */}
       <span className={`w-1 h-1 rounded-full ${ledColor} shrink-0`} />
 
       {/* Port Number */}
-      <span className="leading-none text-[8px] font-bold">{number}</span>
+      <span className="leading-none text-[9.5px] font-bold">{number}</span>
     </button>
   );
 }

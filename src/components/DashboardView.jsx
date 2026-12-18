@@ -180,7 +180,7 @@ export default function DashboardView({
             <button
               onClick={loadDashboardData}
               disabled={loading}
-              className="whitespace-nowrap h-9 px-4 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-md shadow-blue-500/20"
+              className="whitespace-nowrap h-9 px-4 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-md"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Опросить все коммутаторы</span>
@@ -428,21 +428,18 @@ export default function DashboardView({
               return (
                 <div 
                   key={sw.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                  className="p-4 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_180px_auto] items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                 >
                   {/* Left: Device identity */}
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="mt-1 shrink-0">
                       {isOnline ? (
-                        <span className="relative flex h-3 w-3">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-                        </span>
+                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
                       ) : (
-                        <span className="inline-flex rounded-full h-3 w-3 bg-rose-500" />
+                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
                       )}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-mono font-bold text-sm text-ink">
                           {sw.name}
@@ -460,28 +457,28 @@ export default function DashboardView({
                   </div>
 
                   {/* Middle: Port Load Bar */}
-                  <div className="w-full sm:w-44 space-y-1">
+                  <div className="w-full md:w-[180px] space-y-1">
                     <div className="flex justify-between text-[11px] text-ink-muted">
                       <span>Загрузка портов:</span>
-                      <span className="font-mono font-semibold text-ink-secondary">{activeSwPorts} / {totalSwPorts}</span>
+                      <span className="font-mono tabular-nums font-semibold text-ink-secondary">{activeSwPorts} / {totalSwPorts}</span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className="w-full h-2 rounded-xs bg-slate-200 dark:bg-slate-800 overflow-hidden">
                       <div 
-                        className="h-full bg-blue-500" 
+                        className="h-full bg-blue-600" 
                         style={{ width: `${portPercent}%` }}
                       />
                     </div>
                   </div>
 
                   {/* Right Actions */}
-                  <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <div className="flex items-center gap-2 justify-self-end shrink-0">
                     <button
                       onClick={() => handlePingSingle(sw.ip, sw.id)}
                       disabled={isPingLoading}
-                      className="h-10 px-4 rounded-xl border border-edge-strong bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-ink-secondary text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                      className="h-9 px-3 rounded-sm border border-edge-strong bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-ink-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Проверить отклик ICMP Ping"
                     >
-                      <RefreshCw className={`w-4 h-4 ${isPingLoading ? 'animate-spin' : ''}`} />
+                      <RefreshCw className={`w-3.5 h-3.5 ${isPingLoading ? 'animate-spin' : ''}`} />
                       <span>Пинг</span>
                     </button>
 
@@ -499,7 +496,7 @@ export default function DashboardView({
                     {onSelectSwitch && (
                       <button
                         onClick={() => onSelectSwitch(sw.id)}
-                        className="h-10 px-4.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs shadow-blue-500/20 cursor-pointer"
+                        className="h-10 px-4.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
                       >
                         <span>Лицевая панель</span>
                         <ArrowRight className="w-4 h-4" />

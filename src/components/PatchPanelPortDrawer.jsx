@@ -492,7 +492,7 @@ export function PatchPanelPortDrawer({
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer transition-colors disabled:opacity-50"
+            className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-md cursor-pointer transition-colors disabled:opacity-50"
           >
             <Check className="w-4 h-4" />
             {loading ? 'Сохранение...' : 'Сохранить изменения'}

@@ -139,7 +139,7 @@ export function TopologyExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-fade-in">
       <div
         className={`w-full max-w-3xl rounded-2xl shadow-2xl border flex flex-col overflow-hidden max-h-[92vh] ${
           isLight
@@ -188,7 +188,7 @@ export function TopologyExportModal({
                 onClick={() => setSelectedFormat('svg')}
                 className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                   selectedFormat === 'svg'
-                    ? 'border-blue-500 bg-blue-500/5 shadow-md shadow-blue-500/10'
+                    ? 'border-blue-500 bg-blue-500/5 shadow-md'
                     : isLight
                     ? 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                     : 'border-slate-800 hover:border-slate-700 bg-slate-800/40'
@@ -221,7 +221,7 @@ export function TopologyExportModal({
                 onClick={() => setSelectedFormat('drawio')}
                 className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                   selectedFormat === 'drawio'
-                    ? 'border-emerald-500 bg-emerald-500/5 shadow-md shadow-emerald-500/10'
+                    ? 'border-emerald-500 bg-emerald-500/5 shadow-md'
                     : isLight
                     ? 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                     : 'border-slate-800 hover:border-slate-700 bg-slate-800/40'
@@ -254,7 +254,7 @@ export function TopologyExportModal({
                 onClick={() => setSelectedFormat('passport')}
                 className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                   selectedFormat === 'passport'
-                    ? 'border-purple-500 bg-purple-500/5 shadow-md shadow-purple-500/10'
+                    ? 'border-purple-500 bg-purple-500/5 shadow-md'
                     : isLight
                     ? 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                     : 'border-slate-800 hover:border-slate-700 bg-slate-800/40'
@@ -396,7 +396,7 @@ export function TopologyExportModal({
                       : 'bg-transparent text-slate-400 border-slate-700 hover:text-white'
                   }`}
                 >
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-600"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-600"></span>
                   Темная тема (NOC Dashboard)
                 </button>
                 <button
@@ -448,7 +448,7 @@ export function TopologyExportModal({
           <button
             onClick={handleExport}
             disabled={isExporting}
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20 cursor-pointer disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-50"
           >
             {selectedFormat === 'passport' ? (
               <>

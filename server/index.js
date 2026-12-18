@@ -8,7 +8,8 @@ import { pingHost, pingBatch, traceDevice } from './diagnostics.js';
 import { scanSubnet, scanPorts, runTraceroute } from './tools.js';
 import { discoverSwitchMacs, syncDiscoveredMacs } from './macDiscovery.js';
 import { getNetworkHealth, pingAllSwitches, pingAllServers, getRecentEvents } from './monitoring.js';
-import { pollSwitchTelemetry, clearPollCache } from './snmpPoller.js';
+import { pollSwitchTelemetry, pollSwitchVlanConfig, buildSnmpSyncDiff, clearPollCache } from './snmpPoller.js';
+import { hasRequiredRole, sanitizeSwitchForRole, sanitizeSwitchesForRole } from './rbac.js';
 import { fetchSwitchConfigOverSsh, executeSshCommand, calculateConfigHash, generateSampleBaselineConfig } from './backupService.js';
 import { backupScheduler } from './backupScheduler.js';
 import { gitBackupService } from './gitBackupService.js';
@@ -95,16 +96,6 @@ app.use((req, res, next) => {
     }
   }
 
-  if (!req.user) {
-    const adminUser = (storage.data?.users || []).find(u => u.role === "admin") || {
-      id: "usr-admin",
-      username: "admin",
-      role: "admin",
-      name: "Главный администратор"
-    };
-    req.user = adminUser;
-  }
-
   next();
 });
 
@@ -116,17 +107,17 @@ export function requireAuth(req, res, next) {
   next();
 }
 
-// Helper: Require specific role or admin
+// Helper: Require minimum hierarchical role (viewer < operator < engineer < admin)
 export function requireRole(...roles) {
   return (req, res, next) => {
     if (!req.user) {
       return res.status(401).json({ error: 'Требуется авторизация в системе' });
     }
-    if (req.user.role === 'admin' || roles.includes(req.user.role)) {
+    if (hasRequiredRole(req.user.role, ...roles)) {
       return next();
     }
-    return res.status(403).json({ 
-      error: `Недостаточно прав. Требуется роль: ${roles.join(' или ')}. Ваша роль: ${req.user.role}` 
+    return res.status(403).json({
+      error: `Недостаточно прав. Требуется роль: ${roles.join(' или ')}. Ваша роль: ${req.user.role}`
     });
   };
 }
@@ -287,29 +278,29 @@ app.delete('/api/users/:id', requireRole('admin'), (req, res) => {
 
 // --- SWITCHES API ---
 
-// List all switches
+// List all switches (secrets masked/stripped for non-admin roles)
 app.get('/api/switches', (req, res) => {
   try {
-    const list = storage.getSwitches();
+    const list = sanitizeSwitchesForRole(storage.getSwitches(), req.user?.role);
     res.json(list);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// Get single switch
+// Get single switch (secrets masked/stripped for non-admin roles)
 app.get('/api/switches/:id', (req, res) => {
   try {
     const item = storage.getSwitchById(req.params.id);
     if (!item) return res.status(404).json({ error: 'Коммутатор не найден' });
-    res.json(item);
+    res.json(sanitizeSwitchForRole(item, req.user?.role));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// Create switch
-app.post('/api/switches', requireRole('engineer'), (req, res) => {
+// Create switch (Admin only)
+app.post('/api/switches', requireRole('admin'), (req, res) => {
   try {
     const created = storage.createSwitch(req.body);
     storage.logAction({
@@ -328,16 +319,24 @@ app.post('/api/switches', requireRole('engineer'), (req, res) => {
 // Update switch info
 app.put('/api/switches/:id', requireRole('engineer'), (req, res) => {
   try {
-    const updated = storage.updateSwitch(req.params.id, req.body);
+    const payload = { ...(req.body || {}) };
+    if (req.user?.role !== 'admin') {
+      for (const secretKey of ['snmpCommunity', 'snmpWriteCommunity', 'snmpV3AuthKey', 'snmpV3PrivKey', 'sshPassword', 'sshPrivateKey', 'sshPassphrase', 'password']) {
+        if (payload[secretKey] === '••••••' || payload[secretKey] === undefined) {
+          delete payload[secretKey];
+        }
+      }
+    }
+    const updated = storage.updateSwitch(req.params.id, payload);
     if (!updated) return res.status(404).json({ error: 'Коммутатор не найден' });
-    res.json(updated);
+    res.json(sanitizeSwitchForRole(updated, req.user?.role));
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 });
 
-// Delete switch
-app.delete('/api/switches/:id', requireRole('engineer'), (req, res) => {
+// Delete switch (Admin only)
+app.delete('/api/switches/:id', requireRole('admin'), (req, res) => {
   try {
     const sw = storage.getSwitchById(req.params.id);
     const swName = sw?.name || req.params.id;
@@ -680,7 +679,7 @@ app.get('/api/backups/git/diff/:hash', async (req, res) => {
 });
 
 // Download full ZIP archive of all fleet configurations
-app.get('/api/backups/git/download-archive', async (req, res) => {
+app.get('/api/backups/git/download-archive', requireRole('engineer'), async (req, res) => {
   try {
     const archiveBuffer = await gitBackupService.createFleetZipArchive();
     const dateStr = new Date().toISOString().slice(0, 10);
@@ -693,7 +692,7 @@ app.get('/api/backups/git/download-archive', async (req, res) => {
 });
 
 // Get specific backup by ID
-app.get('/api/backups/:id', (req, res) => {
+app.get('/api/backups/:id', requireRole('operator'), (req, res) => {
   try {
     const item = storage.getBackupById(req.params.id);
     if (!item) return res.status(404).json({ error: 'Бэкап не найден' });
@@ -898,6 +897,131 @@ app.post('/api/switches/:id/poll', requireRole('engineer'), async (req, res) => 
     if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
     const telemetry = await pollSwitchTelemetry(sw);
     res.json(telemetry);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// SNMP Q-BRIDGE-MIB VLAN & Port Sync Preview
+app.post('/api/switches/:id/snmp-sync/preview', requireRole('engineer'), async (req, res) => {
+  try {
+    const sw = storage.getSwitchById(req.params.id);
+    if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
+    const discovered = await pollSwitchVlanConfig(sw);
+    const diff = buildSnmpSyncDiff({
+      switchData: sw,
+      existingVlans: storage.getVlans(),
+      discovered
+    });
+    res.json({
+      success: discovered.success,
+      online: discovered.online,
+      source: discovered.source,
+      sysName: discovered.sysName || sw.name,
+      sysDescr: discovered.sysDescr || '',
+      uptime: discovered.uptime || '',
+      warnings: discovered.warnings || [],
+      error: discovered.error || null,
+      vlans: diff.vlans,
+      ports: diff.ports,
+      summary: diff.summary
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Apply selected SNMP VLAN & Port changes to storage (preserving unrelated port fields)
+app.post('/api/switches/:id/snmp-sync/apply', requireRole('engineer'), (req, res) => {
+  try {
+    const sw = storage.getSwitchById(req.params.id);
+    if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
+
+    const {
+      vlanIds = [],
+      portNumbers = [],
+      vlansData = [],
+      portsData = []
+    } = req.body || {};
+
+    const VLAN_PALETTE = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#06b6d4', '#ef4444', '#6366f1', '#14b8a6'];
+    const selectedVlanSet = new Set(vlanIds.map(Number));
+    const existingVlans = storage.getVlans();
+    const existingVlanMap = new Map(existingVlans.map(v => [Number(v.id), v]));
+    let updatedVlans = 0;
+
+    for (const v of vlansData) {
+      const id = Number(v.id);
+      if (!selectedVlanSet.has(id) || !Number.isInteger(id) || id < 1 || id > 4094) continue;
+      const cleanName = String(v.name || `VLAN ${id}`).trim() || `VLAN ${id}`;
+      const existing = existingVlanMap.get(id);
+      if (!existing) {
+        storage.createVlan({
+          id,
+          name: cleanName,
+          color: VLAN_PALETTE[id % VLAN_PALETTE.length],
+          description: 'Импортировано по SNMP (Q-BRIDGE-MIB)'
+        });
+        existingVlanMap.set(id, { id, name: cleanName });
+        updatedVlans++;
+      } else if (String(existing.name || '').trim() !== cleanName) {
+        storage.updateVlan(id, { name: cleanName });
+        updatedVlans++;
+      }
+    }
+
+    const selectedPortSet = new Set(portNumbers.map(Number));
+    const portUpdatesByNum = new Map();
+    for (const p of portsData) {
+      const num = Number(p.number);
+      if (selectedPortSet.has(num)) portUpdatesByNum.set(num, p);
+    }
+
+    let updatedPorts = 0;
+    const nextPorts = (sw.ports || []).map(port => {
+      const upd = portUpdatesByNum.get(Number(port.number));
+      if (!upd) return port;
+      updatedPorts++;
+      const nextTagged = Array.isArray(upd.taggedVlans)
+        ? Array.from(new Set(upd.taggedVlans.map(Number).filter(Number.isFinite))).sort((a, b) => a - b)
+        : (port.taggedVlans || []);
+      const nextPvid = Number.isInteger(Number(upd.pvid)) && Number(upd.pvid) >= 1 && Number(upd.pvid) <= 4094
+        ? Number(upd.pvid)
+        : (port.pvid || 1);
+      const nextMode = upd.mode === 'trunk' || upd.mode === 'access'
+        ? upd.mode
+        : (nextTagged.length > 0 ? 'trunk' : 'access');
+
+      return {
+        ...port,
+        pvid: nextPvid,
+        taggedVlans: nextTagged,
+        mode: nextMode,
+        description: upd.description !== undefined && String(upd.description).trim() !== ''
+          ? String(upd.description).trim()
+          : port.description,
+        speed: upd.speed ? String(upd.speed) : port.speed
+      };
+    });
+
+    const updatedSwitch = updatedPorts > 0
+      ? storage.updateSwitch(sw.id, { ports: nextPorts })
+      : sw;
+
+    if (typeof storage.addLog === 'function') {
+      storage.addLog({
+        type: 'snmp_sync',
+        title: `Синхронизация SNMP: ${sw.name}`,
+        details: `Обновлено VLAN: ${updatedVlans}, портов: ${updatedPorts}`
+      });
+    }
+
+    res.json({
+      success: true,
+      updatedVlans,
+      updatedPorts,
+      switch: updatedSwitch
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -1664,7 +1788,7 @@ app.get('/api/events/status', (req, res) => {
 });
 
 // Diagnostic Event Simulator
-app.post('/api/events/simulate', (req, res) => {
+app.post('/api/events/simulate', requireRole('engineer'), (req, res) => {
   try {
     const { switchId, portNum, type, message } = req.body || {};
     const alert = eventPulseDaemon.simulateEvent({ switchId, portNum, type, message });
@@ -2063,7 +2187,7 @@ app.post('/api/discovery/scan', requireRole('engineer'), async (req, res) => {
 });
 
 // 2. One-click add discovered device to switches database
-app.post('/api/discovery/add-switch', requireRole('engineer'), (req, res) => {
+app.post('/api/discovery/add-switch', requireRole('admin'), (req, res) => {
   try {
     const {
       name,
@@ -2120,7 +2244,7 @@ app.post('/api/discovery/add-switch', requireRole('engineer'), (req, res) => {
 });
 
 // 3. LLDP / CDP neighbor discovery (GET & POST)
-app.get('/api/discovery/lldp', async (req, res) => {
+app.get('/api/discovery/lldp', requireRole('operator'), async (req, res) => {
   try {
     const topology = await discoverLldpTopology(storage, req.query);
     res.json(topology);
@@ -2129,7 +2253,7 @@ app.get('/api/discovery/lldp', async (req, res) => {
   }
 });
 
-app.post('/api/discovery/lldp', async (req, res) => {
+app.post('/api/discovery/lldp', requireRole('operator'), async (req, res) => {
   try {
     const topology = await discoverLldpTopology(storage, req.body || {});
     res.json(topology);
@@ -2165,7 +2289,7 @@ app.post('/api/discovery/lldp/apply-all', requireRole('engineer'), (req, res) =>
 // ==================== LLDP/CDP LIVE TOPOLOGY AUTO-STITCHER ====================
 
 // Scan and correlate live topology from SNR NAG & MikroTik
-app.post('/api/topology/stitch/scan', async (req, res) => {
+app.post('/api/topology/stitch/scan', requireRole('operator'), async (req, res) => {
   try {
     const report = await scanTopology({
       storage,
@@ -2315,7 +2439,7 @@ app.post('/api/optics/poll-fleet', requireRole('engineer'), async (req, res) => 
 });
 
 // --- END-TO-END VLAN WIZARD API ---
-app.post('/api/vlan-wizard/analyze', (req, res) => {
+app.post('/api/vlan-wizard/analyze', requireRole('operator'), (req, res) => {
   try {
     const analysis = analyzeVlanProvisioning(storage, req.body || {});
     res.json(analysis);
@@ -2496,7 +2620,7 @@ app.get('/api/pcap/sessions/:sessionId/status', (req, res) => {
 });
 
 // Download standard binary Libpcap 2.4 file
-app.get('/api/pcap/sessions/:sessionId/download', (req, res) => {
+app.get('/api/pcap/sessions/:sessionId/download', requireRole('engineer'), (req, res) => {
   try {
     const { sessionId } = req.params;
     const pcapBuffer = packetCaptureManager.getPcapDownloadBuffer(sessionId);
@@ -2559,7 +2683,7 @@ app.get('/api/copilot/switches/:switchId/ports/:portId/diagnosis', (req, res) =>
   }
 });
 
-app.post('/api/copilot/switches/:switchId/ports/:portId/ask', (req, res) => {
+app.post('/api/copilot/switches/:switchId/ports/:portId/ask', requireRole('operator'), (req, res) => {
   try {
     const answer = answerCopilotQuery(storage, req.params.switchId, req.params.portId, req.body?.query || '');
     res.json({ success: true, ...answer });

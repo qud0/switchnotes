@@ -540,6 +540,20 @@ export default function App() {
     fetchData();
   }, []);
 
+  // Re-fetch inventory and close stale editing modals whenever active user/role changes
+  useEffect(() => {
+    const handleRoleChanged = () => {
+      setIsSwitchModalOpen(false);
+      setEditingSwitch(null);
+      setIsVlanModalOpen(false);
+      setIsConfigModalOpen(false);
+      setIsBackupModalOpen(false);
+      fetchData();
+    };
+    window.addEventListener('switchbook:role-changed', handleRoleChanged);
+    return () => window.removeEventListener('switchbook:role-changed', handleRoleChanged);
+  }, []);
+
   // Filter switches by search query
   const filteredSwitches = useMemo(() => {
     if (!searchQuery.trim()) return switches;

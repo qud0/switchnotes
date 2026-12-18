@@ -156,7 +156,7 @@ export function ActiveDirectoryModal({
   }, [previewData, previewFilter, previewSearch]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
       <div
         className={`w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden transition-colors ${
           isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-slate-900 border-slate-800 text-white'
@@ -498,7 +498,7 @@ export function ActiveDirectoryModal({
                   <button
                     onClick={handleLoadPreview}
                     disabled={previewLoading}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-500/20 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md cursor-pointer"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${previewLoading ? 'animate-spin' : ''}`} />
                     <span>{previewLoading ? 'Опрос Active Directory...' : 'Загрузить предпросмотр'}</span>
@@ -687,7 +687,7 @@ export function ActiveDirectoryModal({
             <button
               onClick={handleExecuteSync}
               disabled={syncing || !settings.server}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-all cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
               <span>{syncing ? 'Синхронизация...' : 'Синхронизировать с IPAM'}</span>

@@ -70,7 +70,7 @@ scrape_configs:
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
       <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col border overflow-hidden ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-white'
       }`}>
@@ -329,7 +329,7 @@ scrape_configs:
 
                     {item.connectedTo && (
                       <div className="text-[11px] text-slate-400">
-                        Подключено: <span className="text-slate-300 font-semibold">{item.connectedTo}</span>
+                        Подключено: <span className="text-slate-700 dark:text-slate-300 font-semibold">{item.connectedTo}</span>
                       </div>
                     )}
                   </div>
@@ -384,26 +384,26 @@ scrape_configs:
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono my-2">
-                      <div className="p-2 rounded-xl bg-slate-800/40 border border-slate-700/60">
+                      <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
                         <div className="text-[10px] text-slate-400">Входные CRC (inErrors)</div>
                         <div className="font-bold text-rose-400 mt-0.5">{item.inErrors}</div>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-800/40 border border-slate-700/60">
+                      <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
                         <div className="text-[10px] text-slate-400">Выходные ошибки (outErrors)</div>
                         <div className="font-bold text-rose-400 mt-0.5">{item.outErrors}</div>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-800/40 border border-slate-700/60">
+                      <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
                         <div className="text-[10px] text-slate-400">Входные сбросы (inDiscards)</div>
                         <div className="font-bold text-amber-400 mt-0.5">{item.inDiscards}</div>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-800/40 border border-slate-700/60">
+                      <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
                         <div className="text-[10px] text-slate-400">Выходные сбросы (outDiscards)</div>
                         <div className="font-bold text-amber-400 mt-0.5">{item.outDiscards}</div>
                       </div>
                     </div>
 
                     <div className="text-[11px] text-slate-400 mt-2">
-                      Рекомендация: <span className="text-slate-300">
+                      Рекомендация: <span className="text-slate-700 dark:text-slate-300">
                         {item.inErrors > 0 ? 'Проверьте затухание в оптическом патч-корде (DDM) или замените витую пару.' : 'Возможно переполнение буферов порта при всплеске трафика.'}
                       </span>
                     </div>
@@ -424,7 +424,7 @@ scrape_configs:
                 </p>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-800/40 border border-slate-700/60">
+              <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
                 <div>
                   <div className="text-[10px] text-slate-400 font-bold uppercase">Эндпоинт метрик</div>
                   <div className="text-xs font-mono font-bold text-emerald-400">
@@ -445,12 +445,12 @@ scrape_configs:
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-bold text-xs text-slate-300">
+                  <span className="font-bold text-xs text-slate-700 dark:text-slate-300">
                     Конфигурация для prometheus.yml:
                   </span>
                   <button
                     onClick={handleCopyPrometheusConfig}
-                    className="px-3 py-1 rounded-xl border border-slate-700 hover:bg-slate-800 text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     {copiedConfig ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedConfig ? 'Скопировано!' : 'Скопировать'}</span>

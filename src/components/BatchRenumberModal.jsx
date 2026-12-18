@@ -102,7 +102,7 @@ export function BatchRenumberModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
       <div className={`w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -278,7 +278,7 @@ export function BatchRenumberModal({
             type="button"
             onClick={handleApply}
             disabled={isSaving}
-            className="h-9 px-5 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shadow-purple-500/20"
+            className="h-9 px-5 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md"
           >
             <Check className="w-4 h-4" />
             <span>{isSaving ? 'Применение...' : 'Применить к портам'}</span>

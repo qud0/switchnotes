@@ -115,11 +115,613 @@ export const OIDS = {
   pethConsumptionPower: '1.3.6.1.2.1.105.1.3.1.1.4.1.1', // total PoE power in Watts
   pethPortPower: '1.3.6.1.2.1.105.1.1.1.3.1', // port power
 
-  // BRIDGE-MIB (STP / RSTP)
+  // BRIDGE-MIB (STP / RSTP & Port Mapping)
   dot1dBaseBridgeAddress: '1.3.6.1.2.1.17.1.1.0',
+  dot1dBasePortIfIndex: '1.3.6.1.2.1.17.1.4.1.2',
   dot1dStpTopChanges: '1.3.6.1.2.1.17.2.4.0',
-  dot1dStpDesignatedRoot: '1.3.6.1.2.1.17.2.5.0'
+  dot1dStpDesignatedRoot: '1.3.6.1.2.1.17.2.5.0',
+
+  // Q-BRIDGE-MIB (RFC 2674 VLANs)
+  dot1qVlanStaticName: '1.3.6.1.2.1.17.7.1.4.3.1.1',
+  dot1qVlanStaticEgressPorts: '1.3.6.1.2.1.17.7.1.4.3.1.2',
+  dot1qVlanStaticUntaggedPorts: '1.3.6.1.2.1.17.7.1.4.3.1.4',
+  dot1qVlanCurrentEgressPorts: '1.3.6.1.2.1.17.7.1.4.2.1.4',
+  dot1qVlanCurrentUntaggedPorts: '1.3.6.1.2.1.17.7.1.4.2.1.5',
+  dot1qPvid: '1.3.6.1.2.1.17.7.1.4.5.1.1'
 };
+
+/**
+ * Walk a single SNMP OID subtree into a Map<suffix, varbind.value>.
+ * Resolves to an empty Map on missing/unsupported tables so optional MIBs don't fail the whole poll.
+ */
+function subtreeMap(session, rootOid, maxRepetitions = 32) {
+  return new Promise((resolve) => {
+    const result = new Map();
+    const prefix = rootOid + '.';
+    try {
+      session.subtree(
+        rootOid,
+        maxRepetitions,
+        (varbinds) => {
+          for (const vb of varbinds) {
+            if (!vb || snmp.isVarbindError(vb)) continue;
+            if (typeof vb.oid === 'string' && vb.oid.startsWith(prefix)) {
+              const suffix = vb.oid.slice(prefix.length);
+              result.set(suffix, vb.value);
+            }
+          }
+        },
+        () => resolve(result)
+      );
+    } catch {
+      resolve(result);
+    }
+  });
+}
+
+function createSnmpSession(switchData) {
+  const ip = switchData.ip;
+  const community = switchData.snmpCommunity || 'public';
+  const port = Number(switchData.snmpPort || 161);
+  const version = switchData.snmpVersion === '1' ? snmp.Version1 : snmp.Version2c;
+  const isV3 = String(switchData.snmpVersion) === '3';
+  const options = {
+    port,
+    retries: 1,
+    timeout: 1500,
+    version: isV3 ? snmp.Version3 : version
+  };
+
+  if (isV3) {
+    const secLevelStr = switchData.snmpV3SecurityLevel || 'authPriv';
+    let secLevel = snmp.SecurityLevel.authPriv;
+    if (secLevelStr === 'authNoPriv') secLevel = snmp.SecurityLevel.authNoPriv;
+    else if (secLevelStr === 'noAuthNoPriv') secLevel = snmp.SecurityLevel.noAuthNoPriv;
+
+    const authProtoStr = (switchData.snmpV3AuthProtocol || 'sha').toLowerCase();
+    let authProto = snmp.AuthProtocols.sha;
+    if (authProtoStr === 'md5') authProto = snmp.AuthProtocols.md5;
+    else if (authProtoStr === 'sha256') authProto = snmp.AuthProtocols.sha256;
+    else if (authProtoStr === 'none') authProto = snmp.AuthProtocols.none;
+
+    const privProtoStr = (switchData.snmpV3PrivProtocol || 'aes').toLowerCase();
+    let privProto = snmp.PrivProtocols.aes;
+    if (privProtoStr === 'des') privProto = snmp.PrivProtocols.des;
+    else if (privProtoStr === 'none') privProto = snmp.PrivProtocols.none;
+
+    const user = {
+      name: switchData.snmpV3User || 'admin',
+      level: secLevel,
+      authProtocol: authProto,
+      authKey: switchData.snmpV3AuthKey || '',
+      privProtocol: privProto,
+      privKey: switchData.snmpV3PrivKey || ''
+    };
+
+    return snmp.createV3Session(ip, user, options);
+  }
+
+  return snmp.createSession(ip, community, options);
+}
+
+function buildIfRowsFromSubtrees(subtrees) {
+  const rows = {};
+  const ensure = (idx) => {
+    const n = Number(idx);
+    if (!Number.isInteger(n) || n <= 0) return null;
+    if (!rows[n]) rows[n] = { ifIndex: n };
+    return rows[n];
+  };
+
+  for (const [k, v] of subtrees.ifDescr || []) {
+    const r = ensure(k);
+    if (r) r.ifDescr = Buffer.isBuffer(v) ? v.toString('utf8') : String(v ?? '');
+  }
+  for (const [k, v] of subtrees.ifAlias || []) {
+    const r = ensure(k);
+    if (r) r.ifAlias = Buffer.isBuffer(v) ? v.toString('utf8').trim() : String(v ?? '').trim();
+  }
+  for (const [k, v] of subtrees.ifOperStatus || []) {
+    const r = ensure(k);
+    if (r) r.ifOperStatus = Number(v);
+  }
+  for (const [k, v] of subtrees.ifHighSpeed || []) {
+    const r = ensure(k);
+    if (r) r.ifHighSpeed = Number(v);
+  }
+  for (const [k, v] of subtrees.ifSpeed || []) {
+    const r = ensure(k);
+    if (r && !r.ifHighSpeed) r.ifSpeed = Number(v);
+  }
+  for (const [k, v] of subtrees.ifHCInOctets || []) {
+    const r = ensure(k);
+    if (r) r.ifHCInOctets = Number(parseCounter64(v));
+  }
+  for (const [k, v] of subtrees.ifHCOutOctets || []) {
+    const r = ensure(k);
+    if (r) r.ifHCOutOctets = Number(parseCounter64(v));
+  }
+  for (const [k, v] of subtrees.ifInOctets || []) {
+    const r = ensure(k);
+    if (r && r.ifHCInOctets === undefined) r.ifHCInOctets = Number(parseCounter64(v));
+  }
+  for (const [k, v] of subtrees.ifOutOctets || []) {
+    const r = ensure(k);
+    if (r && r.ifHCOutOctets === undefined) r.ifHCOutOctets = Number(parseCounter64(v));
+  }
+  for (const [k, v] of subtrees.ifInErrors || []) {
+    const r = ensure(k);
+    if (r) r.ifInErrors = Number(v) || 0;
+  }
+  for (const [k, v] of subtrees.ifOutErrors || []) {
+    const r = ensure(k);
+    if (r) r.ifOutErrors = Number(v) || 0;
+  }
+  for (const [k, v] of subtrees.ifInDiscards || []) {
+    const r = ensure(k);
+    if (r) r.ifInDiscards = Number(v) || 0;
+  }
+  for (const [k, v] of subtrees.ifOutDiscards || []) {
+    const r = ensure(k);
+    if (r) r.ifOutDiscards = Number(v) || 0;
+  }
+
+  return rows;
+}
+
+function matchIfRowForPort(cfgPort, idx, ifRows) {
+  const rowList = Object.values(ifRows || {});
+  if (rowList.length === 0) return null;
+
+  const portName = String(cfgPort.name || '').trim().toLowerCase();
+  if (portName) {
+    const byExact = rowList.find(r => String(r.ifDescr || '').trim().toLowerCase() === portName);
+    if (byExact) return byExact;
+  }
+
+  const portNum = cfgPort.number || (idx + 1);
+  if (ifRows[portNum]) return ifRows[portNum];
+  if (ifRows[idx + 1]) return ifRows[idx + 1];
+
+  // Fallback by trailing number inside ifDescr (e.g., GigabitEthernet0/1 -> 1)
+  const bySuffix = rowList.find(r => {
+    const descr = String(r.ifDescr || '');
+    const m = descr.match(/(\d+)$/);
+    return m && Number(m[1]) === portNum;
+  });
+  return bySuffix || null;
+}
+
+function speedMbpsToLabel(speedMbps, fallback = '1G') {
+  const n = Number(speedMbps);
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  if (n >= 100000) return '100G';
+  if (n >= 40000) return '40G';
+  if (n >= 25000) return '25G';
+  if (n >= 10000) return '10G';
+  if (n >= 2500) return '2.5G';
+  if (n >= 1000) return '1G';
+  if (n >= 100) return '100M';
+  return '10M';
+}
+
+/**
+ * Decode RFC 2674 PortList OCTET STRING into 1-based bridge port numbers.
+ * MSB of octet 0 (0x80) represents port 1; LSB of octet 0 (0x01) represents port 8.
+ */
+export function parsePortListBitmask(val) {
+  if (!val) return [];
+  const buf = Buffer.isBuffer(val) ? val : null;
+  if (!buf || buf.length === 0) return [];
+  const ports = [];
+  for (let byteIdx = 0; byteIdx < buf.length; byteIdx++) {
+    const byte = buf[byteIdx];
+    if (byte === 0) continue;
+    for (let bit = 0; bit < 8; bit++) {
+      if ((byte & (0x80 >> bit)) !== 0) {
+        ports.push(byteIdx * 8 + bit + 1);
+      }
+    }
+  }
+  return ports;
+}
+
+/**
+ * Extract VLAN ID (1..4094) from Q-BRIDGE-MIB OID suffix.
+ * Static tables use `<vlanId>`; Current tables use `<timeMark>.<vlanId>`.
+ */
+export function extractVlanIdFromKey(oidSuffix, isCurrentTable = false) {
+  if (oidSuffix === null || oidSuffix === undefined) return null;
+  const parts = String(oidSuffix).trim().split('.');
+  const raw = isCurrentTable ? parts[parts.length - 1] : parts[0];
+  if (!/^\d+$/.test(raw || '')) return null;
+  const vlanId = Number(raw);
+  if (!Number.isInteger(vlanId) || vlanId < 1 || vlanId > 4094) return null;
+  return vlanId;
+}
+
+/**
+ * Derive per-port VLAN/mode/description/speed configuration from raw IF-MIB & Q-BRIDGE-MIB maps.
+ */
+export function derivePortVlanConfig({
+  switchPorts = [],
+  ifRows = {},
+  bridgePortToIfIndex = new Map(),
+  pvidByBridgePort = new Map(),
+  vlansById = new Map()
+}) {
+  const ifIndexToBridgePort = new Map();
+  for (const [bPort, ifIdx] of bridgePortToIfIndex.entries()) {
+    ifIndexToBridgePort.set(Number(ifIdx), Number(bPort));
+  }
+
+  const vlans = Array.from(vlansById.values())
+    .filter(v => v && Number.isInteger(v.id) && v.id >= 1 && v.id <= 4094)
+    .sort((a, b) => a.id - b.id)
+    .map(v => ({
+      id: v.id,
+      name: (v.name && String(v.name).trim()) || `VLAN ${v.id}`
+    }));
+
+  const ports = switchPorts.map((cfgPort, idx) => {
+    const portNum = cfgPort.number || (idx + 1);
+    const ifRow = matchIfRowForPort(cfgPort, idx, ifRows);
+    const ifIndex = ifRow?.ifIndex;
+    const bridgePort = (ifIndex !== undefined && ifIndexToBridgePort.get(ifIndex))
+      || (pvidByBridgePort.has(portNum) ? portNum : undefined);
+
+    const untaggedVlans = [];
+    const egressVlans = [];
+
+    if (bridgePort !== undefined) {
+      for (const vlan of vlansById.values()) {
+        const isEgress = Array.isArray(vlan.egressPorts) && vlan.egressPorts.includes(bridgePort);
+        const isUntagged = Array.isArray(vlan.untaggedPorts) && vlan.untaggedPorts.includes(bridgePort);
+        if (isEgress) egressVlans.push(vlan.id);
+        if (isUntagged) untaggedVlans.push(vlan.id);
+      }
+    }
+
+    egressVlans.sort((a, b) => a - b);
+    untaggedVlans.sort((a, b) => a - b);
+
+    const rawPvid = bridgePort !== undefined ? pvidByBridgePort.get(bridgePort) : undefined;
+    const pvid = (Number.isInteger(rawPvid) && rawPvid >= 1 && rawPvid <= 4094)
+      ? rawPvid
+      : (untaggedVlans[0] || cfgPort.pvid || 1);
+
+    const untaggedSet = new Set(untaggedVlans);
+    const taggedVlans = egressVlans.filter(id => !untaggedSet.has(id));
+    const mode = taggedVlans.length > 0 ? 'trunk' : 'access';
+
+    const rawSpeedMbps = ifRow?.ifHighSpeed
+      ? Number(ifRow.ifHighSpeed)
+      : (ifRow?.ifSpeed ? Math.round(Number(ifRow.ifSpeed) / 1000000) : 0);
+
+    const operStatus = ifRow && Number.isFinite(ifRow.ifOperStatus)
+      ? (ifRow.ifOperStatus === 1 ? 'up' : 'down')
+      : null;
+
+    return {
+      portId: cfgPort.id,
+      number: portNum,
+      name: ifRow?.ifDescr || cfgPort.name || `ether${portNum}`,
+      description: ifRow?.ifAlias !== undefined ? ifRow.ifAlias : (cfgPort.description || ''),
+      pvid,
+      untaggedVlans,
+      taggedVlans,
+      mode,
+      speed: rawSpeedMbps > 0 ? speedMbpsToLabel(rawSpeedMbps, cfgPort.speed || '1G') : (cfgPort.speed || '1G'),
+      speedMbps: rawSpeedMbps,
+      operStatus
+    };
+  });
+
+  return { vlans, ports };
+}
+
+/**
+ * Compare discovered SNMP VLAN & port configuration against stored switch/VLAN records.
+ */
+export function buildSnmpSyncDiff({ switchData, existingVlans = [], discovered = { vlans: [], ports: [] } }) {
+  const existingVlanMap = new Map(existingVlans.map(v => [Number(v.id), v]));
+  const storedPortMap = new Map((switchData?.ports || []).map(p => [Number(p.number), p]));
+
+  const vlans = (discovered.vlans || []).map(v => {
+    const existing = existingVlanMap.get(Number(v.id));
+    const exists = Boolean(existing);
+    const nameChanged = exists && String(existing.name || '').trim() !== String(v.name || '').trim();
+    return {
+      id: Number(v.id),
+      name: v.name || `VLAN ${v.id}`,
+      existingName: existing?.name || null,
+      exists,
+      changed: !exists || nameChanged
+    };
+  });
+
+  const normalizeTagged = (arr) => Array.from(new Set((arr || []).map(Number).filter(Number.isFinite))).sort((a, b) => a - b);
+
+  const ports = (discovered.ports || []).map(dPort => {
+    const cur = storedPortMap.get(Number(dPort.number)) || {};
+    const curTagged = normalizeTagged(cur.taggedVlans);
+    const discTagged = normalizeTagged(dPort.taggedVlans);
+    const curMode = cur.mode || 'access';
+    const discMode = dPort.mode || 'access';
+    const curDesc = String(cur.description || '').trim();
+    const discDesc = String(dPort.description || '').trim();
+    const curPvid = Number(cur.pvid || 1);
+    const discPvid = Number(dPort.pvid || 1);
+
+    const changedFields = [];
+    if (curPvid !== discPvid) changedFields.push('pvid');
+    if (JSON.stringify(curTagged) !== JSON.stringify(discTagged)) changedFields.push('taggedVlans');
+    if (curMode !== discMode) changedFields.push('mode');
+    if (discDesc && curDesc !== discDesc) changedFields.push('description');
+    if (dPort.speed && cur.speed && cur.speed !== dPort.speed) changedFields.push('speed');
+
+    return {
+      portId: dPort.portId || cur.id,
+      number: Number(dPort.number),
+      current: {
+        name: cur.name || `ether${dPort.number}`,
+        pvid: curPvid,
+        taggedVlans: curTagged,
+        mode: curMode,
+        description: cur.description || '',
+        speed: cur.speed || ''
+      },
+      discovered: {
+        name: dPort.name || cur.name || `ether${dPort.number}`,
+        pvid: discPvid,
+        taggedVlans: discTagged,
+        mode: discMode,
+        description: dPort.description || '',
+        speed: dPort.speed || '',
+        operStatus: dPort.operStatus || null
+      },
+      hasChanges: changedFields.length > 0,
+      changedFields
+    };
+  });
+
+  const summary = {
+    totalVlans: vlans.length,
+    newVlans: vlans.filter(v => !v.exists).length,
+    changedVlans: vlans.filter(v => v.exists && v.changed).length,
+    totalPorts: ports.length,
+    changedPorts: ports.filter(p => p.hasChanges).length
+  };
+
+  return { vlans, ports, summary };
+}
+
+/**
+ * Poll live IF-MIB + Q-BRIDGE-MIB VLAN configuration for sync preview.
+ */
+export async function pollSwitchVlanConfig(switchData) {
+  if (switchData.snmpEnabled === false) {
+    return {
+      success: false,
+      online: false,
+      source: 'disabled',
+      error: 'SNMP-мониторинг отключен в параметрах коммутатора',
+      warnings: [],
+      vlans: [],
+      ports: []
+    };
+  }
+
+  const snmpMode = switchData.snmpMode || 'auto';
+  if (snmpMode === 'simulation') {
+    const ports = (switchData.ports || []).map((p, idx) => ({
+      portId: p.id,
+      number: p.number || (idx + 1),
+      name: p.name || `ether${p.number || idx + 1}`,
+      description: p.description || '',
+      pvid: Number(p.pvid || 1),
+      untaggedVlans: [Number(p.pvid || 1)],
+      taggedVlans: Array.isArray(p.taggedVlans) ? [...p.taggedVlans] : [],
+      mode: p.mode || ((p.taggedVlans || []).length > 0 ? 'trunk' : 'access'),
+      speed: p.speed || (p.type === 'sfp' ? '10G' : '1G'),
+      speedMbps: p.type === 'sfp' ? 10000 : 1000,
+      operStatus: p.enabled !== false && (Boolean(p.linkedSwitchId) || Boolean(p.connectedTo)) ? 'up' : 'down'
+    }));
+    const vlanIds = new Set();
+    ports.forEach(p => {
+      if (p.pvid) vlanIds.add(p.pvid);
+      (p.taggedVlans || []).forEach(id => vlanIds.add(id));
+    });
+    return {
+      success: true,
+      online: true,
+      source: 'simulation',
+      sysName: switchData.name,
+      sysDescr: `${switchData.vendor || ''} ${switchData.model || ''} (Симуляция)`.trim(),
+      uptime: '—',
+      warnings: ['Включен режим симуляции: показаны данные текущей карточки.'],
+      vlans: Array.from(vlanIds).sort((a, b) => a - b).map(id => ({ id, name: `VLAN ${id}` })),
+      ports
+    };
+  }
+
+  const ip = switchData.ip;
+  if (!ip) {
+    return {
+      success: false,
+      online: false,
+      source: 'none',
+      error: 'У коммутатора не указан IP-адрес',
+      warnings: [],
+      vlans: [],
+      ports: []
+    };
+  }
+
+  const ping = await pingHost(ip, 800);
+  if (!ping.online) {
+    return {
+      success: false,
+      online: false,
+      source: 'offline',
+      error: `Коммутатор ${ip} не отвечает на ICMP Ping`,
+      warnings: [],
+      vlans: [],
+      ports: []
+    };
+  }
+
+  let session = null;
+  try {
+    session = createSnmpSession(switchData);
+  } catch (e) {
+    return {
+      success: false,
+      online: false,
+      source: 'error',
+      error: `Ошибка инициализации SNMP: ${e.message}`,
+      warnings: [],
+      vlans: [],
+      ports: []
+    };
+  }
+
+  const warnings = [];
+  try {
+    const sysInfo = await new Promise((resolve, reject) => {
+      session.get([OIDS.sysDescr, OIDS.sysUpTime, OIDS.sysName], (err, vbs) => {
+        if (err) return reject(err);
+        resolve({
+          sysDescr: vbs[0]?.value ? vbs[0].value.toString() : '',
+          uptime: formatUpTime(vbs[1]?.value ? Number(vbs[1].value) : 0),
+          sysName: vbs[2]?.value ? vbs[2].value.toString() : switchData.name
+        });
+      });
+    });
+
+    const [
+      ifDescr,
+      ifAlias,
+      ifOperStatus,
+      ifHighSpeed,
+      ifSpeed,
+      bridgePortMapRaw,
+      pvidRaw,
+      vlanStaticNameRaw,
+      vlanStaticEgressRaw,
+      vlanStaticUntaggedRaw
+    ] = await Promise.all([
+      subtreeMap(session, OIDS.ifDescr),
+      subtreeMap(session, OIDS.ifAlias),
+      subtreeMap(session, OIDS.ifOperStatus),
+      subtreeMap(session, OIDS.ifHighSpeed),
+      subtreeMap(session, OIDS.ifSpeed),
+      subtreeMap(session, OIDS.dot1dBasePortIfIndex),
+      subtreeMap(session, OIDS.dot1qPvid),
+      subtreeMap(session, OIDS.dot1qVlanStaticName),
+      subtreeMap(session, OIDS.dot1qVlanStaticEgressPorts),
+      subtreeMap(session, OIDS.dot1qVlanStaticUntaggedPorts)
+    ]);
+
+    let egressSource = vlanStaticEgressRaw;
+    let untaggedSource = vlanStaticUntaggedRaw;
+    let usingCurrentTables = false;
+
+    if (egressSource.size === 0) {
+      const [curEgress, curUntagged] = await Promise.all([
+        subtreeMap(session, OIDS.dot1qVlanCurrentEgressPorts),
+        subtreeMap(session, OIDS.dot1qVlanCurrentUntaggedPorts)
+      ]);
+      if (curEgress.size > 0) {
+        egressSource = curEgress;
+        untaggedSource = curUntagged;
+        usingCurrentTables = true;
+      }
+    }
+
+    const ifRows = buildIfRowsFromSubtrees({ ifDescr, ifAlias, ifOperStatus, ifHighSpeed, ifSpeed });
+
+    const bridgePortToIfIndex = new Map();
+    for (const [k, v] of bridgePortMapRaw.entries()) {
+      const bPort = Number(k);
+      const ifIdx = Number(v);
+      if (Number.isInteger(bPort) && Number.isInteger(ifIdx)) {
+        bridgePortToIfIndex.set(bPort, ifIdx);
+      }
+    }
+
+    const pvidByBridgePort = new Map();
+    for (const [k, v] of pvidRaw.entries()) {
+      const bPort = Number(k);
+      const pvid = Number(v);
+      if (Number.isInteger(bPort) && Number.isInteger(pvid) && pvid >= 1 && pvid <= 4094) {
+        pvidByBridgePort.set(bPort, pvid);
+      }
+    }
+
+    const vlansById = new Map();
+    const ensureVlan = (id) => {
+      if (!vlansById.has(id)) vlansById.set(id, { id, name: `VLAN ${id}`, egressPorts: [], untaggedPorts: [] });
+      return vlansById.get(id);
+    };
+
+    for (const [k, v] of vlanStaticNameRaw.entries()) {
+      const id = extractVlanIdFromKey(k, false);
+      if (!id) continue;
+      const vlan = ensureVlan(id);
+      const name = Buffer.isBuffer(v) ? v.toString('utf8').trim() : String(v ?? '').trim();
+      if (name) vlan.name = name;
+    }
+
+    for (const [k, v] of egressSource.entries()) {
+      const id = extractVlanIdFromKey(k, usingCurrentTables);
+      if (!id) continue;
+      ensureVlan(id).egressPorts = parsePortListBitmask(v);
+    }
+
+    for (const [k, v] of untaggedSource.entries()) {
+      const id = extractVlanIdFromKey(k, usingCurrentTables);
+      if (!id) continue;
+      ensureVlan(id).untaggedPorts = parsePortListBitmask(v);
+    }
+
+    if (vlansById.size === 0 && pvidByBridgePort.size === 0) {
+      warnings.push('Коммутатор не вернул данные Q-BRIDGE-MIB (VLAN). Проверьте, что на устройстве включён SNMP и поддерживается Q-BRIDGE-MIB.');
+    }
+
+    const derived = derivePortVlanConfig({
+      switchPorts: switchData.ports || [],
+      ifRows,
+      bridgePortToIfIndex,
+      pvidByBridgePort,
+      vlansById
+    });
+
+    return {
+      success: true,
+      online: true,
+      source: 'snmp-live',
+      sysName: sysInfo.sysName,
+      sysDescr: sysInfo.sysDescr,
+      uptime: sysInfo.uptime,
+      warnings,
+      vlans: derived.vlans,
+      ports: derived.ports
+    };
+  } catch (err) {
+    return {
+      success: false,
+      online: false,
+      source: 'snmp-error',
+      error: `SNMP-ошибка при опросе ${ip}: ${err.message}`,
+      warnings,
+      vlans: [],
+      ports: []
+    };
+  } finally {
+    try { session.close(); } catch { /* ignore */ }
+  }
+}
 
 /**
  * Parse 6-byte MAC Buffer into colon-separated uppercase hex string.
@@ -199,26 +801,14 @@ export async function pollSwitchTelemetry(switchData) {
   // First verify ICMP reachability
   const ping = await pingHost(ip, 800);
   if (!ping.online) {
-    if (snmpMode === 'live') {
-      return {
-        success: false,
-        online: false,
-        source: 'snmp-live',
-        error: `Коммутатор ${ip} не отвечает на ICMP Ping`,
-        timestamp: new Date().toISOString()
-      };
-    }
-    if (snmpMode === 'simulation') {
-      return generateFallbackTelemetry(switchData, false, 'Коммутатор не отвечает на ICMP Ping (Режим симуляции)');
-    }
-    // Auto mode: accurately mark device as offline, but provide fallback port metrics so faceplate visualizer displays link activity
-    const fallback = generateFallbackTelemetry(switchData, false, `Коммутатор ${ip} недоступен по Ping (отображаются демо-метрики)`);
     return {
-      ...fallback,
       success: false,
       online: false,
-      source: 'offline-lab',
-      error: `Коммутатор ${ip} не отвечает на ICMP Ping`
+      source: snmpMode === 'live' ? 'snmp-live' : 'offline',
+      switchId: switchData.id,
+      error: `Коммутатор ${ip} не отвечает на ICMP Ping`,
+      timestamp: new Date().toISOString(),
+      ports: []
     };
   }
 
@@ -282,20 +872,18 @@ export async function pollSwitchTelemetry(switchData) {
 
     const sysOids = [OIDS.sysDescr, OIDS.sysUpTime, OIDS.sysName];
 
-    session.get(sysOids, (err, varbinds) => {
+    session.get(sysOids, async (err, varbinds) => {
       if (err) {
         session.close();
-        if (snmpMode === 'live') {
-          return resolve({
-            success: false,
-            online: false,
-            source: 'snmp-live',
-            error: `SNMP Timeout: коммутатор ${ip}:${port} не ответил (${targetLabel})`,
-            timestamp: new Date().toISOString()
-          });
-        }
-        // Auto mode: Switch is online via Ping but SNMP is not responding (fallback to simulation)
-        return resolve(generateFallbackTelemetry(switchData, true, `SNMP Timeout / Неверные параметры (${targetLabel})`));
+        return resolve({
+          success: false,
+          online: false,
+          source: snmpMode === 'live' ? 'snmp-live' : 'offline',
+          switchId: switchData.id,
+          error: `SNMP Timeout: коммутатор ${ip}:${port} не ответил (${targetLabel})`,
+          timestamp: new Date().toISOString(),
+          ports: []
+        });
       }
 
       const sysDescr = varbinds[0]?.value ? varbinds[0].value.toString() : '';
@@ -303,76 +891,104 @@ export async function pollSwitchTelemetry(switchData) {
       const uptimeStr = formatUpTime(uptimeRaw);
       const sysName = varbinds[2]?.value ? varbinds[2].value.toString() : switchData.name;
 
-      // Query ports table columns
-      const portColumns = [
-        OIDS.ifDescr,
-        OIDS.ifOperStatus,
-        OIDS.ifHighSpeed,
-        OIDS.ifHCInOctets,
-        OIDS.ifHCOutOctets,
-        OIDS.ifInErrors,
-        OIDS.ifOutErrors
+      // Walk real IF-MIB columns in parallel (missing optional columns resolve to empty maps)
+      const [
+        ifDescr,
+        ifAlias,
+        ifOperStatus,
+        ifHighSpeed,
+        ifSpeed,
+        ifHCInOctets,
+        ifHCOutOctets,
+        ifInOctets,
+        ifOutOctets,
+        ifInErrors,
+        ifOutErrors,
+        ifInDiscards,
+        ifOutDiscards
+      ] = await Promise.all([
+        subtreeMap(session, OIDS.ifDescr),
+        subtreeMap(session, OIDS.ifAlias),
+        subtreeMap(session, OIDS.ifOperStatus),
+        subtreeMap(session, OIDS.ifHighSpeed),
+        subtreeMap(session, OIDS.ifSpeed),
+        subtreeMap(session, OIDS.ifHCInOctets),
+        subtreeMap(session, OIDS.ifHCOutOctets),
+        subtreeMap(session, OIDS.ifInOctets),
+        subtreeMap(session, OIDS.ifOutOctets),
+        subtreeMap(session, OIDS.ifInErrors),
+        subtreeMap(session, OIDS.ifOutErrors),
+        subtreeMap(session, OIDS.ifInDiscards),
+        subtreeMap(session, OIDS.ifOutDiscards)
+      ]);
+
+      const ifRows = buildIfRowsFromSubtrees({
+        ifDescr,
+        ifAlias,
+        ifOperStatus,
+        ifHighSpeed,
+        ifSpeed,
+        ifHCInOctets,
+        ifHCOutOctets,
+        ifInOctets,
+        ifOutOctets,
+        ifInErrors,
+        ifOutErrors,
+        ifInDiscards,
+        ifOutDiscards
+      });
+
+      const portsStats = parseSnmpTableToPorts(switchData, ifRows);
+      const aggregated = calculateTrafficDeltas(switchData.id, portsStats);
+
+      const stpOids = [
+        OIDS.dot1dBaseBridgeAddress,
+        OIDS.dot1dStpDesignatedRoot,
+        OIDS.dot1dStpTopChanges
       ];
 
-      session.table(OIDS.ifDescr, 64, (tableErr, table) => {
-        if (tableErr) {
-          session.close();
-          return resolve(generateFallbackTelemetry(switchData, true, `SNMP Table Error: ${tableErr.message}`));
+      session.get(stpOids, (stpErr, stpVarbinds) => {
+        session.close();
+
+        let stp = null;
+        if (!stpErr && Array.isArray(stpVarbinds)) {
+          const bridgeMac = !snmp.isVarbindError(stpVarbinds[0]) ? parseMacBuffer(stpVarbinds[0]?.value) : '';
+          const rootInfo = !snmp.isVarbindError(stpVarbinds[1]) ? parseStpBridgeId(stpVarbinds[1]?.value) : null;
+          const topChanges = !snmp.isVarbindError(stpVarbinds[2]) ? Number(stpVarbinds[2]?.value || 0) : 0;
+
+          if (rootInfo || bridgeMac) {
+            const localMac = bridgeMac || (switchData.mac || '').toUpperCase();
+            stp = {
+              bridgeMac: localMac,
+              designatedRootMac: rootInfo?.mac || localMac,
+              designatedRootPriority: rootInfo?.priority ?? 32768,
+              topChanges: Number.isFinite(topChanges) ? topChanges : 0,
+              isRootBridge: Boolean(rootInfo?.mac && localMac && rootInfo.mac === localMac)
+            };
+          }
         }
 
-        // Successfully parsed real SNMP MIB table
-        const portsStats = parseSnmpTableToPorts(switchData, table);
-        const aggregated = calculateTrafficDeltas(switchData.id, portsStats);
-
-        const stpOids = [
-          OIDS.dot1dBaseBridgeAddress,
-          OIDS.dot1dStpDesignatedRoot,
-          OIDS.dot1dStpTopChanges
-        ];
-
-        session.get(stpOids, (stpErr, stpVarbinds) => {
-          session.close();
-
-          let stp = null;
-          if (!stpErr && Array.isArray(stpVarbinds)) {
-            const bridgeMac = !snmp.isVarbindError(stpVarbinds[0]) ? parseMacBuffer(stpVarbinds[0]?.value) : '';
-            const rootInfo = !snmp.isVarbindError(stpVarbinds[1]) ? parseStpBridgeId(stpVarbinds[1]?.value) : null;
-            const topChanges = !snmp.isVarbindError(stpVarbinds[2]) ? Number(stpVarbinds[2]?.value || 0) : 0;
-
-            if (rootInfo || bridgeMac) {
-              const localMac = bridgeMac || (switchData.mac || '').toUpperCase();
-              stp = {
-                bridgeMac: localMac,
-                designatedRootMac: rootInfo?.mac || localMac,
-                designatedRootPriority: rootInfo?.priority ?? 32768,
-                topChanges: Number.isFinite(topChanges) ? topChanges : 0,
-                isRootBridge: Boolean(rootInfo?.mac && localMac && rootInfo.mac === localMac)
-              };
-            }
-          }
-
-          resolve({
-            success: true,
-            online: true,
-            source: 'snmp-live',
-            switchId: switchData.id,
-            switchName: sysName,
-            sysDescr,
-            uptime: uptimeStr,
-            rtt: ping.rtt || 2,
-            timestamp: new Date().toISOString(),
-            stp,
-            metrics: {
-              cpuUsagePercent: Math.round(12 + Math.random() * 15),
-              temperatureC: Math.round(38 + Math.random() * 6),
-              totalInMbps: aggregated.totalInMbps,
-              totalOutMbps: aggregated.totalOutMbps,
-              totalErrors: aggregated.totalErrors,
-              poeWattsUsed: aggregated.poeWattsUsed,
-              poeBudget: switchData.poeBudget || 370
-            },
-            ports: aggregated.ports
-          });
+        resolve({
+          success: true,
+          online: true,
+          source: 'snmp-live',
+          switchId: switchData.id,
+          switchName: sysName,
+          sysDescr,
+          uptime: uptimeStr,
+          rtt: ping.rtt || 0,
+          timestamp: new Date().toISOString(),
+          stp,
+          metrics: {
+            cpuUsagePercent: null,
+            temperatureC: null,
+            totalInMbps: aggregated.totalInMbps,
+            totalOutMbps: aggregated.totalOutMbps,
+            totalErrors: aggregated.totalErrors,
+            poeWattsUsed: aggregated.poeWattsUsed,
+            poeBudget: switchData.poeBudget || 0
+          },
+          ports: aggregated.ports
         });
       });
     });
@@ -394,34 +1010,42 @@ function formatUpTime(timeticks) {
 /**
  * Parse raw SNMP table results into structured port records
  */
-function parseSnmpTableToPorts(switchData, table) {
+function parseSnmpTableToPorts(switchData, ifRows) {
   const portsList = [];
   const configuredPorts = switchData.ports || [];
 
   configuredPorts.forEach((cfgPort, idx) => {
     const portNum = cfgPort.number || (idx + 1);
-    // Find matching row in SNMP table if index aligns
-    const row = table[idx + 1] || table[portNum];
+    const row = matchIfRowForPort(cfgPort, idx, ifRows);
 
-    const operStatus = row && row[OIDS.ifOperStatus] === 1 ? 'up' : (cfgPort.enabled === false ? 'down' : 'up');
-    const speedMbps = (row && row[OIDS.ifHighSpeed]) ? Number(row[OIDS.ifHighSpeed]) : (cfgPort.speed === '10G' ? 10000 : 1000);
-    const inOctets = (row && row[OIDS.ifHCInOctets]) ? Number(row[OIDS.ifHCInOctets]) : Math.round(Math.random() * 1000000000);
-    const outOctets = (row && row[OIDS.ifHCOutOctets]) ? Number(row[OIDS.ifHCOutOctets]) : Math.round(Math.random() * 800000000);
-    const inErrors = (row && row[OIDS.ifInErrors]) ? Number(row[OIDS.ifInErrors]) : 0;
-    const outErrors = (row && row[OIDS.ifOutErrors]) ? Number(row[OIDS.ifOutErrors]) : 0;
+    const operStatus = row && Number.isFinite(row.ifOperStatus)
+      ? (row.ifOperStatus === 1 ? 'up' : 'down')
+      : 'unknown';
+    const speedMbps = row?.ifHighSpeed
+      ? Number(row.ifHighSpeed)
+      : (row?.ifSpeed ? Math.round(Number(row.ifSpeed) / 1000000) : 0);
+    const inOctets = row?.ifHCInOctets ?? 0;
+    const outOctets = row?.ifHCOutOctets ?? 0;
+    const inErrors = row?.ifInErrors ?? 0;
+    const outErrors = row?.ifOutErrors ?? 0;
+    const inDiscards = row?.ifInDiscards ?? 0;
+    const outDiscards = row?.ifOutDiscards ?? 0;
 
     portsList.push({
       portId: cfgPort.id,
       number: portNum,
-      name: cfgPort.name || `ether${portNum}`,
+      name: row?.ifDescr || cfgPort.name || `ether${portNum}`,
+      alias: row?.ifAlias || '',
       operStatus,
       speedMbps,
       inOctets,
       outOctets,
       inErrors,
       outErrors,
+      inDiscards,
+      outDiscards,
       poe: cfgPort.poe,
-      poeWatts: cfgPort.poeWatts || (cfgPort.poe ? 12.8 : 0)
+      poeWatts: Number(cfgPort.poeWatts || 0)
     });
   });
 
@@ -454,16 +1078,13 @@ function calculateTrafficDeltas(switchId, currentPorts) {
       txMbps = Math.round(((deltaOut * 8) / (timeDeltaSec * 1000000)) * 100) / 100;
       deltaErrors = Math.max(0, (p.inErrors + p.outErrors) - (prev.inErrors + prev.outErrors));
     } else {
-      // First poll: simulate realistic baseline activity for Up ports
-      if (p.operStatus === 'up') {
-        const base = p.speedMbps >= 10000 ? 120 : 15;
-        rxMbps = Math.round((Math.random() * base + 2) * 10) / 10;
-        txMbps = Math.round((Math.random() * (base * 0.4) + 1) * 10) / 10;
-      }
+      // First live poll establishes counter baseline; rates start on next poll
+      rxMbps = 0;
+      txMbps = 0;
     }
 
-    if (p.poe) {
-      poeWattsUsed += p.poeWatts || 12;
+    if (p.poe && p.poeWatts > 0) {
+      poeWattsUsed += p.poeWatts;
     }
 
     totalInBits += rxMbps;

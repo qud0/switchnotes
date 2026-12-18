@@ -72,7 +72,7 @@ export function SwitchTemplatesModal({
   }, [selectedBrand, selectedType, searchQuery]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
       <div className={`border rounded-2xl w-full max-w-5xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden transition-all ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -275,7 +275,7 @@ export function SwitchTemplatesModal({
                                   </div>
                                 ))}
                                 {tmpl.copperPorts > 24 && (
-                                  <span className="text-[8px] font-mono text-slate-500 font-bold ml-0.5">+24</span>
+                                  <span className="text-[9.5px] font-mono text-slate-500 font-bold ml-0.5">+24</span>
                                 )}
                               </div>
                             )}
@@ -293,14 +293,14 @@ export function SwitchTemplatesModal({
                                   </div>
                                 ))}
                                 {tmpl.sfpPorts > 4 && (
-                                  <span className="text-[8px] font-mono text-cyan-400 font-bold ml-0.5">+{tmpl.sfpPorts - 4}</span>
+                                  <span className="text-[9.5px] font-mono text-cyan-400 font-bold ml-0.5">+{tmpl.sfpPorts - 4}</span>
                                 )}
                               </div>
                             )}
                           </div>
 
                           {/* Right Rack Ear */}
-                          <div className="text-[8px] font-mono text-slate-500 shrink-0">
+                          <div className="text-[9.5px] font-mono text-slate-500 shrink-0">
                             1U
                           </div>
                         </div>
@@ -375,7 +375,7 @@ export function SwitchTemplatesModal({
                         onSelectTemplate(tmpl);
                         onClose();
                       }}
-                      className="w-full h-9 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                      className="w-full h-9 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
                     >
                       <span>Выбрать этот шаблон</span>
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -32,7 +32,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
   const pins = standard === 't568b' ? T568B_PINS : T568A_PINS;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs overflow-y-auto">
       <div className={`w-full max-w-3xl rounded-2xl border shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transition-all my-8 ${
         isLight ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-900 border-slate-800 text-slate-100'
       }`}>
@@ -213,7 +213,7 @@ export function PinoutGuideModal({ isOpen, onClose, theme = 'dark' }) {
         }`}>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs cursor-pointer shadow-md shadow-blue-500/20"
+            className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs cursor-pointer shadow-md"
           >
             Закрыть шпаргалку
           </button>

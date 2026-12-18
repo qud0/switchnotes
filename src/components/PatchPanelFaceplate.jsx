@@ -487,13 +487,13 @@ export function PatchPanelFaceplate({
                                   style={{ backgroundColor: p.patchCordColor || '#3b82f6' }}
                                   title={`Патчкорд: ${p.patchCordLength || '1м'}`}
                                 >
-                                  <span className="text-[7px] text-white font-bold leading-none">✓</span>
+                                  <span className="text-[9px] text-white font-bold leading-none">✓</span>
                                 </div>
                               )}
                             </div>
 
                             {/* Paper Label Strip under socket */}
-                            <div className={`w-full text-center mt-1.5 px-0.5 py-0.5 rounded-xs border text-[8px] font-mono leading-tight truncate ${
+                            <div className={`w-full text-center mt-1.5 px-0.5 py-0.5 rounded-xs border text-[9.5px] font-mono leading-tight truncate ${
                               isLight
                                 ? 'bg-white border-slate-300 text-slate-700'
                                 : 'bg-slate-800 border-slate-700 text-slate-300'

@@ -6,15 +6,23 @@ const AuthContext = createContext(null);
 const DEFAULT_CREDENTIALS = {
   admin: { username: 'admin', password: 'admin123' },
   engineer: { username: 'engineer', password: 'engineer123' },
+  operator: { username: 'operator', password: 'operator123' },
   viewer: { username: 'viewer', password: 'viewer123' }
 };
+
+function notifyRoleChange(nextUser) {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('switchbook:role-changed', {
+      detail: { user: nextUser || null, role: nextUser?.role || 'viewer' }
+    }));
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Инициализация при загрузке страницы: проверяем сохраненный токен
   useEffect(() => {
     let isMounted = true;
 
@@ -25,32 +33,29 @@ export function AuthProvider({ children }) {
           const res = await api.getMe();
           if (res && res.authenticated && res.user && isMounted) {
             setUser(res.user);
-            setLoading(false);
             return;
           }
+          // Token expired or invalid -> clear it and stay read-only guest
+          setAuthToken(null);
         }
-
-        // Если токена нет или сессия устарела — автоматически авторизуемся под admin по умолчанию,
-        // чтобы приложение было готово к работе без необходимости обязательного ввода пароля при первом открытии
-        try {
-          const auto = await api.login(DEFAULT_CREDENTIALS.admin.username, DEFAULT_CREDENTIALS.admin.password);
-          if (auto && auto.user && isMounted) {
-            setUser(auto.user);
-          }
-        } catch {
-          // Если сервер оффлайн или пароль изменен, остаемся гостем
-          if (isMounted) setUser(null);
-        }
+        if (isMounted) setUser(null);
       } catch (err) {
-        if (isMounted) setError(err.message);
+        if (isMounted) {
+          setAuthToken(null);
+          setUser(null);
+          setError(err.message);
+        }
       } finally {
         if (isMounted) setLoading(false);
       }
     }
 
+    checkAuth();
+
     const handleUnauthorized = () => {
       setAuthToken(null);
       setUser(null);
+      notifyRoleChange(null);
     };
     window.addEventListener('switchbook:unauthorized', handleUnauthorized);
 
@@ -66,6 +71,7 @@ export function AuthProvider({ children }) {
       const data = await api.login(username, password);
       if (data && data.user) {
         setUser(data.user);
+        notifyRoleChange(data.user);
         return data.user;
       }
     } catch (err) {
@@ -78,10 +84,11 @@ export function AuthProvider({ children }) {
     try {
       await api.logout();
     } catch {}
+    setAuthToken(null);
     setUser(null);
+    notifyRoleChange(null);
   }, []);
 
-  // Быстрое переключение ролей для тестирования и демонстрации
   const switchRoleQuickly = useCallback(async (targetRole) => {
     const creds = DEFAULT_CREDENTIALS[targetRole];
     if (!creds) return;
@@ -90,9 +97,11 @@ export function AuthProvider({ children }) {
       const data = await api.login(creds.username, creds.password);
       if (data && data.user) {
         setUser(data.user);
+        notifyRoleChange(data.user);
       }
     } catch (err) {
       console.error(`Ошибка переключения на роль ${targetRole}:`, err);
+      throw err;
     } finally {
       setLoading(false);
     }
@@ -108,15 +117,19 @@ export function AuthProvider({ children }) {
   }, []);
 
   const role = user?.role || 'viewer';
-  const isAdmin = role === 'admin';
-  const isEngineer = role === 'engineer' || role === 'admin';
-  const isViewer = role === 'viewer';
+  const isAuthenticated = Boolean(user);
+  const isAdmin = isAuthenticated && role === 'admin';
+  const isEngineer = isAuthenticated && (role === 'engineer' || role === 'admin');
+  const isOperator = isAuthenticated && (role === 'operator' || role === 'engineer' || role === 'admin');
+  const isViewer = !isAuthenticated || role === 'viewer';
+  const canOperate = isOperator;
   const canEdit = isEngineer;
   const canAdmin = isAdmin;
 
   const value = {
     user,
     role,
+    isAuthenticated,
     loading,
     error,
     login,
@@ -125,7 +138,9 @@ export function AuthProvider({ children }) {
     refreshUser,
     isAdmin,
     isEngineer,
+    isOperator,
     isViewer,
+    canOperate,
     canEdit,
     canAdmin
   };

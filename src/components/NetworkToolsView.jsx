@@ -504,7 +504,7 @@ export default function NetworkToolsView({
                 onClick={() => setActiveTab(tab.id)}
                 className={`h-9 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                    ? 'bg-blue-600 text-white shadow-md'
                     : isLight
                       ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                       : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -553,7 +553,7 @@ export default function NetworkToolsView({
             <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
               <button
                 onClick={() => onOpenTroubleshoot && onOpenTroubleshoot(switches[0]?.id)}
-                className="h-10 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-amber-600/20 transition-all cursor-pointer"
+                className="h-10 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
               >
                 <Wrench className="w-4 h-4" />
                 <span>Запустить Траблшутер</span>
@@ -692,7 +692,7 @@ export default function NetworkToolsView({
               <button
                 onClick={handleStartScan}
                 disabled={isScanning || !scanSubnetInput.trim()}
-                className="whitespace-nowrap h-11 px-6 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-lg shadow-blue-500/20 shrink-0"
+                className="whitespace-nowrap h-11 px-6 rounded-xl btn-primary text-xs flex items-center gap-2 shadow-lg shrink-0"
               >
                 {isScanning ? (
                   <>
@@ -822,7 +822,7 @@ export default function NetworkToolsView({
                       <th className="px-4 py-3 text-right">Действия</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                     {filteredHosts.length === 0 ? (
                       <tr>
                         <td colSpan="7" className="px-4 py-12 text-center text-slate-500 font-sans">
@@ -841,17 +841,17 @@ export default function NetworkToolsView({
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                <span className="font-bold text-white">{dev.rtt} мс</span>
+                                <span className="font-bold text-slate-900 dark:text-white">{dev.rtt} мс</span>
                               </div>
                             </td>
 
                             {/* 2. IP */}
                             <td className="px-4 py-3">
-                              <span className="font-bold text-white text-sm">{dev.ip}</span>
+                              <span className="font-bold text-slate-900 dark:text-white text-sm">{dev.ip}</span>
                             </td>
 
                             {/* 3. MAC */}
-                            <td className="px-4 py-3 text-slate-300">
+                            <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                               <span>{dev.mac}</span>
                             </td>
 
@@ -862,11 +862,11 @@ export default function NetworkToolsView({
                                   isMt ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30' :
                                   isSnr ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                                   isUbnt ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' :
-                                  'bg-slate-800 text-slate-300 border border-slate-700'
+                                  'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
                                 }`}>
                                   {dev.vendor}
                                 </span>
-                                <span className="font-medium text-slate-200">{dev.model}</span>
+                                <span className="font-medium text-slate-800 dark:text-slate-200">{dev.model}</span>
                               </div>
                               {dev.snmp?.sysName && (
                                 <div className="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -885,7 +885,7 @@ export default function NetworkToolsView({
                                       p === 8291 ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' :
                                       p === 22 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                                       p === 8080 || p === 8443 ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' :
-                                      'bg-slate-800 text-slate-400'
+                                      'bg-slate-100 dark:bg-slate-800 text-slate-400'
                                     }`}
                                   >
                                     {p === 8291 ? '8291 Winbox' : p === 22 ? '22 SSH' : p === 23 ? '23 Telnet' : p}
@@ -1125,7 +1125,7 @@ export default function NetworkToolsView({
                 </div>
               )}
               <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-                <span>Обнаружено связей: <strong className="text-white">{lldpResults.totalDiscovered}</strong></span>
+                <span>Обнаружено связей: <strong className="text-slate-900 dark:text-white">{lldpResults.totalDiscovered}</strong></span>
                 <span>Уже соединены в топологии: <strong className="text-emerald-400">{lldpResults.alreadyConnectedCount}</strong></span>
               </div>
 
@@ -1148,7 +1148,7 @@ export default function NetworkToolsView({
                           {link.sourceSwitch.vendor === 'MikroTik' ? 'MT' : link.sourceSwitch.vendor === 'SNR' ? 'SNR' : 'UBNT'}
                         </div>
                         <div>
-                          <div className="font-bold text-white text-xs">{link.sourceSwitch.name}</div>
+                          <div className="font-bold text-slate-900 dark:text-white text-xs">{link.sourceSwitch.name}</div>
                           <div className="text-[11px] text-blue-400 font-mono mt-0.5">
                             Порт: {link.sourcePort.name} ({link.sourcePort.type})
                           </div>
@@ -1157,7 +1157,7 @@ export default function NetworkToolsView({
 
                       {/* Middle Link Badge */}
                       <div className="flex flex-col items-center justify-center px-4">
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-semibold mb-1 flex items-center gap-1">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-semibold mb-1 flex items-center gap-1">
                           <span>{link.protocol} • {link.speed}</span>
                           {link.bidirectional && (
                             <span className="text-[9px] text-emerald-400 font-bold ml-1">✓✓ Mesh</span>
@@ -1173,7 +1173,7 @@ export default function NetworkToolsView({
                       {/* Right Switch & Port */}
                       <div className="flex items-center gap-3">
                         <div>
-                          <div className="font-bold text-white text-xs text-left md:text-right">{link.remoteSwitch.name}</div>
+                          <div className="font-bold text-slate-900 dark:text-white text-xs text-left md:text-right">{link.remoteSwitch.name}</div>
                           <div className="text-[11px] text-indigo-400 font-mono mt-0.5 text-left md:text-right">
                             Порт: {link.remotePort.name} ({link.remotePort.type})
                           </div>
@@ -1235,10 +1235,10 @@ export default function NetworkToolsView({
                 и генерирует готовые команды для MikroTik RouterOS, SNR NAG, Cisco и Ubiquiti.
               </p>
               <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-slate-400">
-                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Автопоиск пути (BFS)</span>
-                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Bridge VLAN Filtering</span>
-                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ SNR-OS switchport trunk</span>
-                <span className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60">✓ Применение в 1 клик</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/60">✓ Автопоиск пути (BFS)</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/60">✓ Bridge VLAN Filtering</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/60">✓ SNR-OS switchport trunk</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700/60">✓ Применение в 1 клик</span>
               </div>
             </div>
 
@@ -1246,9 +1246,9 @@ export default function NetworkToolsView({
               <button
                 type="button"
                 onClick={() => setIsVlanWizardOpen(true)}
-                className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-500/25 transition-all"
+                className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-all"
               >
-                <Zap className="w-4 h-4 text-white" />
+                <Zap className="w-4 h-4 text-slate-900 dark:text-white" />
                 <span>Запустить мастер проброса</span>
               </button>
             </div>
@@ -1478,11 +1478,11 @@ export default function NetworkToolsView({
           {/* Generated CLI Script & SSH Execution */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Left 2 cols: Script Viewer */}
-            <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
-              <div className="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+              <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-bold text-white">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white">
                     Сгенерированный CLI скрипт ({selectedProvisionSwitch?.vendor})
                   </span>
                 </div>
@@ -1508,7 +1508,7 @@ export default function NetworkToolsView({
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-950/90 text-emerald-300 font-mono text-xs leading-relaxed max-h-96 overflow-y-auto flex-1 select-all">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950/90 text-emerald-300 font-mono text-xs leading-relaxed max-h-96 overflow-y-auto flex-1 select-all">
                 <pre className="whitespace-pre">
                   <code>{provisionScriptText}</code>
                 </pre>
@@ -1516,9 +1516,9 @@ export default function NetworkToolsView({
             </div>
 
             {/* Right 1 col: Direct SSH Provisioning Form */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4 flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4 flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-white font-bold text-sm">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
                   <Zap className="w-4 h-4 text-amber-400" />
                   <span>Отправка на коммутатор по SSH</span>
                 </div>
@@ -1530,7 +1530,7 @@ export default function NetworkToolsView({
                       type="text"
                       disabled
                       value={selectedProvisionSwitch?.ip || ''}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 font-mono outline-none"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-400 font-mono outline-none"
                     />
                   </div>
 
@@ -1540,7 +1540,7 @@ export default function NetworkToolsView({
                       type="text"
                       value={sshCredentials.username}
                       onChange={(e) => setSshCredentials(prev => ({ ...prev, username: e.target.value }))}
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -1551,7 +1551,7 @@ export default function NetworkToolsView({
                       value={sshCredentials.password}
                       onChange={(e) => setSshCredentials(prev => ({ ...prev, password: e.target.value }))}
                       placeholder="••••••••"
-                      className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono outline-none focus:border-blue-500"
+                      className="w-full h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -1581,12 +1581,12 @@ export default function NetworkToolsView({
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-2 pt-2 border-t border-slate-800">
+              <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={handleApplyOverSsh}
                   disabled={sshExecuting || selectedPortNumbers.length === 0}
-                  className="w-full h-10 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-purple-500/20 transition-all"
+                  className="w-full h-10 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all"
                 >
                   {sshExecuting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   <span>Применить по SSH на коммутатор</span>
@@ -1634,7 +1634,7 @@ export default function NetworkToolsView({
                 <select
                   value={selectedProfile}
                   onChange={(e) => setSelectedProfile(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white text-xs outline-none focus:border-blue-500"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs outline-none focus:border-blue-500"
                 >
                   <option value="mgmt">Управление (SSH, Telnet, HTTP, HTTPS, Winbox 8291, RDP)</option>
                   <option value="infra">Инфраструктура (DNS, NTP, SNMP, SMB, Rsync)</option>
@@ -1663,7 +1663,7 @@ export default function NetworkToolsView({
                   type="text"
                   value={customPortsInput}
                   onChange={(e) => setCustomPortsInput(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono text-xs outline-none"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-xs outline-none"
                 />
               </div>
             )}
@@ -1677,9 +1677,9 @@ export default function NetworkToolsView({
           </div>
 
           {portResults && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-              <div className="p-4 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between text-xs">
-                <span>Результаты проверки хоста: <strong className="text-white font-mono">{portResults.host}</strong></span>
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span>Результаты проверки хоста: <strong className="text-slate-900 dark:text-white font-mono">{portResults.host}</strong></span>
                 <span className="text-slate-400">Открытых портов: <strong className="text-emerald-400">{portResults.openCount}</strong></span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 p-4">
@@ -1693,7 +1693,7 @@ export default function NetworkToolsView({
                     }`}
                   >
                     <div>
-                      <div className="font-mono font-bold text-sm text-white">Порт {p.port}</div>
+                      <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">Порт {p.port}</div>
                       <div className="text-[11px] text-slate-400">{p.service}</div>
                     </div>
                     <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
