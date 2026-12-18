@@ -464,10 +464,10 @@ export function PortItem({
             )}
           </div>
         ) : (
-          /* RJ-45 Metallic Shielded Jack with 8 Golden Pins & Notch */
+          /* RJ-45 UniFi-style Recessed Graphite Jack with 8 Muted Metallic Pins */
           <div
-            className={`w-9 h-8 rounded-xs border flex flex-col items-center justify-between p-0.5 relative transition-colors shadow-inner ${
-              isTrunk
+            className={`w-10 h-8 rounded-[3px] border flex flex-col items-center justify-between px-1 pt-0 pb-[2px] relative transition-colors shadow-inner ${
+              isTrunk && !isClassic
                 ? (faceplateTheme === 'neon'
                     ? 'trunk-stripes-neon'
                     : isLight && faceplateTheme !== 'noc'
@@ -476,74 +476,63 @@ export function PortItem({
                 : ''
             }`}
             style={{
-              backgroundColor: isDisabled
-                ? (isLight ? '#e2e8f0' : '#0f172a')
+              background: isDisabled
+                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
                 : isClassic
-                ? (isLight ? '#e2e8f0' : '#12151a')
+                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
                 : faceplateTheme === 'noc'
-                ? '#040712'
+                ? 'linear-gradient(180deg, #0b1120 0%, #040712 100%)'
                 : faceplateTheme === 'neon'
-                ? '#070f22'
+                ? 'linear-gradient(180deg, #0f1f3d 0%, #070f22 100%)'
                 : faceplateTheme === 'vendor'
-                ? (isLight ? '#e2e8f0' : '#1e293b')
-                : `${accentColor}${isLight ? '33' : '22'}`,
+                ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
+                : `linear-gradient(180deg, #1e293b 0%, ${accentColor}30 100%)`,
               borderColor: isDisabled
-                ? (isLight ? '#cbd5e1' : '#334155')
+                ? '#334155'
                 : isClassic
-                ? (isLight ? '#94a3b8' : '#3f4652')
+                ? (isTrunk ? '#64748b' : '#334155')
                 : faceplateTheme === 'noc'
                 ? '#1e293b'
                 : faceplateTheme === 'neon'
                 ? '#06b6d499'
                 : faceplateTheme === 'vendor'
-                ? (isLight ? '#94a3b8' : '#475569')
+                ? '#475569'
                 : `${accentColor}88`
             }}
           >
-            {/* Metallic Shielded Shell Top with 8 Gold Contact Pins */}
-            <div className="w-full flex justify-between px-0.5 pt-0.5">
+            {/* Top Latch Cutout (Recessed Tab Slot) */}
+            <div className="w-3.5 h-1 rounded-b-[2px] bg-[#020617] shrink-0" />
+
+            {/* 8 Muted Metallic Gold Contact Pins */}
+            <div className="w-full flex justify-between px-0.5">
               {[...Array(8)].map((_, i) => (
                 <div
                   key={i}
-                  className="w-0.5 h-2 rounded-xs"
+                  className="w-[2px] h-2 rounded-[1px]"
                   style={{
-                    backgroundColor: (isDisabled || (isClassic && isInactive)) ? '#94a3b8' : (isClassic ? '#ca8a04' : '#eab308'),
-                    boxShadow: !isClassic && !isDisabled && isLinkUp ? '0 0 2px #facc15' : 'none'
+                    backgroundColor: (isDisabled || isInactive) ? '#64748b' : '#c7a455',
+                    opacity: (isDisabled || isInactive) ? 0.55 : 0.95,
+                    boxShadow: !isClassic && !isDisabled && isLinkUp ? '0 0 2px rgba(199,164,85,0.5)' : 'none'
                   }}
                 />
               ))}
             </div>
 
-            {/* RJ-45 Center Guide Slot */}
-            <div className={`w-5 h-1 rounded-xs ${
-              faceplateTheme === 'noc'
-                ? 'bg-slate-900 border border-slate-800'
-                : faceplateTheme === 'neon'
-                ? 'bg-[#0f1f3d] border border-cyan-400/50'
-                : isLight
-                ? 'bg-slate-300/80'
-                : 'bg-slate-900/90'
-            }`} />
-
-            {/* RJ-45 Clip Lock Notch (Защелка коннектора 8P8C) */}
+            {/* Bottom Stepped Connector Lip */}
             <div
-              className={`w-3.5 h-1.5 rounded-t-xs border-t border-x ${
-                faceplateTheme === 'noc'
-                  ? 'bg-[#0c1324] border-slate-700'
-                  : faceplateTheme === 'neon'
-                  ? 'bg-[#0a162c] border-cyan-400/70 shadow-[0_0_4px_rgba(6,182,212,0.4)]'
-                  : isLight
-                  ? 'bg-slate-200 border-slate-300'
-                  : 'bg-slate-950 border-slate-700'
+              className={`w-4 h-[3px] rounded-t-[2px] shrink-0 ${
+                faceplateTheme === 'neon'
+                  ? 'bg-cyan-500/40'
+                  : 'bg-[#334155]'
               }`}
               style={{
-                borderTopColor: faceplateTheme === 'vendor' ? accentColor : undefined
+                backgroundColor: faceplateTheme === 'vendor' && isLinkUp ? `${accentColor}99` : undefined
               }}
             />
 
             {/* RJ-45 Disabled (Shutdown) Overlay */}
             {isDisabled && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-xs z-10">
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-[3px] z-10">
                 <span className={`text-[9.5px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
                   OFF
                 </span>
