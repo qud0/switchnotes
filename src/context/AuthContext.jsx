@@ -10,10 +10,10 @@ const DEFAULT_CREDENTIALS = {
   viewer: { username: 'viewer', password: 'viewer123' }
 };
 
-function notifyRoleChange(nextUser) {
+function notifyRoleChange(nextUser, reason = 'manual') {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('switchbook:role-changed', {
-      detail: { user: nextUser || null, role: nextUser?.role || 'viewer' }
+      detail: { user: nextUser || null, role: nextUser?.role || 'viewer', reason }
     }));
   }
 }
@@ -55,7 +55,7 @@ export function AuthProvider({ children }) {
     const handleUnauthorized = () => {
       setAuthToken(null);
       setUser(null);
-      notifyRoleChange(null);
+      notifyRoleChange(null, 'unauthorized');
     };
     window.addEventListener('switchbook:unauthorized', handleUnauthorized);
 

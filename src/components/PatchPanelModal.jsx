@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
 import { X, Check, Layers, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
@@ -12,7 +12,7 @@ export function PatchPanelModal({
 }) {
   const confirm = useConfirm();
   const toast = useToast();
-  if (!isOpen) return null;
+  const backdropMouseDownRef = useRef(false);
 
   const [name, setName] = useState('');
   const [model, setModel] = useState('19" 24xRJ45 Cat.6 UTP 1U');
@@ -35,18 +35,22 @@ export function PatchPanelModal({
       setNotes('');
       setPortCount(24);
     }
-  }, [panelData]);
+  }, [panelData, isOpen]);
 
   const handleSafeClose = async () => {
     const isDirty =
       name !== (panelData?.name || '') ||
+      model !== (panelData?.model || '19" 24xRJ45 Cat.6 UTP 1U') ||
       location !== (panelData?.location || '') ||
-      notes !== (panelData?.notes || '');
+      notes !== (panelData?.notes || '') ||
+      Number(portCount) !== Number(panelData?.portCount || 24);
     if (isDirty) {
       if (!(await confirm({ title: 'Несохраненные изменения', message: 'В форме есть несохраненные данные. Закрыть окно без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
     }
     onClose();
   };
+
+  if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,8 +78,13 @@ export function PatchPanelModal({
 
   return (
     <div
+      onMouseDown={(e) => {
+        backdropMouseDownRef.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleSafeClose();
+        const startedOnBackdrop = backdropMouseDownRef.current;
+        backdropMouseDownRef.current = false;
+        if (startedOnBackdrop && e.target === e.currentTarget) handleSafeClose();
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs"
     >

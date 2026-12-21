@@ -540,14 +540,16 @@ export default function App() {
     fetchData();
   }, []);
 
-  // Re-fetch inventory and close stale editing modals whenever active user/role changes
+  // Re-fetch inventory and close stale editing modals whenever active user/role changes manually
   useEffect(() => {
-    const handleRoleChanged = () => {
-      setIsSwitchModalOpen(false);
-      setEditingSwitch(null);
-      setIsVlanModalOpen(false);
-      setIsConfigModalOpen(false);
-      setIsBackupModalOpen(false);
+    const handleRoleChanged = (e) => {
+      if (e?.detail?.reason !== 'unauthorized') {
+        setIsSwitchModalOpen(false);
+        setEditingSwitch(null);
+        setIsVlanModalOpen(false);
+        setIsConfigModalOpen(false);
+        setIsBackupModalOpen(false);
+      }
       fetchData();
     };
     window.addEventListener('switchbook:role-changed', handleRoleChanged);

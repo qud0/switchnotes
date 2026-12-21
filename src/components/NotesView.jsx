@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
 import { BookOpen, Plus, Search, Pin, Trash2, Edit3, X, Check, Loader2 } from 'lucide-react';
 import { api } from '../api';
@@ -27,6 +27,7 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
   }, [selectedCategory]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
+  const noteBackdropMouseDownRef = useRef(false);
 
   // Form state
   const [formTitle, setFormTitle] = useState('');
@@ -303,9 +304,15 @@ export default function NotesView({ notes = [], onReloadNotes, theme = 'dark' })
       {isModalOpen && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn"
+          onMouseDown={(e) => {
+            noteBackdropMouseDownRef.current = e.target === e.currentTarget;
+          }}
           onClick={async (e) => {
-            if (e.target === e.currentTarget) {
-              if (formTitle.trim() || formContent.trim()) {
+            const startedOnBackdrop = noteBackdropMouseDownRef.current;
+            noteBackdropMouseDownRef.current = false;
+            if (startedOnBackdrop && e.target === e.currentTarget) {
+              const isDirty = formTitle !== (editingNote?.title || '') || formContent !== (editingNote?.content || '');
+              if (isDirty) {
                 if (!(await confirm({ title: 'Несохраненные изменения', message: 'В заметке есть несохраненный текст. Закрыть без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
               }
               setIsModalOpen(false);

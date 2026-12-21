@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useConfirm } from '../context/ConfirmContext';
 import { X, Server, Check, Tag, LayoutGrid, Activity, Sparkles } from 'lucide-react';
 import { SWITCH_TEMPLATES } from '../data/switchTemplates';
@@ -110,70 +110,70 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
 
   const [loading, setLoading] = useState(false);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const backdropMouseDownRef = useRef(false);
+  const initialFormSnapshotRef = useRef('');
 
   useEffect(() => {
-    if (switchData) {
-      setFormData({
-        name: switchData.name || '',
-        vendor: switchData.vendor || 'MikroTik',
-        model: switchData.model || '',
-        badge: switchData.badge || '',
-        color: switchData.color || '#3b82f6',
-        portLayout: switchData.portLayout || '2-rows',
-        portsPerGroup: switchData.portsPerGroup || 8,
-        sfpPosition: switchData.sfpPosition || 'right',
-        ip: switchData.ip || '',
-        mac: switchData.mac || '',
-        location: switchData.location || '',
-        notes: switchData.notes || '',
-        copperPorts: switchData.copperPorts || 24,
-        sfpPorts: switchData.sfpPorts || 2,
-        poe: switchData.poe !== undefined ? Boolean(switchData.poe) : false,
-        poeBudget: switchData.poeBudget || 0,
-        snmpEnabled: switchData.snmpEnabled !== undefined ? Boolean(switchData.snmpEnabled) : true,
-        snmpMode: switchData.snmpMode || 'auto',
-        snmpCommunity: switchData.snmpCommunity || 'public',
-        snmpPort: switchData.snmpPort || 161,
-        snmpVersion: switchData.snmpVersion || '2c',
-        snmpV3User: switchData.snmpV3User || 'admin',
-        snmpV3SecurityLevel: switchData.snmpV3SecurityLevel || 'authPriv',
-        snmpV3AuthProtocol: switchData.snmpV3AuthProtocol || 'sha',
-        snmpV3AuthKey: switchData.snmpV3AuthKey || '',
-        snmpV3PrivProtocol: switchData.snmpV3PrivProtocol || 'aes',
-        snmpV3PrivKey: switchData.snmpV3PrivKey || ''
-      });
-    } else {
-      setFormData({
-        name: 'sw-mikrotik-01',
-        vendor: 'MikroTik',
-        model: 'CRS326-24G-2S+RM',
-        badge: 'CORE',
-        color: '#334155',
-        portLayout: '2-rows',
-        portsPerGroup: 8,
-        sfpPosition: 'right',
-        ip: '192.168.88.1',
-        mac: '',
-        location: 'Серверная 1, Стойка 1',
-        notes: '',
-        copperPorts: 24,
-        sfpPorts: 2,
-        poe: false,
-        poeBudget: 0,
-        snmpEnabled: true,
-        snmpMode: 'auto',
-        snmpCommunity: 'public',
-        snmpPort: 161,
-        snmpVersion: '2c',
-        snmpV3User: 'admin',
-        snmpV3SecurityLevel: 'authPriv',
-        snmpV3AuthProtocol: 'sha',
-        snmpV3AuthKey: '',
-        snmpV3PrivProtocol: 'aes',
-        snmpV3PrivKey: ''
-      });
-    }
-  }, [switchData]);
+    const nextData = switchData ? {
+      name: switchData.name || '',
+      vendor: switchData.vendor || 'MikroTik',
+      model: switchData.model || '',
+      badge: switchData.badge || '',
+      color: switchData.color || '#3b82f6',
+      portLayout: switchData.portLayout || '2-rows',
+      portsPerGroup: switchData.portsPerGroup || 8,
+      sfpPosition: switchData.sfpPosition || 'right',
+      ip: switchData.ip || '',
+      mac: switchData.mac || '',
+      location: switchData.location || '',
+      notes: switchData.notes || '',
+      copperPorts: switchData.copperPorts || 24,
+      sfpPorts: switchData.sfpPorts || 2,
+      poe: switchData.poe !== undefined ? Boolean(switchData.poe) : false,
+      poeBudget: switchData.poeBudget || 0,
+      snmpEnabled: switchData.snmpEnabled !== undefined ? Boolean(switchData.snmpEnabled) : true,
+      snmpMode: switchData.snmpMode || 'auto',
+      snmpCommunity: switchData.snmpCommunity || 'public',
+      snmpPort: switchData.snmpPort || 161,
+      snmpVersion: switchData.snmpVersion || '2c',
+      snmpV3User: switchData.snmpV3User || 'admin',
+      snmpV3SecurityLevel: switchData.snmpV3SecurityLevel || 'authPriv',
+      snmpV3AuthProtocol: switchData.snmpV3AuthProtocol || 'sha',
+      snmpV3AuthKey: switchData.snmpV3AuthKey || '',
+      snmpV3PrivProtocol: switchData.snmpV3PrivProtocol || 'aes',
+      snmpV3PrivKey: switchData.snmpV3PrivKey || ''
+    } : {
+      name: 'sw-mikrotik-01',
+      vendor: 'MikroTik',
+      model: 'CRS326-24G-2S+RM',
+      badge: 'CORE',
+      color: '#334155',
+      portLayout: '2-rows',
+      portsPerGroup: 8,
+      sfpPosition: 'right',
+      ip: '192.168.88.1',
+      mac: '',
+      location: 'Серверная 1, Стойка 1',
+      notes: '',
+      copperPorts: 24,
+      sfpPorts: 2,
+      poe: false,
+      poeBudget: 0,
+      snmpEnabled: true,
+      snmpMode: 'auto',
+      snmpCommunity: 'public',
+      snmpPort: 161,
+      snmpVersion: '2c',
+      snmpV3User: 'admin',
+      snmpV3SecurityLevel: 'authPriv',
+      snmpV3AuthProtocol: 'sha',
+      snmpV3AuthKey: '',
+      snmpV3PrivProtocol: 'aes',
+      snmpV3PrivKey: ''
+    };
+    setFormData(nextData);
+    initialFormSnapshotRef.current = JSON.stringify(nextData);
+  }, [switchData, isOpen]);
 
   const handleModelPresetSelect = (preset) => {
     setFormData(prev => ({
@@ -240,7 +240,9 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
     : (VENDOR_MODELS[formData.vendor] || []);
 
   const handleSafeClose = async () => {
-    const isDirty = formData.name !== (switchData?.name || '') || formData.ip !== (switchData?.ip || '');
+    const isDirty = initialFormSnapshotRef.current
+      ? JSON.stringify(formData) !== initialFormSnapshotRef.current
+      : (formData.name !== (switchData?.name || '') || formData.ip !== (switchData?.ip || ''));
     if (isDirty) {
       if (!(await confirm({ title: 'Несохраненные изменения', message: 'В форме есть несохраненные данные. Закрыть окно без сохранения?', confirmText: 'Закрыть без сохранения', variant: 'warning' }))) return;
     }
@@ -252,8 +254,13 @@ export function SwitchModal({ isOpen, onClose, switchData, onSave, theme = 'dark
   return (
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs"
+      onMouseDown={(e) => {
+        backdropMouseDownRef.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
+        const startedOnBackdrop = backdropMouseDownRef.current;
+        backdropMouseDownRef.current = false;
+        if (startedOnBackdrop && e.target === e.currentTarget) {
           handleSafeClose();
         }
       }}
