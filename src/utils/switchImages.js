@@ -2,6 +2,10 @@ const MODEL_IMAGES = [
   {
     pattern: /snr[-_\s]?s2989g[-_\s]?8tx/i,
     src: '/images/switches/snr-s2989g-8tx.png'
+  },
+  {
+    pattern: /crs212/i,
+    src: '/images/switches/mikrotik-crs212.png'
   }
 ];
 
