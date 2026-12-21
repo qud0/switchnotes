@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Activity, RefreshCw, Server, Zap, CheckCircle2, AlertTriangle, ShieldAlert, Layers, ArrowRight, Radio, Clock, Sparkles, GitBranch } from 'lucide-react';
 import { api } from '../api';
+import { getSwitchMiniImage } from '../utils/switchImages';
 
 export default function DashboardView({
   switches = [],
@@ -424,11 +425,12 @@ export default function DashboardView({
               const totalSwPorts = (sw.ports || []).length;
               const activeSwPorts = (sw.ports || []).filter(p => p.connectedTo || p.linkedSwitchId || p.patchPanelId).length;
               const portPercent = totalSwPorts > 0 ? Math.round((activeSwPorts / totalSwPorts) * 100) : 0;
+              const miniImage = getSwitchMiniImage(sw);
 
               return (
                 <div 
                   key={sw.id}
-                  className="p-4 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_180px_auto] items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                  className="p-4 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_180px_auto] lg:grid-cols-[minmax(0,1fr)_230px_180px_auto] items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                 >
                   {/* Left: Device identity */}
                   <div className="flex items-start gap-3 min-w-0">
@@ -454,6 +456,25 @@ export default function DashboardView({
                         {sw.location && <span>• {sw.location}</span>}
                       </div>
                     </div>
+                  </div>
+
+                  {/* Mini faceplate image */}
+                  <div className="hidden lg:flex items-center justify-center min-w-0">
+                    {miniImage && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectSwitch?.(sw.id)}
+                        className="cursor-pointer transition-transform hover:scale-[1.03] focus:outline-none"
+                        title={`Открыть лицевую панель ${sw.name}`}
+                      >
+                        <img
+                          src={miniImage}
+                          alt={`${sw.vendor || ''} ${sw.model || sw.name}`.trim()}
+                          loading="lazy"
+                          className="h-9 w-auto max-w-[220px] object-contain rounded-[4px] drop-shadow-xs select-none"
+                        />
+                      </button>
+                    )}
                   </div>
 
                   {/* Middle: Port Load Bar */}
