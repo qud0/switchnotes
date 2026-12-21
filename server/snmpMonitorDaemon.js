@@ -46,6 +46,23 @@ class SnmpMonitorDaemon {
     this.previousStpState = new Map();
     // Active correlated root-cause outages
     this.activeRootCauses = [];
+    // Per-switch backoff for offline / snmp_timeout devices: switchId -> { failures, nextPollAt, reason }
+    this.switchBackoff = new Map();
+  }
+
+  resetBackoff(switchId) {
+    if (switchId) {
+      this.switchBackoff.delete(switchId);
+    } else {
+      this.switchBackoff.clear();
+    }
+  }
+
+  getBackoffDelayMs(failures) {
+    if (failures <= 1) return 15000;
+    if (failures === 2) return 30000;
+    if (failures === 3) return 60000;
+    return 120000;
   }
 
   init(storage) {
@@ -86,9 +103,26 @@ class SnmpMonitorDaemon {
 
     await mapConcurrent(switches, 6, async (sw) => {
       try {
+        const now = Date.now();
+        const backoff = this.switchBackoff.get(sw.id);
+        if (backoff && now < backoff.nextPollAt) {
+          return;
+        }
+
         const telemetry = await pollSwitchTelemetry(sw);
         const isOnline = Boolean(telemetry && telemetry.online !== false);
         const prevOnline = this.previousSwitchOnline.get(sw.id);
+
+        if (isOnline) {
+          this.switchBackoff.delete(sw.id);
+        } else if (telemetry?.diagnostics === 'snmp_timeout' || telemetry?.diagnostics === 'icmp_offline') {
+          const failures = (backoff?.failures || 0) + 1;
+          this.switchBackoff.set(sw.id, {
+            failures,
+            reason: telemetry.diagnostics,
+            nextPollAt: now + this.getBackoffDelayMs(failures)
+          });
+        }
 
         if (telemetry) {
           this.latestTelemetryMap.set(sw.id, telemetry);

@@ -22,6 +22,7 @@ RUN npm ci --omit=dev
 
 # Копирование исходников бэкенда и собранного фронтенда
 COPY server/ ./server/
+COPY src/utils/diffUtils.js ./src/utils/diffUtils.js
 COPY --from=builder /app/dist ./dist
 
 # Создание директории данных

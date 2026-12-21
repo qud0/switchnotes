@@ -15,6 +15,7 @@ import {
   getFaceplateFontFamilyStyle,
   getChassisThemeStyles
 } from '../utils/faceplateThemes';
+import { useSnmpTelemetry } from '../hooks/useSnmpTelemetry';
 import {
   Server,
   Shield,
@@ -134,12 +135,17 @@ export function SwitchFaceplate({
   );
 
   // Live SNMP Telemetry & Monitoring state
-  const [telemetry, setTelemetry] = useState(null);
-  const [isPolling, setIsPolling] = useState(false);
-  const [isAutoPoll, setIsAutoPoll] = useState(false);
-  const [pollError, setPollError] = useState(null);
+  const {
+    telemetry,
+    isPolling,
+    isAutoPoll,
+    setIsAutoPoll,
+    pollError,
+    trafficHistory,
+    portTelemetryMap,
+    handlePollTelemetry
+  } = useSnmpTelemetry({ switchData, canEdit });
   const [showSparklines, setShowSparklines] = useState(false);
-  const [trafficHistory, setTrafficHistory] = useState({}); // portNumber -> [{ time, rxMbps, txMbps }]
   const [selectedChartPort, setSelectedChartPort] = useState(null); // port object for deep inspection modal
   const [selectedDdmPort, setSelectedDdmPort] = useState(null); // port object for optical DDM modal
   const [isDockConsoleOpen, setIsDockConsoleOpen] = useState(false);
@@ -168,102 +174,6 @@ export function SwitchFaceplate({
       document.removeEventListener('keydown', handleEsc);
     };
   }, [isVlanDropdownOpen]);
-
-  const activeSwitchIdRef = useRef(switchData?.id);
-  activeSwitchIdRef.current = switchData?.id;
-
-  // Manual & Auto SNMP Polling
-  const handlePollTelemetry = async (targetSwitchId = switchData?.id) => {
-    if (!targetSwitchId) return;
-    setIsPolling(true);
-    setPollError(null);
-    try {
-      const data = await api.pollSwitchTelemetry(targetSwitchId);
-      if (activeSwitchIdRef.current !== targetSwitchId) return;
-      setTelemetry(data);
-
-      // Record traffic history points for sparklines & detailed charts (keep last 15 samples)
-      if (data?.ports) {
-        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        setTrafficHistory(prev => {
-          const next = { ...prev };
-          data.ports.forEach(p => {
-            const history = next[p.number] ? [...next[p.number]] : [];
-            history.push({
-              time: timeStr,
-              rxMbps: p.rxMbps || 0,
-              txMbps: p.txMbps || 0,
-              inErrors: p.inErrors || 0
-            });
-            if (history.length > 15) history.shift();
-            next[p.number] = history;
-          });
-          return next;
-        });
-      }
-    } catch (err) {
-      if (activeSwitchIdRef.current === targetSwitchId) {
-        setPollError(err.message);
-      }
-    } finally {
-      if (activeSwitchIdRef.current === targetSwitchId) {
-        setIsPolling(false);
-      }
-    }
-  };
-
-  // Hydrate instantly from backend daemon cache (works for all roles), then live-poll if engineer
-  React.useEffect(() => {
-    const reqSwitchId = switchData?.id;
-    let cancelled = false;
-    setTelemetry(null);
-    setPollError(null);
-    if (!reqSwitchId) return undefined;
-
-    api.getSwitchTelemetry(reqSwitchId)
-      .then((cachedData) => {
-        if (cancelled || activeSwitchIdRef.current !== reqSwitchId) return;
-        if (cachedData && cachedData.cached && cachedData.online !== null) {
-          setTelemetry((prev) => prev || cachedData);
-        }
-      })
-      .catch(() => {
-        // Silent cache miss; live poll below handles errors for editors
-      });
-
-    if (canEdit && switchData.snmpEnabled !== false && switchData.ip) {
-      handlePollTelemetry(reqSwitchId);
-    }
-
-    return () => {
-      cancelled = true;
-    };
-  }, [switchData?.id, canEdit, switchData?.snmpEnabled, switchData?.ip]);
-
-  // Auto-polling interval
-  React.useEffect(() => {
-    let timer = null;
-    if (isAutoPoll) {
-      handlePollTelemetry();
-      timer = setInterval(() => {
-        handlePollTelemetry();
-      }, 5000); // Poll every 5 seconds for live LED blinking and traffic flow
-    }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [isAutoPoll, switchData?.id]);
-
-  // Lookup map: portNumber -> live telemetry record
-  const portTelemetryMap = useMemo(() => {
-    const map = {};
-    if (telemetry?.ports) {
-      telemetry.ports.forEach(p => {
-        map[p.number] = p;
-      });
-    }
-    return map;
-  }, [telemetry]);
 
   // Map VLAN by ID
   const vlanMap = useMemo(() => {

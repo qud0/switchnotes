@@ -209,6 +209,28 @@ export function SnmpSyncModal({ isOpen, switchData, onClose, onApplied, theme = 
                 )}
               </div>
 
+              {preview.identity?.nameDrift && (
+                <div
+                  className={`p-2.5 rounded-sm border flex items-start gap-2 ${
+                    isLight
+                      ? 'bg-sky-50 border-sky-200 text-sky-900'
+                      : 'bg-sky-950/30 border-sky-800/60 text-sky-200'
+                  }`}
+                >
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-sky-500" />
+                  <div className="space-y-0.5">
+                    <div>
+                      Имя отличается: в базе <span className="font-mono font-semibold">{preview.identity.storedName}</span>, на устройстве (sysName) <span className="font-mono font-semibold">{preview.identity.sysName}</span>.
+                    </div>
+                    {preview.identity.modelHint && (
+                      <div className="text-[11px] opacity-80 font-mono">
+                        sysDescr: {preview.identity.modelHint}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {(preview.warnings || []).map((w, idx) => (
                 <div
                   key={idx}

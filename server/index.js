@@ -892,6 +892,9 @@ app.post('/api/switches/:id/poll', requireRole('engineer'), async (req, res) => 
     if (telemetry && snmpMonitorDaemon.latestTelemetryMap) {
       snmpMonitorDaemon.latestTelemetryMap.set(sw.id, telemetry);
     }
+    if (telemetry?.online !== false) {
+      snmpMonitorDaemon.resetBackoff?.(sw.id);
+    }
     res.json(telemetry);
   } catch (err) {
     res.status(500).json({ error: err.message });

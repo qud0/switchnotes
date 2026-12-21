@@ -22,6 +22,7 @@ export default function DashboardView({
   const [events, setEvents] = useState([]);
   const [singlePingLoading, setSinglePingLoading] = useState({});
   const [driftStatus, setDriftStatus] = useState(null);
+  const [telemetryBySwitch, setTelemetryBySwitch] = useState({});
 
   const isLight = theme === 'light';
 
@@ -39,6 +40,25 @@ export default function DashboardView({
       const list = Array.isArray(evtData) ? evtData : (Array.isArray(evtData?.events) ? evtData.events : []);
       setEvents(list);
       if (driftData) setDriftStatus(driftData);
+
+      const safeList = Array.isArray(switches) ? switches : [];
+      if (safeList.length > 0) {
+        const entries = await Promise.all(
+          safeList.map(async (sw) => {
+            try {
+              const t = await api.getSwitchTelemetry(sw.id);
+              return [sw.id, t];
+            } catch {
+              return [sw.id, null];
+            }
+          })
+        );
+        const map = {};
+        for (const [id, t] of entries) {
+          if (t && t.cached) map[id] = t;
+        }
+        setTelemetryBySwitch(map);
+      }
     } catch (err) {
       console.error('Ошибка загрузки данных дашборда:', err);
     } finally {
@@ -421,9 +441,15 @@ export default function DashboardView({
               const isOnline = pingInfo ? pingInfo.online : true;
               const rtt = pingInfo?.rtt;
               const isPingLoading = singlePingLoading[sw.id];
+              const cachedTelemetry = telemetryBySwitch[sw.id];
+              const hasSnmpTimeout = cachedTelemetry?.diagnostics === 'snmp_timeout';
+              const livePorts = Array.isArray(cachedTelemetry?.ports) ? cachedTelemetry.ports : [];
+              const hasLivePorts = cachedTelemetry?.online === true && livePorts.length > 0;
 
-              const totalSwPorts = (sw.ports || []).length;
-              const activeSwPorts = (sw.ports || []).filter(p => p.connectedTo || p.linkedSwitchId || p.patchPanelId).length;
+              const totalSwPorts = hasLivePorts ? livePorts.length : (sw.ports || []).length;
+              const activeSwPorts = hasLivePorts
+                ? livePorts.filter(p => p.operStatus === 'up').length
+                : (sw.ports || []).filter(p => p.connectedTo || p.linkedSwitchId || p.patchPanelId).length;
               const portPercent = totalSwPorts > 0 ? Math.round((activeSwPorts / totalSwPorts) * 100) : 0;
               const miniImage = getSwitchMiniImage(sw);
 
@@ -435,10 +461,12 @@ export default function DashboardView({
                   {/* Left: Device identity */}
                   <div className="flex items-start gap-3 min-w-0">
                     <div className="mt-1 shrink-0">
-                      {isOnline ? (
-                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                      {!isOnline ? (
+                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" title="ICMP Offline" />
+                      ) : hasSnmpTimeout ? (
+                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-amber-500" title="ICMP OK, SNMP Timeout" />
                       ) : (
-                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
+                        <span className="inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" title="Online" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -449,6 +477,14 @@ export default function DashboardView({
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-ink-secondary border border-edge-strong">
                           {sw.vendor} {sw.model}
                         </span>
+                        {isOnline && hasSnmpTimeout && (
+                          <span
+                            className="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700"
+                            title={cachedTelemetry.error || 'ICMP отвечает, SNMP нет — проверьте community/ACL'}
+                          >
+                            SNMP Timeout
+                          </span>
+                        )}
                       </div>
                       <div className="flex items-center gap-3 mt-1 text-xs text-ink-muted flex-wrap">
                         <span className="font-mono text-emerald-600 dark:text-emerald-400">{sw.ip || 'DHCP'}</span>
