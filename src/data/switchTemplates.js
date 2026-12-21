@@ -249,6 +249,26 @@ export const SWITCH_TEMPLATES = [
     tags: ['MikroTik', 'RB5009', '2.5G', '10G SFP+', 'Шлюз/Роутер']
   },
   {
+    id: 'mikrotik-rb1100ahx4',
+    vendor: 'MikroTik',
+    model: 'RB1100AHx4',
+    badge: '13x 1G • 1U • Dual PSU',
+    color: '#1e293b',
+    copperPorts: 13,
+    sfpPorts: 0,
+    portLayout: '2-rows',
+    portsPerGroup: 5,
+    sfpPosition: 'right',
+    poe: false,
+    poeBudget: 0,
+    unitHeight: 1,
+    portPrefix: 'ether',
+    sfpPrefix: 'sfp',
+    defaultIp: '192.168.88.1',
+    description: 'Стоечный 1U маршрутизатор-коммутатор: 13x 1G RJ-45, Annapurna Alpine AL21400 Quad Core 1.4GHz, 1GB RAM, 2 блока питания AC + резерв DC.',
+    tags: ['MikroTik', 'RB1100AHx4', '13x 1G', '1U', 'Dual PSU', 'Шлюз/Роутер']
+  },
+  {
     id: 'mikrotik-rb5009-poe',
     vendor: 'MikroTik',
     model: 'RB5009UPr+S+IN (Full PoE-in/out)',
