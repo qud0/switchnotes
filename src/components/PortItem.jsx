@@ -413,51 +413,81 @@ export function PortItem({
 
         {/* Center: Realistic Physical Jack (RJ-45 Metallic Cage or SFP Transceiver Cage) */}
         {isSfp ? (
-          /* SFP / SFP+ Optical Cage with LC Duplex Transceiver latch */
-          <div className={`w-full h-8 rounded-xs border flex flex-col items-center justify-between p-0.5 relative overflow-hidden shadow-inner ${
-            faceplateTheme === 'noc'
-              ? 'bg-gradient-to-b from-[#0b1329] to-[#040817] border-slate-700'
-              : faceplateTheme === 'neon'
-              ? 'bg-gradient-to-b from-[#0f1d3b] to-[#081226] border-2 border-cyan-400/60 shadow-[0_0_12px_rgba(6,182,212,0.3)]'
-              : isLight
-              ? 'bg-linear-to-b from-slate-200 to-slate-300 border-slate-400'
-              : 'bg-linear-to-b from-slate-800 to-slate-900 border-slate-600/80'
-          }`}>
-            {/* Metallic cage top bracket */}
-            <div className={`w-full h-1 border-b rounded-t-xs flex justify-around px-0.5 ${
-              isLight ? 'bg-slate-400/80 border-slate-500' : 'bg-slate-700/80 border-slate-600'
-            }`}>
-              <div className="w-1.5 h-0.5 bg-slate-500" />
-              <div className="w-1.5 h-0.5 bg-slate-500" />
-            </div>
+          /* SFP / SFP+ Optical Cage (Simplex / BiDi — single ferrule) — pixel-exact SVG matching UniFi RJ-45 */
+          <div
+            className="relative w-10 h-8 shrink-0 rounded-[3px] border overflow-hidden"
+            style={{
+              background: faceplateTheme === 'noc'
+                ? 'linear-gradient(180deg, #0b1120 0%, #040712 100%)'
+                : faceplateTheme === 'neon'
+                ? 'linear-gradient(180deg, #0f1f3d 0%, #070f22 100%)'
+                : 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+              borderColor: isDisabled
+                ? '#334155'
+                : faceplateTheme === 'neon'
+                ? '#06b6d4'
+                : isLinkUp
+                ? (speed === '10G' ? '#06b6d4' : '#38bdf8')
+                : '#334155'
+            }}
+          >
+            <svg
+              width="40"
+              height="32"
+              viewBox="0 0 40 32"
+              xmlns="http://www.w3.org/2000/svg"
+              className="block w-full h-full"
+              aria-hidden="true"
+            >
+              {/* Top metallic cage lip */}
+              <rect x="0" y="0" width="40" height="4" fill="#334155" shapeRendering="crispEdges" />
+              <rect x="8" y="1" width="6" height="2" fill="#0f172a" shapeRendering="crispEdges" />
+              <rect x="26" y="1" width="6" height="2" fill="#0f172a" shapeRendering="crispEdges" />
 
-            {/* Inner SFP optical duplex port receiver (Blue/Aqua latch) */}
-            <div className={`w-full h-4.5 rounded-xs flex items-center justify-center gap-1 border shadow-inner ${
-              isLinkUp
-                ? (speed === '10G' ? 'bg-cyan-950/70 border-cyan-500/50' : 'bg-blue-950/70 border-blue-500/50')
-                : (isLight ? 'bg-slate-300/80 border-slate-400' : 'bg-slate-950 border-slate-700/60')
-            }`}>
-              {/* Dual LC Fiber Optics Ferrules */}
-              <div className={`w-1.5 h-2.5 rounded-xs border flex flex-col justify-center items-center ${
-                isLinkUp ? 'bg-cyan-400/80 border-cyan-300' : (isLight ? 'bg-slate-400 border-slate-500' : 'bg-slate-800 border-slate-700')
-              }`}>
-                <div className={`w-0.5 h-0.5 rounded-full ${isLinkUp ? 'bg-white' : 'bg-slate-600'}`} />
-              </div>
-              <div className={`w-1.5 h-2.5 rounded-xs border flex flex-col justify-center items-center ${
-                isLinkUp ? 'bg-cyan-400/80 border-cyan-300' : (isLight ? 'bg-slate-400 border-slate-500' : 'bg-slate-800 border-slate-700')
-              }`}>
-                <div className={`w-0.5 h-0.5 rounded-full ${isLinkUp ? 'bg-white' : 'bg-slate-600'}`} />
-              </div>
-            </div>
+              {/* Inner recessed simplex/BiDi housing (centered: 11 + 18 + 11 = 40) */}
+              <rect
+                x="11"
+                y="8"
+                width="18"
+                height="14"
+                rx="1.5"
+                fill="#020617"
+                stroke={isLinkUp ? (speed === '10G' ? '#22d3ee' : '#38bdf8') : '#475569'}
+                strokeWidth="1"
+              />
+              {/* Single optical ferrule sleeve (centered: x=16..24, y=11..19) */}
+              <rect
+                x="16"
+                y="11"
+                width="8"
+                height="8"
+                rx="1"
+                fill={isLinkUp ? (speed === '10G' ? '#0891b2' : '#0284c7') : '#1e293b'}
+                stroke={isLinkUp ? '#bae6fd' : '#475569'}
+                strokeWidth="1"
+              />
+              {/* Single fiber core aperture (centered: cx=20, cy=15) */}
+              <circle
+                cx="20"
+                cy="15"
+                r="2"
+                fill={isLinkUp ? '#e0f2fe' : '#0f172a'}
+              />
 
-            {/* SFP Bail Latch Lever (Защелка оптического трансивера) */}
-            <div className={`w-8 h-1 rounded-xs border-t ${
-              isLinkUp ? 'bg-cyan-500 border-cyan-400 shadow-[0_0_4px_#06b6d4]' : (isLight ? 'bg-slate-400 border-slate-500' : 'bg-slate-600 border-slate-500')
-            }`} />
+              {/* Bottom SFP bail latch lever (centered: 6 + 28 + 6 = 40) */}
+              <rect
+                x="6"
+                y="26"
+                width="28"
+                height="3"
+                rx="1"
+                fill={isLinkUp ? (speed === '10G' ? '#06b6d4' : '#38bdf8') : '#475569'}
+              />
+            </svg>
 
             {/* SFP Disabled (Shutdown) Overlay */}
             {isDisabled && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 rounded-xs z-10">
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 z-10">
                 <span className={`text-[9.5px] font-black text-rose-500 uppercase tracking-tight ${faceplateFont === "sans" ? "font-sans" : "font-mono"}`}>
                   OFF
                 </span>
