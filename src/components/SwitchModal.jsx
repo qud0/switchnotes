@@ -22,7 +22,8 @@ const VENDOR_MODELS = {
     { name: 'CRS328-24P-4S+RM (24PoE + 4SFP+)', copper: 24, sfp: 4, model: 'CRS328-24P-4S+RM' },
     { name: 'CRS354-48G-4S+2Q+RM (48G + 4SFP+)', copper: 48, sfp: 4, model: 'CRS354-48G-4S+2Q+RM' },
     { name: 'CRS310-8G+2S+IN (8x 2.5G + 2SFP+)', copper: 8, sfp: 2, model: 'CRS310-8G+2S+IN' },
-    { name: 'RB1100AHx4 (13G, 1U, Dual PSU)', copper: 13, sfp: 0, model: 'RB1100AHx4' }
+    { name: 'RB1100AHx4 (13G, 1U, Dual PSU)', copper: 13, sfp: 0, model: 'RB1100AHx4' },
+    { name: 'CRS212-1G-10S-1S+IN (1G + 10SFP + 1SFP+)', copper: 1, sfp: 11, model: 'CRS212-1G-10S-1S+IN' }
   ],
   'SNR': [
     { name: 'SNR-S2989G-8TX-POE (8PoE + 2SFP+)', copper: 8, sfp: 2, model: 'SNR-S2989G-8TX-POE', poe: true, poeBudget: 150 },

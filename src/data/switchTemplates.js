@@ -209,6 +209,26 @@ export const SWITCH_TEMPLATES = [
     tags: ['MikroTik', '8G', '4 SFP', 'Компактный']
   },
   {
+    id: 'mikrotik-crs212-1g-10s-1s+',
+    vendor: 'MikroTik',
+    model: 'CRS212-1G-10S-1S+IN',
+    badge: '1G • 10x SFP • 1x 10G SFP+',
+    color: '#475569',
+    copperPorts: 1,
+    sfpPorts: 11,
+    portLayout: '1-row',
+    portsPerGroup: 6,
+    sfpPosition: 'right',
+    poe: false,
+    poeBudget: 0,
+    unitHeight: 1,
+    portPrefix: 'ether',
+    sfpPrefix: 'sfp',
+    defaultIp: '192.168.88.1',
+    description: 'Оптический коммутатор Cloud Router Switch: 1x 1G RJ-45, 10x 1G SFP и 1x 10G SFP+ слот, LCD-экран, бесшумное охлаждение.',
+    tags: ['MikroTik', 'CRS212', '10x SFP', '10G SFP+', 'Оптика']
+  },
+  {
     id: 'mikrotik-crs305-1g',
     vendor: 'MikroTik',
     model: 'CRS305-1G-4S+IN (Мини 10G)',
