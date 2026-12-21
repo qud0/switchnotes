@@ -590,6 +590,7 @@ export function buildSnmpSyncDiff({ switchData, existingVlans = [], discovered =
     if (curMode !== discMode) changedFields.push('mode');
     if (discDesc && curDesc !== discDesc) changedFields.push('description');
     if (dPort.speed && cur.speed && cur.speed !== dPort.speed) changedFields.push('speed');
+    if (dPort.operStatus === 'up' && cur.enabled === false) changedFields.push('enabled');
 
     return {
       portId: dPort.portId || cur.id,

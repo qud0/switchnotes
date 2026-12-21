@@ -123,7 +123,6 @@ export function PortItem({
 
   // Port colors & styling
   const isTrunk = port.mode === 'trunk';
-  const isDisabled = !port.enabled || port.mode === 'disabled';
   const isSfp = port.type === 'sfp';
   const isLinked = Boolean(port.linkedSwitchId && peerSwitch);
 
@@ -131,6 +130,8 @@ export function PortItem({
   const speed = port.speed || (isSfp ? '10G' : '1G');
   const isPolled = Boolean(liveTelemetry && liveTelemetry.operStatus && liveTelemetry.operStatus !== 'unknown');
   const isLinkUp = isPolled && liveTelemetry.operStatus === 'up';
+  // Live SNMP link UP overrides stale DB enabled:false flag (e.g. default SFP cages)
+  const isDisabled = !isLinkUp && (!port.enabled || port.mode === 'disabled');
   const isInactive = isDisabled || (isPolled ? !isLinkUp : (!isLinked && !port.connectedTo));
 
   // Live traffic activity check & total throughput

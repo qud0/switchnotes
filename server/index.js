@@ -1000,7 +1000,8 @@ app.post('/api/switches/:id/snmp-sync/apply', requireRole('engineer'), (req, res
         description: upd.description !== undefined && String(upd.description).trim() !== ''
           ? String(upd.description).trim()
           : port.description,
-        speed: upd.speed ? String(upd.speed) : port.speed
+        speed: upd.speed ? String(upd.speed) : port.speed,
+        ...(upd.operStatus === 'up' ? { enabled: true } : {})
       };
     });
 
