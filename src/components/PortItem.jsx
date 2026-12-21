@@ -427,7 +427,7 @@ export function PortItem({
                 : faceplateTheme === 'neon'
                 ? '#06b6d4'
                 : isLinkUp
-                ? (speed === '10G' ? '#06b6d4' : '#38bdf8')
+                ? '#eab308'
                 : '#334155'
             }}
           >
@@ -444,7 +444,7 @@ export function PortItem({
               <rect x="8" y="1" width="6" height="2" fill="#0f172a" shapeRendering="crispEdges" />
               <rect x="26" y="1" width="6" height="2" fill="#0f172a" shapeRendering="crispEdges" />
 
-              {/* Inner recessed simplex/BiDi housing (centered: 11 + 18 + 11 = 40) */}
+              {/* Inner recessed simplex/BiDi housing — blue connector (UPC) */}
               <rect
                 x="11"
                 y="8"
@@ -452,36 +452,36 @@ export function PortItem({
                 height="14"
                 rx="1.5"
                 fill="#020617"
-                stroke={isLinkUp ? (speed === '10G' ? '#22d3ee' : '#38bdf8') : '#475569'}
+                stroke={isLinkUp ? '#3b82f6' : '#475569'}
                 strokeWidth="1"
               />
-              {/* Single optical ferrule sleeve (centered: x=16..24, y=11..19) */}
+              {/* Single optical ferrule sleeve — blue */}
               <rect
                 x="16"
                 y="11"
                 width="8"
                 height="8"
                 rx="1"
-                fill={isLinkUp ? (speed === '10G' ? '#0891b2' : '#0284c7') : '#1e293b'}
-                stroke={isLinkUp ? '#bae6fd' : '#475569'}
+                fill={isLinkUp ? '#2563eb' : '#1e293b'}
+                stroke={isLinkUp ? '#93c5fd' : '#475569'}
                 strokeWidth="1"
               />
-              {/* Single fiber core aperture (centered: cx=20, cy=15) */}
+              {/* Single fiber core aperture */}
               <circle
                 cx="20"
                 cy="15"
                 r="2"
-                fill={isLinkUp ? '#e0f2fe' : '#0f172a'}
+                fill={isLinkUp ? '#fef08a' : '#0f172a'}
               />
 
-              {/* Bottom SFP bail latch lever (centered: 6 + 28 + 6 = 40) */}
+              {/* Bottom SFP bail latch lever — yellow (SMF OS2 fiber) */}
               <rect
                 x="6"
                 y="26"
                 width="28"
                 height="3"
                 rx="1"
-                fill={isLinkUp ? (speed === '10G' ? '#06b6d4' : '#38bdf8') : '#475569'}
+                fill={isLinkUp ? '#eab308' : '#475569'}
               />
             </svg>
 
