@@ -217,6 +217,10 @@ function buildIfRowsFromSubtrees(subtrees) {
     const r = ensure(k);
     if (r) r.ifDescr = Buffer.isBuffer(v) ? v.toString('utf8') : String(v ?? '');
   }
+  for (const [k, v] of subtrees.ifType || []) {
+    const r = ensure(k);
+    if (r) r.ifType = Number(v);
+  }
   for (const [k, v] of subtrees.ifAlias || []) {
     const r = ensure(k);
     if (r) r.ifAlias = Buffer.isBuffer(v) ? v.toString('utf8').trim() : String(v ?? '').trim();
@@ -341,6 +345,49 @@ export function extractVlanIdFromKey(oidSuffix, isCurrentTable = false) {
 }
 
 /**
+ * Fallback parser for devices (e.g. MikroTik RouterOS) that do not expose Q-BRIDGE-MIB
+ * but publish VLAN interfaces in IF-MIB with ifType === 135 (l2vlan).
+ */
+export function extractVlansFromIfMib(ifRows = {}) {
+  const byId = new Map();
+  const unparsed = [];
+
+  for (const row of Object.values(ifRows || {})) {
+    if (!row || Number(row.ifType) !== 135) continue;
+    const rawName = String(row.ifDescr || row.ifName || '').trim();
+    if (!rawName) continue;
+
+    let vlanId = null;
+    const vlanMatch = rawName.match(/vlan[\s._-]*(\d{1,4})\b/i) || rawName.match(/\.(\d{1,4})$/);
+    if (vlanMatch) {
+      const parsed = Number(vlanMatch[1]);
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 4094) {
+        vlanId = parsed;
+      }
+    }
+
+    if (vlanId === null) {
+      unparsed.push(rawName);
+      continue;
+    }
+
+    if (!byId.has(vlanId)) {
+      byId.set(vlanId, {
+        id: vlanId,
+        name: rawName,
+        egressPorts: [],
+        untaggedPorts: []
+      });
+    }
+  }
+
+  return {
+    vlans: Array.from(byId.values()).sort((a, b) => a.id - b.id),
+    unparsed
+  };
+}
+
+/**
  * Derive per-port VLAN/mode/description/speed configuration from raw IF-MIB & Q-BRIDGE-MIB maps.
  */
 export function derivePortVlanConfig({
@@ -348,7 +395,8 @@ export function derivePortVlanConfig({
   ifRows = {},
   bridgePortToIfIndex = new Map(),
   pvidByBridgePort = new Map(),
-  vlansById = new Map()
+  vlansById = new Map(),
+  preservePortVlans = false
 }) {
   const ifIndexToBridgePort = new Map();
   for (const [bPort, ifIdx] of bridgePortToIfIndex.entries()) {
@@ -386,13 +434,22 @@ export function derivePortVlanConfig({
     untaggedVlans.sort((a, b) => a - b);
 
     const rawPvid = bridgePort !== undefined ? pvidByBridgePort.get(bridgePort) : undefined;
-    const pvid = (Number.isInteger(rawPvid) && rawPvid >= 1 && rawPvid <= 4094)
-      ? rawPvid
-      : (untaggedVlans[0] || cfgPort.pvid || 1);
-
     const untaggedSet = new Set(untaggedVlans);
-    const taggedVlans = egressVlans.filter(id => !untaggedSet.has(id));
-    const mode = taggedVlans.length > 0 ? 'trunk' : 'access';
+    const derivedTagged = egressVlans.filter(id => !untaggedSet.has(id));
+
+    const pvid = preservePortVlans
+      ? (cfgPort.pvid || 1)
+      : ((Number.isInteger(rawPvid) && rawPvid >= 1 && rawPvid <= 4094)
+          ? rawPvid
+          : (untaggedVlans[0] || cfgPort.pvid || 1));
+
+    const taggedVlans = preservePortVlans
+      ? (Array.isArray(cfgPort.taggedVlans) ? cfgPort.taggedVlans : [])
+      : derivedTagged;
+
+    const mode = preservePortVlans
+      ? (cfgPort.mode || 'access')
+      : (taggedVlans.length > 0 ? 'trunk' : 'access');
 
     const rawSpeedMbps = ifRow?.ifHighSpeed
       ? Number(ifRow.ifHighSpeed)
@@ -601,6 +658,7 @@ export async function pollSwitchVlanConfig(switchData) {
 
     const [
       ifDescr,
+      ifType,
       ifAlias,
       ifOperStatus,
       ifHighSpeed,
@@ -612,6 +670,7 @@ export async function pollSwitchVlanConfig(switchData) {
       vlanStaticUntaggedRaw
     ] = await Promise.all([
       subtreeMap(session, OIDS.ifDescr),
+      subtreeMap(session, OIDS.ifType),
       subtreeMap(session, OIDS.ifAlias),
       subtreeMap(session, OIDS.ifOperStatus),
       subtreeMap(session, OIDS.ifHighSpeed),
@@ -639,7 +698,7 @@ export async function pollSwitchVlanConfig(switchData) {
       }
     }
 
-    const ifRows = buildIfRowsFromSubtrees({ ifDescr, ifAlias, ifOperStatus, ifHighSpeed, ifSpeed });
+    const ifRows = buildIfRowsFromSubtrees({ ifDescr, ifType, ifAlias, ifOperStatus, ifHighSpeed, ifSpeed });
 
     const bridgePortToIfIndex = new Map();
     for (const [k, v] of bridgePortMapRaw.entries()) {
@@ -685,8 +744,23 @@ export async function pollSwitchVlanConfig(switchData) {
       ensureVlan(id).untaggedPorts = parsePortListBitmask(v);
     }
 
+    let preservePortVlans = false;
     if (vlansById.size === 0 && pvidByBridgePort.size === 0) {
-      warnings.push('Коммутатор не вернул данные Q-BRIDGE-MIB (VLAN). Проверьте, что на устройстве включён SNMP и поддерживается Q-BRIDGE-MIB.');
+      const ifMibVlans = extractVlansFromIfMib(ifRows);
+      if (ifMibVlans.vlans.length > 0) {
+        preservePortVlans = true;
+        for (const v of ifMibVlans.vlans) {
+          vlansById.set(v.id, v);
+        }
+        let msg = `Q-BRIDGE-MIB пуст (типично для MikroTik RouterOS). Найдено ${ifMibVlans.vlans.length} VLAN через IF-MIB (ifType=135). Привязка VLAN к портам (tagged/untagged) сохранена без изменений.`;
+        if (ifMibVlans.unparsed.length > 0) {
+          msg += ` Без числового ID: ${ifMibVlans.unparsed.join(', ')}.`;
+        }
+        warnings.push(msg);
+      } else {
+        preservePortVlans = true;
+        warnings.push('Коммутатор не вернул данные Q-BRIDGE-MIB (VLAN). Проверьте, что на устройстве включён SNMP и поддерживается Q-BRIDGE-MIB.');
+      }
     }
 
     const derived = derivePortVlanConfig({
@@ -694,7 +768,8 @@ export async function pollSwitchVlanConfig(switchData) {
       ifRows,
       bridgePortToIfIndex,
       pvidByBridgePort,
-      vlansById
+      vlansById,
+      preservePortVlans
     });
 
     return {

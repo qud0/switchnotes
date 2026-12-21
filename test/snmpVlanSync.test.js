@@ -4,6 +4,7 @@ import {
   OIDS,
   parsePortListBitmask,
   extractVlanIdFromKey,
+  extractVlansFromIfMib,
   derivePortVlanConfig,
   buildSnmpSyncDiff,
   pollSwitchTelemetry
@@ -165,4 +166,45 @@ test('pollSwitchTelemetry returns offline with empty ports (no fake simulation) 
   assert.equal(res.success, false);
   assert.equal(res.source, 'offline');
   assert.deepEqual(res.ports, []);
+});
+
+test('extractVlansFromIfMib extracts l2vlan (ifType=135) VLANs for MikroTik fallback', () => {
+  const ifRows = {
+    1: { ifIndex: 1, ifType: 6, ifDescr: 'ether1-WAN-OTS' },
+    16: { ifIndex: 16, ifType: 135, ifDescr: 'VLAN2' },
+    27: { ifIndex: 27, ifType: 135, ifDescr: 'VLAN77' },
+    40: { ifIndex: 40, ifType: 135, ifDescr: 'vlan-12' },
+    41: { ifIndex: 41, ifType: 135, ifDescr: 'VLAN-Colorlak' },
+    46: { ifIndex: 46, ifType: 209, ifDescr: 'bridge1' }
+  };
+
+  const res = extractVlansFromIfMib(ifRows);
+  assert.deepEqual(res.vlans.map(v => ({ id: v.id, name: v.name })), [
+    { id: 2, name: 'VLAN2' },
+    { id: 12, name: 'vlan-12' },
+    { id: 77, name: 'VLAN77' }
+  ]);
+  assert.deepEqual(res.unparsed, ['VLAN-Colorlak']);
+});
+
+test('derivePortVlanConfig preserves stored mode/pvid/taggedVlans when preservePortVlans is true', () => {
+  const switchPorts = [
+    { id: 'p2', number: 2, name: 'ether2', pvid: 1, taggedVlans: [3, 77], mode: 'trunk', description: '' }
+  ];
+  const ifRows = {
+    2: { ifIndex: 2, ifType: 6, ifDescr: 'ether2-LAN-TRUNK', ifAlias: '', ifOperStatus: 1, ifHighSpeed: 1000 }
+  };
+
+  const result = derivePortVlanConfig({
+    switchPorts,
+    ifRows,
+    preservePortVlans: true
+  });
+
+  const p2 = result.ports[0];
+  assert.equal(p2.name, 'ether2-LAN-TRUNK');
+  assert.equal(p2.pvid, 1);
+  assert.deepEqual(p2.taggedVlans, [3, 77]);
+  assert.equal(p2.mode, 'trunk');
+  assert.equal(p2.operStatus, 'up');
 });
