@@ -5,6 +5,7 @@ import {
   parsePortListBitmask,
   extractVlanIdFromKey,
   extractVlansFromIfMib,
+  extractLabelFromIfDescr,
   derivePortVlanConfig,
   buildSnmpSyncDiff,
   pollSwitchTelemetry
@@ -207,4 +208,30 @@ test('derivePortVlanConfig preserves stored mode/pvid/taggedVlans when preserveP
   assert.deepEqual(p2.taggedVlans, [3, 77]);
   assert.equal(p2.mode, 'trunk');
   assert.equal(p2.operStatus, 'up');
+});
+
+test('derivePortVlanConfig matches CRS212 ether1 and sfp1..sfp10/sfpplus1 without duplication or dropping sfp1', () => {
+  const switchPorts = [
+    { id: 'p1', number: 1, name: 'ether1', type: 'rj45', pvid: 20, mode: 'access' },
+    { id: 'p2', number: 2, name: 'sfp-sfpplus1', type: 'sfp', pvid: 10, mode: 'trunk' },
+    { id: 'p3', number: 3, name: 'sfp-sfpplus2', type: 'sfp', pvid: 10, mode: 'trunk' },
+    { id: 'p12', number: 12, name: 'sfp-sfpplus11', type: 'sfp', pvid: 10, mode: 'access' }
+  ];
+  const ifRows = {
+    1: { ifIndex: 1, ifType: 6, ifDescr: 'sfp1-rmc', ifAlias: '', ifOperStatus: 1, ifHighSpeed: 1000 },
+    2: { ifIndex: 2, ifType: 6, ifDescr: 'sfp2-ntc-lvg', ifAlias: '', ifOperStatus: 1, ifHighSpeed: 1000 },
+    11: { ifIndex: 11, ifType: 6, ifDescr: 'sfpplus1', ifAlias: '', ifOperStatus: 2, ifHighSpeed: 0 },
+    12: { ifIndex: 12, ifType: 6, ifDescr: 'ether1', ifAlias: '', ifOperStatus: 1, ifHighSpeed: 1000 }
+  };
+
+  const result = derivePortVlanConfig({ switchPorts, ifRows, preservePortVlans: true });
+  assert.equal(result.ports[0].name, 'ether1');
+  assert.equal(result.ports[1].name, 'sfp1-rmc');
+  assert.equal(result.ports[1].description, 'rmc');
+  assert.equal(result.ports[2].name, 'sfp2-ntc-lvg');
+  assert.equal(result.ports[2].description, 'ntc-lvg');
+  assert.equal(result.ports[3].name, 'sfpplus1');
+  assert.equal(result.ports[3].operStatus, 'down');
+  assert.equal(extractLabelFromIfDescr('ether2-LAN-TRUNK'), 'LAN-TRUNK');
+  assert.equal(extractLabelFromIfDescr('sfp10'), '');
 });

@@ -273,27 +273,98 @@ function buildIfRowsFromSubtrees(subtrees) {
   return rows;
 }
 
-function matchIfRowForPort(cfgPort, idx, ifRows) {
+/**
+ * Extract human-readable port label embedded in RouterOS interface names,
+ * e.g. "sfp1-rmc" -> "rmc", "ether2-LAN-TRUNK" -> "LAN-TRUNK".
+ */
+export function extractLabelFromIfDescr(ifDescr) {
+  const s = String(ifDescr || '').trim();
+  const m = s.match(/^(?:ether|sfp(?:-?sfpplus|plus)?|combo|qsfp(?:-?plus)?)\d*-(.+)$/i);
+  return m ? m[1].trim() : '';
+}
+
+function isSfpIfDescr(descr) {
+  return /^(?:sfp|qsfp|xfp|xg|te|ten)/i.test(String(descr || '').trim());
+}
+
+function isSfpCfgPort(cfgPort) {
+  if (cfgPort?.type === 'sfp') return true;
+  return /^(?:sfp|qsfp|xfp)/i.test(String(cfgPort?.name || '').trim());
+}
+
+function matchIfRowForPort(cfgPort, idx, ifRows, usedIfIndexes = null) {
   const rowList = Object.values(ifRows || {});
   if (rowList.length === 0) return null;
 
+  const isFree = (r) => r && (!usedIfIndexes || !usedIfIndexes.has(r.ifIndex));
+  const claim = (r) => {
+    if (r && usedIfIndexes && r.ifIndex !== undefined) {
+      usedIfIndexes.add(r.ifIndex);
+    }
+    return r || null;
+  };
+
   const portName = String(cfgPort.name || '').trim().toLowerCase();
   if (portName) {
-    const byExact = rowList.find(r => String(r.ifDescr || '').trim().toLowerCase() === portName);
-    if (byExact) return byExact;
+    // 1. Exact ifDescr match
+    const byExact = rowList.find(r => isFree(r) && String(r.ifDescr || '').trim().toLowerCase() === portName);
+    if (byExact) return claim(byExact);
+
+    // 2. Prefix match for RouterOS renamed interfaces (e.g. "ether1" -> "ether1-WAN-OTS", "sfp1" -> "sfp1-rmc")
+    const byPrefix = rowList.find(r => {
+      if (!isFree(r)) return false;
+      const descr = String(r.ifDescr || '').trim().toLowerCase();
+      return descr.startsWith(`${portName}-`);
+    });
+    if (byPrefix) return claim(byPrefix);
   }
 
-  const portNum = cfgPort.number || (idx + 1);
-  if (ifRows[portNum]) return ifRows[portNum];
-  if (ifRows[idx + 1]) return ifRows[idx + 1];
+  // 3. Type-aware matching (prevents SFP ports from grabbing ether1 or vice versa)
+  const wantSfp = isSfpCfgPort(cfgPort);
+  const physicalRows = rowList.filter(r => isFree(r) && (r.ifType === undefined || Number(r.ifType) === 6));
+  const typedCandidates = physicalRows.filter(r => isSfpIfDescr(r.ifDescr) === wantSfp);
 
-  // Fallback by trailing number inside ifDescr (e.g., GigabitEthernet0/1 -> 1)
-  const bySuffix = rowList.find(r => {
+  if (wantSfp && typedCandidates.length > 0) {
+    // Prefer matching trailing SFP index first (e.g. sfp-sfpplus1 -> sfp1-*), else first free SFP
+    const sfpNumMatch = portName.match(/(\d+)$/);
+    if (sfpNumMatch) {
+      const n = Number(sfpNumMatch[1]);
+      const bySfpIdx = typedCandidates.find(r => {
+        const d = String(r.ifDescr || '').trim().toLowerCase();
+        const m = d.match(/^sfp(\d+)(?:-|$)/);
+        return m && Number(m[1]) === n;
+      });
+      if (bySfpIdx) return claim(bySfpIdx);
+    }
+    return claim(typedCandidates[0]);
+  }
+
+  if (!wantSfp && typedCandidates.length > 0) {
+    const portNum = cfgPort.number || (idx + 1);
+    const byCopperIdx = typedCandidates.find(r => {
+      const d = String(r.ifDescr || '').trim().toLowerCase();
+      const m = d.match(/^(?:ether|eth)(\d+)(?:-|$)/);
+      return m && Number(m[1]) === portNum;
+    });
+    if (byCopperIdx) return claim(byCopperIdx);
+  }
+
+  // 4. Fallback by ifIndex === portNum / idx + 1 (only if free and same medium when known)
+  const portNum = cfgPort.number || (idx + 1);
+  if (isFree(ifRows[portNum]) && (ifRows[portNum].ifType === undefined || Number(ifRows[portNum].ifType) === 6)) {
+    return claim(ifRows[portNum]);
+  }
+  if (isFree(ifRows[idx + 1]) && (ifRows[idx + 1].ifType === undefined || Number(ifRows[idx + 1].ifType) === 6)) {
+    return claim(ifRows[idx + 1]);
+  }
+
+  // 5. Fallback by trailing number inside ifDescr (e.g., GigabitEthernet0/1 -> 1)
+  const bySuffix = physicalRows.find(r => {
     const descr = String(r.ifDescr || '');
     const m = descr.match(/(\d+)$/);
     return m && Number(m[1]) === portNum;
   });
-  return bySuffix || null;
+  return bySuffix ? claim(bySuffix) : null;
 }
 
 function speedMbpsToLabel(speedMbps, fallback = '1G') {
@@ -411,9 +482,10 @@ export function derivePortVlanConfig({
       name: (v.name && String(v.name).trim()) || `VLAN ${v.id}`
     }));
 
+  const usedIfIndexes = new Set();
   const ports = switchPorts.map((cfgPort, idx) => {
     const portNum = cfgPort.number || (idx + 1);
-    const ifRow = matchIfRowForPort(cfgPort, idx, ifRows);
+    const ifRow = matchIfRowForPort(cfgPort, idx, ifRows, usedIfIndexes);
     const ifIndex = ifRow?.ifIndex;
     const bridgePort = (ifIndex !== undefined && ifIndexToBridgePort.get(ifIndex))
       || (pvidByBridgePort.has(portNum) ? portNum : undefined);
@@ -463,7 +535,9 @@ export function derivePortVlanConfig({
       portId: cfgPort.id,
       number: portNum,
       name: ifRow?.ifDescr || cfgPort.name || `ether${portNum}`,
-      description: ifRow?.ifAlias !== undefined ? ifRow.ifAlias : (cfgPort.description || ''),
+      description: (ifRow?.ifAlias && String(ifRow.ifAlias).trim())
+        || extractLabelFromIfDescr(ifRow?.ifDescr)
+        || (cfgPort.description || ''),
       pvid,
       untaggedVlans,
       taggedVlans,
@@ -1089,9 +1163,10 @@ function parseSnmpTableToPorts(switchData, ifRows) {
   const portsList = [];
   const configuredPorts = switchData.ports || [];
 
+  const usedIfIndexes = new Set();
   configuredPorts.forEach((cfgPort, idx) => {
     const portNum = cfgPort.number || (idx + 1);
-    const row = matchIfRowForPort(cfgPort, idx, ifRows);
+    const row = matchIfRowForPort(cfgPort, idx, ifRows, usedIfIndexes);
 
     const operStatus = row && Number.isFinite(row.ifOperStatus)
       ? (row.ifOperStatus === 1 ? 'up' : 'down')
