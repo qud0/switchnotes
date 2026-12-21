@@ -229,6 +229,26 @@ export const SWITCH_TEMPLATES = [
     tags: ['MikroTik', 'CRS212', '10x SFP', '10G SFP+', 'Оптика']
   },
   {
+    id: 'mikrotik-crs125-24g-1s',
+    vendor: 'MikroTik',
+    model: 'CRS125-24G-1S-RM',
+    badge: '24G • 1x SFP',
+    color: '#334155',
+    copperPorts: 24,
+    sfpPorts: 1,
+    portLayout: '2-rows',
+    portsPerGroup: 8,
+    sfpPosition: 'right',
+    poe: false,
+    poeBudget: 0,
+    unitHeight: 1,
+    portPrefix: 'ether',
+    sfpPrefix: 'sfp',
+    defaultIp: '192.168.88.1',
+    description: 'Управляемый L3-коммутатор MikroTik: 24x 1G RJ-45, 1x 1G SFP, LCD-экран, RouterOS, корпус 1U.',
+    tags: ['MikroTik', 'CRS125', '24G', '1x SFP', '1U']
+  },
+  {
     id: 'mikrotik-crs305-1g',
     vendor: 'MikroTik',
     model: 'CRS305-1G-4S+IN (Мини 10G)',
