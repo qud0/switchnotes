@@ -47,59 +47,66 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
               : 'bg-slate-900/60 border-slate-800 hover:bg-slate-900 hover:border-slate-700')
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div
-            className={`p-2 rounded-lg shrink-0 transition-colors ${
-              isSelected
-                ? (isLight ? 'bg-blue-100 text-blue-600' : 'bg-blue-500/20 text-blue-400')
-                : (isLight ? 'bg-slate-100 text-slate-500' : 'bg-slate-800 text-slate-400')
-            }`}
-          >
-            <Server className="w-4 h-4" />
+      <div className="flex items-start gap-2.5 min-w-0">
+        <div
+          className={`p-2 rounded-lg shrink-0 transition-colors mt-0.5 ${
+            isSelected
+              ? (isLight ? 'bg-blue-100 text-blue-600' : 'bg-blue-500/20 text-blue-400')
+              : (isLight ? 'bg-slate-100 text-slate-500' : 'bg-slate-800 text-slate-400')
+          }`}
+        >
+          <Server className="w-4 h-4" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <h3 className={`font-mono font-bold text-sm leading-snug break-words ${
+              isLight ? 'text-slate-900' : 'text-white'
+            }`}>
+              {switchItem.name}
+            </h3>
+            {hasAnyMismatch && (
+              <AlertTriangle className="w-3.5 h-3.5 text-red-500 shrink-0" title="Есть расхождения VLAN" />
+            )}
           </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <h3 className={`font-mono font-bold text-sm truncate ${
-                isLight ? 'text-slate-900' : 'text-white'
-              }`}>
-                {switchItem.name}
-              </h3>
-              {hasAnyMismatch && (
-                <AlertTriangle className="w-3.5 h-3.5 text-red-500 shrink-0" title="Есть расхождения VLAN" />
-              )}
-            </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs text-slate-500 truncate">
-                {switchItem.vendor} {switchItem.model}
+          <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+            <span className="text-xs text-slate-500 leading-snug">
+              {switchItem.vendor} {switchItem.model}
+            </span>
+            {switchItem.badge && (
+              <span
+                className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-lg text-white shadow-xs shrink-0"
+                style={{ backgroundColor: switchItem.color || '#3b82f6' }}
+              >
+                {switchItem.badge}
               </span>
-              {switchItem.badge && (
-                <span
-                  className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-lg text-white shadow-xs shrink-0"
-                  style={{ backgroundColor: switchItem.color || '#3b82f6' }}
-                >
-                  {switchItem.badge}
-                </span>
-              )}
-              {switchItem.driftStatus === 'drifted' ? (
-                <span
-                  className="inline-flex items-center gap-1 text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/30 shrink-0"
-                  title={`Дрифт конфигурации${switchItem.lastDriftDiff ? ` (+${switchItem.lastDriftDiff.addedCount}/-${switchItem.lastDriftDiff.removedCount})` : ''}`}
-                >
-                  <AlertTriangle className="w-2.5 h-2.5" />
-                  <span>Drift {switchItem.lastDriftDiff ? `(+${switchItem.lastDriftDiff.addedCount}/-${switchItem.lastDriftDiff.removedCount})` : ''}</span>
-                </span>
-              ) : switchItem.driftStatus === 'in_sync' ? (
-                <span
-                  className="inline-flex items-center gap-0.5 text-[9px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded-lg shrink-0"
-                  title="Конфигурация синхронизирована с эталоном (Golden Baseline)"
-                >
-                  ✓ Sync
-                </span>
-              ) : null}
-            </div>
+            )}
+            {switchItem.driftStatus === 'drifted' ? (
+              <span
+                className="inline-flex items-center gap-1 text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/30 shrink-0"
+                title={`Дрифт конфигурации${switchItem.lastDriftDiff ? ` (+${switchItem.lastDriftDiff.addedCount}/-${switchItem.lastDriftDiff.removedCount})` : ''}`}
+              >
+                <AlertTriangle className="w-2.5 h-2.5" />
+                <span>Drift {switchItem.lastDriftDiff ? `(+${switchItem.lastDriftDiff.addedCount}/-${switchItem.lastDriftDiff.removedCount})` : ''}</span>
+              </span>
+            ) : switchItem.driftStatus === 'in_sync' ? (
+              <span
+                className="inline-flex items-center gap-0.5 text-[9px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded-lg shrink-0"
+                title="Конфигурация синхронизирована с эталоном (Golden Baseline)"
+              >
+                ✓ Sync
+              </span>
+            ) : null}
           </div>
         </div>
+      </div>
+
+      {/* IP + Action Buttons Row */}
+      <div className="flex items-center justify-between gap-2 mt-2.5">
+        {switchItem.ip ? (
+          <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+            {switchItem.ip}
+          </span>
+        ) : <span />}
 
         <div className="flex items-center gap-1.5 shrink-0">
           {onOpenBlastRadiusModal && (
@@ -152,11 +159,6 @@ export function SwitchCard({ switchItem, allSwitches = [], isSelected, onSelect,
             >
               <Terminal className="w-3.5 h-3.5" />
             </button>
-          )}
-          {switchItem.ip && (
-            <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-              {switchItem.ip}
-            </span>
           )}
         </div>
       </div>
