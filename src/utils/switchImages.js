@@ -6,6 +6,14 @@ const MODEL_IMAGES = [
   {
     pattern: /crs212/i,
     src: '/images/switches/mikrotik-crs212.png'
+  },
+  {
+    pattern: /crs125/i,
+    src: '/images/switches/mikrotik-crs125.png'
+  },
+  {
+    pattern: /rb1100|1100ahx4/i,
+    src: '/images/switches/mikrotik-rb1100ahx4.png'
   }
 ];
 
