@@ -267,7 +267,7 @@ export function generatePortsForSwitch(vendor = 'MikroTik', copperCount = 24, sf
       lagName: '',
       speed: '10G',
       poe: false,
-      enabled: isUplink
+      enabled: true
     });
   }
 
