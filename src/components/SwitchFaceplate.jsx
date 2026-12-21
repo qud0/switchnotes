@@ -329,6 +329,14 @@ export function SwitchFaceplate({
     }
   };
 
+  // Auto-poll live SNMP telemetry once whenever a switch is opened/selected
+  React.useEffect(() => {
+    setTelemetry(null);
+    setPollError(null);
+    if (!switchData?.id || !canEdit || switchData.snmpEnabled === false || !switchData.ip) return;
+    handlePollTelemetry();
+  }, [switchData?.id, canEdit, switchData?.snmpEnabled, switchData?.ip]);
+
   // Auto-polling interval
   React.useEffect(() => {
     let timer = null;
