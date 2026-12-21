@@ -1091,14 +1091,53 @@ export class Storage {
     return initial;
   }
 
+  createDbSnapshot(reason = 'auto', { maxSnapshots = 14 } = {}) {
+    try {
+      if (!fs.existsSync(DB_FILE)) return null;
+      const backupsDir = path.join(DATA_DIR, 'backups');
+      if (!fs.existsSync(backupsDir)) {
+        fs.mkdirSync(backupsDir, { recursive: true });
+      }
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '_');
+      const safeReason = String(reason || 'auto').replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || 'auto';
+      const target = path.join(backupsDir, `db_${stamp}_${safeReason}.json`);
+      fs.copyFileSync(DB_FILE, target);
+
+      const files = fs.readdirSync(backupsDir)
+        .filter((name) => name.startsWith('db_') && name.endsWith('.json'))
+        .sort()
+        .reverse();
+      for (const oldFile of files.slice(maxSnapshots)) {
+        try { fs.unlinkSync(path.join(backupsDir, oldFile)); } catch {}
+      }
+      this.lastSnapshotAt = Date.now();
+      return target;
+    } catch (err) {
+      console.warn('[Storage] Не удалось создать снапшот БД:', err.message);
+      return null;
+    }
+  }
+
   saveData(data) {
     this.ensureDataDir();
+    // Периодический снапшот data/db.json (не чаще раза в час, храним 14 копий)
+    const SNAPSHOT_INTERVAL_MS = 60 * 60 * 1000;
+    if (!this.lastSnapshotAt || Date.now() - this.lastSnapshotAt >= SNAPSHOT_INTERVAL_MS) {
+      this.createDbSnapshot('auto');
+    }
+
     // Исключаем временную кольцевую телеметрию из постоянного JSON-файла базы данных
     const { telemetryHistory, ...cleanData } = data;
     const jsonStr = JSON.stringify(cleanData, null, 2);
     const tempFile = `${DB_FILE}.tmp`;
+    const bakFile = `${DB_FILE}.bak`;
 
     fs.writeFileSync(tempFile, jsonStr, 'utf-8');
+
+    // Сохраняем предыдущую рабочую копию перед заменой
+    if (fs.existsSync(DB_FILE)) {
+      try { fs.copyFileSync(DB_FILE, bakFile); } catch {}
+    }
 
     // Безопасное атомарное переименование с защитой от EBUSY/EPERM на Windows
     let renamed = false;
@@ -1111,18 +1150,17 @@ export class Storage {
           fs.copyFileSync(tempFile, DB_FILE);
           try { fs.unlinkSync(tempFile); } catch {}
           renamed = true;
-        } catch {}
+        } catch (copyErr) {
+          console.error('[Storage] Ошибка безопасного копирования БД:', copyErr.message);
+        }
+      } else {
+        console.error('[Storage] Ошибка атомарного переименования БД:', err.message);
       }
     }
 
-    // Если renameSync так и не удался из-за блокировки сторонним процессом, fallback на прямую запись
     if (!renamed) {
-      try {
-        fs.writeFileSync(DB_FILE, jsonStr, 'utf-8');
-        try { fs.unlinkSync(tempFile); } catch {}
-      } catch (writeErr) {
-        console.error('[Storage] Ошибка прямой записи базы данных:', writeErr.message);
-      }
+      // Оставляем tempFile на диске и не перезаписываем DB_FILE неатомарно, чтобы не обнулить базу
+      console.error(`[Storage] Сохранение прервано без перезаписи ${DB_FILE}; свежий снимок оставлен в ${tempFile}`);
     }
   }
 

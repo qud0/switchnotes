@@ -864,26 +864,19 @@ app.get('/api/switches/:id/telemetry', (req, res) => {
     const sw = storage.getSwitchById(req.params.id);
     if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
 
-    // Получаем последние записанные метрики портов из памяти фонового демона
-    const swMemory = storage.telemetryMemory?.[req.params.id] || {};
-    const ports = (sw.ports || []).map(p => {
-      const portSeries = swMemory[p.number] || [];
-      const latest = portSeries[portSeries.length - 1] || {};
-      return {
-        number: p.number,
-        portId: p.id,
-        name: p.name,
-        operStatus: latest.status || (p.enabled ? 'up' : 'down'),
-        rxMbps: latest.rxMbps || 0,
-        txMbps: latest.txMbps || 0,
-        inErrors: latest.inErrors || 0
-      };
-    });
+    const cached = snmpMonitorDaemon.latestTelemetryMap?.get(req.params.id);
+    if (cached && typeof cached === 'object') {
+      return res.json({
+        ...cached,
+        cached: true
+      });
+    }
 
-    res.json({
-      online: true,
-      timestamp: new Date().toISOString(),
-      ports
+    return res.json({
+      online: null,
+      cached: false,
+      timestamp: null,
+      ports: []
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -896,6 +889,9 @@ app.post('/api/switches/:id/poll', requireRole('engineer'), async (req, res) => 
     const sw = storage.getSwitchById(req.params.id);
     if (!sw) return res.status(404).json({ error: 'Коммутатор не найден' });
     const telemetry = await pollSwitchTelemetry(sw);
+    if (telemetry && snmpMonitorDaemon.latestTelemetryMap) {
+      snmpMonitorDaemon.latestTelemetryMap.set(sw.id, telemetry);
+    }
     res.json(telemetry);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -924,6 +920,7 @@ app.post('/api/switches/:id/snmp-sync/preview', requireRole('engineer'), async (
       error: discovered.error || null,
       vlans: diff.vlans,
       ports: diff.ports,
+      identity: diff.identity,
       summary: diff.summary
     });
   } catch (err) {
@@ -2746,6 +2743,24 @@ pcapWss.on('connection', (ws, req) => {
 
 server.listen(PORT, () => {
   console.log(`[SwitchBook Server] Сервер запущен на http://localhost:${PORT}`);
+  try {
+    const defaultChecks = [
+      ['admin', 'admin123'],
+      ['engineer', 'engineer123'],
+      ['operator', 'operator123'],
+      ['viewer', 'viewer123']
+    ];
+    const users = storage.getUsers?.() || [];
+    const weakUsers = defaultChecks
+      .filter(([username, defaultPwd]) => {
+        const u = users.find((x) => x.username === username && x.active !== false);
+        return u && u.salt && u.passwordHash && verifyPassword(defaultPwd, u.passwordHash, u.salt);
+      })
+      .map(([username]) => username);
+    if (weakUsers.length > 0) {
+      console.warn(`[SECURITY] Обнаружены стандартные пароли для учётных записей: ${weakUsers.join(', ')}. Смените их в настройках пользователей.`);
+    }
+  } catch {}
   try {
     backupScheduler.init();
     snmpMonitorDaemon.init(storage);

@@ -617,15 +617,27 @@ export function buildSnmpSyncDiff({ switchData, existingVlans = [], discovered =
     };
   });
 
+  const discoveredSysName = String(discovered.sysName || '').trim();
+  const discoveredSysDescr = String(discovered.sysDescr || '').trim();
+  const storedName = String(switchData?.name || '').trim();
+  const identity = {
+    sysName: discoveredSysName || null,
+    sysDescr: discoveredSysDescr || null,
+    storedName: storedName || null,
+    nameDrift: Boolean(discoveredSysName && storedName && discoveredSysName.toLowerCase() !== storedName.toLowerCase()),
+    modelHint: discoveredSysDescr || null
+  };
+
   const summary = {
     totalVlans: vlans.length,
     newVlans: vlans.filter(v => !v.exists).length,
     changedVlans: vlans.filter(v => v.exists && v.changed).length,
     totalPorts: ports.length,
-    changedPorts: ports.filter(p => p.hasChanges).length
+    changedPorts: ports.filter(p => p.hasChanges).length,
+    nameDrift: identity.nameDrift
   };
 
-  return { vlans, ports, summary };
+  return { vlans, ports, identity, summary };
 }
 
 /**
@@ -954,6 +966,8 @@ export async function pollSwitchTelemetry(switchData) {
     return {
       success: false,
       online: false,
+      pingOnline: false,
+      diagnostics: 'icmp_offline',
       source: snmpMode === 'live' ? 'snmp-live' : 'offline',
       switchId: switchData.id,
       error: `Коммутатор ${ip} не отвечает на ICMP Ping`,
@@ -965,7 +979,7 @@ export async function pollSwitchTelemetry(switchData) {
   const isV3 = String(switchData.snmpVersion) === '3';
   const targetLabel = isV3 
     ? `v3-пользователь: "${switchData.snmpV3User || 'admin'}", уровень: ${switchData.snmpV3SecurityLevel || 'authPriv'}` 
-    : `community: "${community}"`;
+    : `SNMP v${switchData.snmpVersion === '1' ? '1' : '2c'} (community скрыт)`;
 
   return new Promise((resolve) => {
     const options = {
@@ -1028,9 +1042,11 @@ export async function pollSwitchTelemetry(switchData) {
         return resolve({
           success: false,
           online: false,
+          pingOnline: true,
+          diagnostics: 'snmp_timeout',
           source: snmpMode === 'live' ? 'snmp-live' : 'offline',
           switchId: switchData.id,
-          error: `SNMP Timeout: коммутатор ${ip}:${port} не ответил (${targetLabel})`,
+          error: `ICMP OK, но SNMP Timeout: коммутатор ${ip}:${port} не ответил (${targetLabel}) — проверьте SNMP community/ACL`,
           timestamp: new Date().toISOString(),
           ports: []
         });

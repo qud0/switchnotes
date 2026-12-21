@@ -91,6 +91,15 @@ export const api = {
     return res.json();
   },
 
+  getSwitchTelemetry: async (id) => {
+    const res = await fetch(`${API_BASE}/switches/${id}/telemetry`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Не удалось получить кэш телеметрии');
+    }
+    return res.json();
+  },
+
   pollSwitchTelemetry: async (id) => {
     const res = await fetch(`${API_BASE}/switches/${id}/poll`, {
       method: 'POST',

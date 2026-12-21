@@ -235,3 +235,15 @@ test('derivePortVlanConfig matches CRS212 ether1 and sfp1..sfp10/sfpplus1 withou
   assert.equal(extractLabelFromIfDescr('ether2-LAN-TRUNK'), 'LAN-TRUNK');
   assert.equal(extractLabelFromIfDescr('sfp10'), '');
 });
+
+test('buildSnmpSyncDiff reports identity nameDrift when sysName differs from stored name', () => {
+  const diff = buildSnmpSyncDiff({
+    switchData: { name: 'sw-mikrotik-01', ports: [] },
+    existingVlans: [],
+    discovered: { sysName: 'SW_SFP', sysDescr: 'RouterOS CRS212-1G-10S-1S+', vlans: [], ports: [] }
+  });
+  assert.equal(diff.identity.nameDrift, true);
+  assert.equal(diff.identity.sysName, 'SW_SFP');
+  assert.equal(diff.identity.modelHint, 'RouterOS CRS212-1G-10S-1S+');
+  assert.equal(diff.summary.nameDrift, true);
+});
