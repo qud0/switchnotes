@@ -645,73 +645,96 @@ export function SwitchFaceplate({
         </div>
 
         {/* Live SNMP Telemetry Status Banner */}
-        {telemetry && (
-          <div className={`mt-4 p-3 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs ${
-            telemetry.online
-              ? (isLight ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200')
-              : (isLight ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-amber-950/20 border-amber-500/30 text-amber-200')
-          }`}>
-            <div className="flex items-center gap-3 flex-wrap">
-              <div className="flex items-center gap-2">
-                <span className={`w-2.5 h-2.5 rounded-full ${telemetry.online ? 'bg-emerald-500 shadow-[0_0_8px_#10b981]' : 'bg-amber-500'} ${isAutoPoll ? 'animate-pulse' : ''}`} />
-                <span className="font-bold font-mono">
-                  {telemetry.source === 'snmp-live' ? 'SNMP Физический (Live)' : 'SNMP (Симуляция / Демо)'}:
-                </span>
-                <span className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold ${
-                  telemetry.source === 'snmp-live'
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                    : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
-                }`}>
-                  {telemetry.source === 'snmp-live' ? 'RFC 2863 IF-MIB' : 'ДЕМО-СИМУЛЯЦИЯ'}
-                </span>
-                {telemetry.rtt !== undefined && (
-                  <span className="font-mono text-[11px] opacity-90">RTT: {telemetry.rtt}мс</span>
-                )}
-                {telemetry.uptime && (
-                  <span className="font-mono text-[11px] opacity-90">• Uptime: {telemetry.uptime}</span>
-                )}
-                {telemetry.stp && (
-                  <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border ${
-                      telemetry.stp.isRootBridge
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-slate-500/15 text-slate-300 border-slate-500/30'
-                    }`}
-                    title={`STP Root Bridge: ${telemetry.stp.designatedRootMac} (prio ${telemetry.stp.designatedRootPriority}), TCN: ${telemetry.stp.topChanges || 0}`}
-                  >
-                    {telemetry.stp.isRootBridge ? 'STP ROOT BRIDGE' : `STP Root: ${telemetry.stp.designatedRootMac}`}
-                  </span>
-                )}
-              </div>
+        {telemetry && (() => {
+          const isLive = telemetry.source === 'snmp-live';
+          const isOk = Boolean(telemetry.online);
+          const m = telemetry.metrics || {};
+          const hasVal = (v) => v !== undefined && v !== null && v !== '' && !(typeof v === 'number' && Number.isNaN(v));
+          const fmt = (v, suffix = '') => (hasVal(v) ? `${v}${suffix}` : '—');
+          const ports = Array.isArray(telemetry.ports) ? telemetry.ports : [];
+          const upCount = ports.filter(p => p.operStatus === 'up').length;
+          const errors = Number(m.totalErrors) || 0;
+          const ts = telemetry.timestamp ? new Date(telemetry.timestamp) : null;
 
-              {telemetry.metrics && (
-                <div className="flex items-center gap-3 font-mono text-[11px] pl-2 border-l border-emerald-500/30">
-                  <span className="flex items-center gap-1">
-                    <Cpu className="w-3.5 h-3.5 text-blue-500" />
-                    <span>CPU: <strong>{telemetry.metrics.cpuUsagePercent}%</strong></span>
+          const tiles = [
+            { key: 'ports', icon: Server, iconCls: 'text-emerald-500', label: 'Порты UP', value: ports.length ? `${upCount} / ${ports.length}` : '—' },
+            { key: 'rtt', icon: Radio, iconCls: 'text-sky-500', label: 'RTT', value: fmt(telemetry.rtt, ' мс') },
+            { key: 'uptime', icon: History, iconCls: 'text-indigo-500', label: 'Uptime', value: fmt(telemetry.uptime) },
+            { key: 'cpu', icon: Cpu, iconCls: 'text-blue-500', label: 'CPU', value: fmt(m.cpuUsagePercent, '%') },
+            { key: 'temp', icon: Thermometer, iconCls: 'text-rose-500', label: 'Температура', value: fmt(m.temperatureC, ' °C') },
+            { key: 'rx', icon: TrendingUp, iconCls: 'text-emerald-500 rotate-180', label: 'Трафик ↓ In', value: fmt(m.totalInMbps, ' Мбит/с') },
+            { key: 'tx', icon: TrendingUp, iconCls: 'text-emerald-500', label: 'Трафик ↑ Out', value: fmt(m.totalOutMbps, ' Мбит/с') },
+            { key: 'crc', icon: AlertTriangle, iconCls: errors > 0 ? 'text-rose-500' : 'text-slate-400', label: 'Ошибки CRC', value: String(errors), danger: errors > 0 }
+          ];
+
+          const shell = isOk
+            ? (isLight ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-emerald-950/25 border-emerald-500/40 text-emerald-100')
+            : (isLight ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-amber-950/25 border-amber-500/40 text-amber-100');
+          const headerBg = isOk
+            ? (isLight ? 'bg-emerald-100/80 border-emerald-200' : 'bg-emerald-500/10 border-emerald-500/25')
+            : (isLight ? 'bg-amber-100/80 border-amber-200' : 'bg-amber-500/10 border-amber-500/25');
+          const tileCls = isLight ? 'bg-white/80 border-emerald-200/80' : 'bg-slate-950/40 border-emerald-500/20';
+          const badgeLive = isLight
+            ? 'bg-emerald-600 text-white border-emerald-700'
+            : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40';
+          const badgeDemo = isLight
+            ? 'bg-blue-600 text-white border-blue-700'
+            : 'bg-blue-500/20 text-blue-200 border-blue-400/40';
+
+          return (
+            <div className={`mt-4 rounded-xl border-2 overflow-hidden shadow-sm ${shell}`}>
+              {/* Header */}
+              <div className={`px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 ${headerBg}`}>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className={`w-3.5 h-3.5 rounded-full ${isOk ? 'bg-emerald-500 shadow-[0_0_10px_#10b981]' : 'bg-amber-500 shadow-[0_0_10px_#f59e0b]'} ${isAutoPoll ? 'animate-pulse' : ''}`} />
+                  <span className="text-sm font-extrabold tracking-tight">
+                    {isOk ? 'Онлайн' : 'Нет ответа'} · {isLive ? 'SNMP Live' : 'SNMP симуляция'}
                   </span>
-                  <span className="flex items-center gap-1">
-                    <Thermometer className="w-3.5 h-3.5 text-rose-500" />
-                    <span>Температура: <strong>{telemetry.metrics.temperatureC}°C</strong></span>
+                  <span className={`px-2 py-0.5 rounded-md border font-mono text-[11px] font-bold ${isLive ? badgeLive : badgeDemo}`}>
+                    {isLive ? 'IF-MIB · RFC 2863' : 'ДЕМО'}
                   </span>
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                    <Activity className="w-3.5 h-3.5" />
-                    <span>Трафик: <strong>↓ {telemetry.metrics.totalInMbps} / ↑ {telemetry.metrics.totalOutMbps} Мбит/с</strong></span>
-                  </span>
-                  {telemetry.metrics.totalErrors > 0 && (
-                    <span className="text-rose-500 font-bold">
-                      Ошибки (CRC): {telemetry.metrics.totalErrors}
+                  {telemetry.sysName && (
+                    <span className="font-mono text-xs font-semibold opacity-80">sysName: {telemetry.sysName}</span>
+                  )}
+                  {telemetry.stp && (
+                    <span
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${
+                        telemetry.stp.isRootBridge
+                          ? badgeLive
+                          : (isLight ? 'bg-slate-100 text-slate-700 border-slate-300' : 'bg-slate-500/15 text-slate-200 border-slate-500/30')
+                      }`}
+                      title={`STP Root Bridge: ${telemetry.stp.designatedRootMac} (prio ${telemetry.stp.designatedRootPriority}), TCN: ${telemetry.stp.topChanges || 0}`}
+                    >
+                      {telemetry.stp.isRootBridge ? 'STP ROOT' : `STP Root: ${telemetry.stp.designatedRootMac}`}
                     </span>
                   )}
                 </div>
-              )}
-            </div>
+                <div className="flex items-center gap-1.5 text-xs font-mono font-semibold opacity-80 shrink-0">
+                  <RefreshCw className={`w-3.5 h-3.5 ${isPolling ? 'animate-spin' : ''}`} />
+                  <span>Обновлено: {ts && !Number.isNaN(ts.getTime()) ? ts.toLocaleTimeString() : '—'}</span>
+                </div>
+              </div>
 
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono shrink-0">
-              {new Date(telemetry.timestamp).toLocaleTimeString()}
+              {/* Metric tiles */}
+              <div className="p-3 grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
+                {tiles.map(({ key, icon: Icon, iconCls, label, value, danger }) => (
+                  <div
+                    key={key}
+                    className={`rounded-lg border px-3 py-2 min-w-0 ${danger ? (isLight ? 'bg-rose-50 border-rose-300' : 'bg-rose-950/30 border-rose-500/40') : tileCls}`}
+                  >
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide opacity-70">
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${iconCls}`} />
+                      <span className="truncate">{label}</span>
+                    </div>
+                    <div className={`mt-1 font-mono text-base font-extrabold leading-tight truncate ${danger ? 'text-rose-600 dark:text-rose-400' : ''} ${value === '—' ? 'opacity-40' : ''}`}>
+                      {value}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* SNMP Error Banner */}
         {pollError && (
